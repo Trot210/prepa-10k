@@ -193,17 +193,41 @@ function renderDash(){
   renderVol();renderZones();renderReal();
 }
 function renderVol(){
-  const P=PL(),N=P.length;
-  const data=P.map(w=>{const ms=w.sessions.filter(s=>!s.opt);return{n:w.n,p:ms.reduce((a,s)=>a+s.d,0),t:ms.reduce((a,s)=>a+s.t,0),d:w.sessions.filter(s=>state.done[s.id]).reduce((a,s)=>a+doneKm(s),0)};});
-  const mx=Math.max(...data.map(x=>Math.max(x.p,x.d)))*1.15,W=420,H=N>4?214:200,base=H-(N>4?38:24),pad=28,bw=Math.min(58,(W-pad*2)/N*.72),gap=N>1?(W-pad*2-bw*N)/(N-1):0;
-  let g="";[0,10,20,30,40].forEach(v=>{if(v>mx)return;const y=base-(v/mx)*(base-26);g+=`<line x1="${pad-6}" x2="${W}" y1="${y}" y2="${y}" stroke="#1d2734"/><text x="${pad-10}" y="${y+4}" fill="#5f6f84" font-size="10" text-anchor="end">${v}</text>`;});
-  data.forEach((x,i)=>{const X=pad+i*(bw+gap),hp=(x.p/mx)*(base-26),hd=(Math.min(x.d,mx)/mx)*(base-26),cx=X+bw/2;
-    g+=`<rect x="${X}" y="${base-hp}" width="${bw}" height="${hp}" rx="${N>4?6:8}" fill="rgba(255,255,255,.03)" stroke="#3a4a60" stroke-dasharray="4 3"/>`;
-    if(x.d>0)g+=`<rect x="${X+4}" y="${base-hd}" width="${bw-8}" height="${hd}" rx="5" fill="url(#vg)"/>`;
-    g+=`<text x="${cx}" y="${base-hp-8}" fill="#e8eef6" font-size="${N>4?11:12}" font-weight="800" text-anchor="middle">${N>4?Math.round(x.p):km(x.p)}</text>`;
-    g+=N>4?`<text x="${cx}" y="${base+16}" fill="#8b9bb0" font-size="11" font-weight="800" text-anchor="middle">S${x.n}</text><text x="${cx}" y="${base+30}" fill="#5f6f84" font-size="10" font-weight="600" text-anchor="middle">${dur(x.t)}</text>`:`<text x="${cx}" y="${H-6}" fill="#8b9bb0" font-size="11" font-weight="700" text-anchor="middle">S${x.n} · ${dur(x.t)}</text>`;});
-  $("#volChart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block"><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6a2b"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs>${g}</svg>`;
+  const P=PL(),N=P.length,cw=curWeek();
+  const data=P.map(w=>{const ms=w.sessions.filter(s=>!s.opt);return{n:w.n,p:ms.reduce((a,s)=>a+s.d,0),t:ms.reduce((a,s)=>a+s.t,0),d:w.sessions.filter(s=>state.done[s.id]).reduce((a,s)=>a+doneKm(s),0),past:addDays(w.mon,6)<TODAY,cur:w.n===cw};});
+  /* une seule échelle pour le prévu et le réalisé : la plus grande des deux valeurs, plus la place des étiquettes */
+  const cwid=$("#volChart").clientWidth,W=cwid>200?Math.max(300,Math.min(560,cwid)):420,H=N>4?236:216,top=40,base=H-(N>4?38:24),pad=28,span=base-top;
+  const mx=Math.max(10,...data.map(x=>Math.max(x.p,x.d)));
+  const step=mx>40?20:10,yMax=Math.ceil(mx/step)*step,Y=v=>base-(v/yMax)*span;
+  const bw=Math.min(52,(W-pad*2)/N*.66),gap=N>1?(W-pad*2-bw*N)/(N-1):0,r=N>4?6:8,fs=N>4?11:12;
+  let g="";
+  for(let v=0;v<=yMax;v+=step){const y=Y(v);g+=`<line x1="${pad-6}" x2="${W}" y1="${y}" y2="${y}" stroke="#1d2734"/><text x="${pad-10}" y="${y+4}" fill="#5f6f84" font-size="10" text-anchor="end">${v}</text>`;}
+  data.forEach((x,i)=>{
+    const X=pad+i*(bw+gap),cx=X+bw/2,yp=Y(x.p),yd=Y(x.d),inX=X+4,inW=bw-8;
+    // prévu : colonne en pointillés
+    g+=`<rect x="${X}" y="${yp}" width="${bw}" height="${base-yp}" rx="${r}" fill="rgba(255,255,255,.03)" stroke="${x.cur?"#ff6a2b88":"#3a4a60"}" stroke-dasharray="4 3"/>`;
+    if(x.d>0){
+      const upTo=Math.max(yd,yp);                     // partie du réalisé jusqu'au prévu
+      g+=`<rect x="${inX}" y="${upTo}" width="${inW}" height="${base-upTo}" rx="5" fill="url(#vg)"/>`;
+      if(x.d>x.p){                                   // dépassement : segment distinct au-dessus du prévu
+        g+=`<rect x="${inX}" y="${yd}" width="${inW}" height="${yp-yd+5}" rx="5" fill="#a3e635"/>`;
+        g+=`<rect x="${inX}" y="${yp}" width="${inW}" height="2" fill="#0a0d12" opacity=".55"/>`;
+      }
+    }
+    // étiquettes au-dessus du plus haut des deux
+    const lt=Math.min(yp,x.d>0?yd:yp)-7;
+    if(x.d>0){
+      const diff=x.d-x.p,dc=Math.abs(diff)<0.5?"#8b9bb0":diff>0?"#a3e635":"#f59e0b",ds=Math.abs(diff)<0.5?"= prévu":(diff>0?"+":"−")+km(Math.abs(diff));
+      g+=`<text x="${cx}" y="${lt-13}" fill="#e8eef6" font-size="${fs}" font-weight="800" text-anchor="middle">${km(x.d)}</text>`;
+      g+=`<text x="${cx}" y="${lt}" fill="${x.cur&&diff<0?"#8b9bb0":dc}" font-size="9.5" font-weight="800" text-anchor="middle">${x.cur&&diff<0?"sur "+Math.round(x.p):ds}</text>`;
+    }else g+=`<text x="${cx}" y="${lt}" fill="#8b9bb0" font-size="${fs}" font-weight="700" text-anchor="middle">${Math.round(x.p)}</text>`;
+    g+=N>4?`<text x="${cx}" y="${base+16}" fill="${x.cur?"#ff6a2b":"#8b9bb0"}" font-size="11" font-weight="800" text-anchor="middle">S${x.n}</text><text x="${cx}" y="${base+30}" fill="#5f6f84" font-size="10" font-weight="600" text-anchor="middle">${dur(x.t)}</text>`:`<text x="${cx}" y="${H-6}" fill="${x.cur?"#ff6a2b":"#8b9bb0"}" font-size="11" font-weight="700" text-anchor="middle">S${x.n} · ${dur(x.t)}</text>`;
+  });
+  const dn=data.filter(x=>x.d>0),tp=dn.reduce((a,x)=>a+x.p,0),td=dn.reduce((a,x)=>a+x.d,0);
+  $("#volChart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block"><defs><linearGradient id="vg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6a2b"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs>${g}</svg>
+   <div class="volLeg"><span><i class="lgP"></i>Prévu</span><span><i class="lgD"></i>Réalisé</span><span><i class="lgX"></i>Au-delà du prévu</span>${dn.length?`<span class="volTot">Semaines entamées : <b>${km(td)}</b> / ${km(tp)} km</span>`:""}</div>`;
 }
+let volRT;window.addEventListener("resize",()=>{clearTimeout(volRT);volRT=setTimeout(()=>{if(curView()==="dash")renderVol();},150);});
 function renderZones(){
   const tz={};CY.main.forEach(s=>s.segs.forEach(x=>{if(x.z==="W")return;tz[x.z]=(tz[x.z]||0)+st(x).t;}));
   const tot=Object.values(tz).reduce((a,b)=>a+b,0),order=CY.zones;
