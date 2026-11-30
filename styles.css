@@ -447,12 +447,11 @@ a.btn{color:inherit;text-decoration:none;display:inline-block}
 /* =================== LOT PC =================== */
 /* aujourd'hui : deux colonnes sur grand écran, ordre d'origine sur téléphone */
 .tdL,.tdR{display:contents}
-.tdL>.todo{order:1}.tdL>.todayCard,.tdL>.card:not(.weekList){order:2}.tdR>.bilan{order:3}.tdR>.minis{order:4}.tdL>.weekList{order:5}.tdR>.dOnly{order:6}.tdR>.progression{order:7}
+.tdR>.todo{order:1}.tdL>.todayCard,.tdL>.card:not(.weekList){order:2}.tdR>.bilan{order:3}.tdR>.minis{order:4}.tdL>.volSlot{order:5}.tdR>.weekList{order:6}.tdL>.dOnly{order:7}.tdR>.progression{order:8}
 .dOnly{display:none}
 @media(min-width:1000px){
   #today{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
   .tdL,.tdR{display:flex;flex-direction:column;gap:16px;min-width:0}
-  .tdR{position:sticky;top:76px}
   .dOnly{display:block}
   .tdR .minis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .todayCard .tBtns{grid-template-columns:1fr 1fr 1.3fr}
@@ -523,3 +522,18 @@ body.fitdrop #actsRoot .actsCard{outline:2px dashed var(--acc);outline-offset:4p
 .lgD{background:linear-gradient(0deg,#ff6a2b,#ffb020)}
 .lgX{background:#a3e635}
 .volTot{margin-left:auto}.volTot b{color:var(--text)}
+
+/* tableau de bord : jauge de volume dans la colonne de gauche, grille du bas sur une colonne */
+.volSlot:empty{display:none}
+.volSlot>.card{margin:0}
+#chartsGrid.one{grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){
+  main{padding-top:16px}
+  .todayCard{padding:18px 20px}
+  .todayCard .tTitle{font-size:24px;margin:4px 0 2px}
+  .todayCard .tMeta{margin:8px 0 6px}
+  .todayCard .tTip{margin-top:8px;padding:6px 10px}
+  .todayCard .tBtns{margin-top:10px}
+  #volCard h3{margin-bottom:2px}
+  .tdR .progression .pRow{padding:7px 0}
+}

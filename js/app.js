@@ -128,7 +128,7 @@ function renderToday(){
   const mini=(l,v,s,c)=>`<div class="mini"><div class="lab">${l}</div><div class="v"${c?` style="color:${c}"`:""}>${v}</div>${s?`<div class="s">${s}</div>`:""}</div>`;
   let h="";
   let L="",Rt="";
-  if(pend.length)h+=`<div class="note warn todo">${pend.map(s=>`<div class="todoRow"><div><b>À valider</b> · ${s.title}<div class="mut" style="font-size:12.5px">${relDay(sdate(s))}</div></div><div class="todoBtns"><button class="btn" data-skip="${s.id}">Pas faite</button><button class="btn ok" data-finish="${s.id}">Terminer</button></div></div>`).join("")}</div>`;
+  if(pend.length)Rt+=`<div class="note warn todo">${pend.map(s=>`<div class="todoRow"><div><b>À valider</b> · ${s.title}<div class="mut" style="font-size:12.5px">${relDay(sdate(s))}</div></div><div class="todoBtns"><button class="btn" data-skip="${s.id}">Pas faite</button><button class="btn ok" data-finish="${s.id}">Terminer</button></div></div>`).join("")}</div>`;
   if(nx){const cap=efCap(nx),isT=sdate(nx)===TODAY,tc=T[nx.type].c;
     h+=`<div class="card todayCard" style="--tc:${tc}"><div class="eyebrow" style="color:${tc}">${isT?"Aujourd'hui":"Prochaine séance · "+relDay(sdate(nx))}</div>
      <div class="tTitle">${nx.title}</div><div class="mut">${nx.short}</div>
@@ -139,12 +139,12 @@ function renderToday(){
   else h+=`<div class="card"><b>${MAIN.every(s=>state.done[s.id])?"Toutes les séances sont validées. Bravo !":"Plus aucune séance à venir dans ce cycle."}</b></div>`;
   const ms=w.sessions.filter(s=>!s.opt),dn=ms.filter(s=>state.done[s.id]),wkKm=ms.reduce((a,s)=>a+s.d,0),dKm=dn.reduce((a,s)=>a+doneKm(s),0);
   const ef=efStats(),vm=vmaMeasured();
-  L+=h;h="";
+  L+=h+`<div class="volSlot" id="volSlot"></div>`;h="";
   if(cw>1&&TODAY<=addDays(w.mon,2))Rt+=bilanCard(P[cw-2]);
   Rt+=`<div class="minis">${mini("Semaine "+cw+" / "+P.length,dn.length+" / "+ms.length+" faites",w.phase)}${mini("Volume semaine",km(dKm)+" / "+km(wkKm)+" km","réalisé / prévu")}${mini("EF ≤ 138 bpm",ef.logged?ef.ok+" / "+ef.logged:"—",ef.logged?(ef.ok===ef.logged?"toutes respectées":"au-dessus du plafond : ralentis"):"note ta FC moyenne",ef.logged?(ef.ok===ef.logged?"#4ade80":"#f59e0b"):"")}${mini("VMA",(vm?"":"≈ ")+kmh(vm||VMA_EST)+" km/h",vm?"mesurée au test":"estimée · test le 1er déc.")}</div>`;
   const icon=s=>state.done[s.id]?["✓","#a3e635","Faite"]:skipped(s)?["–","#3a4a60","Non faite"]:sdate(s)<TODAY?["!","#f59e0b","À valider"]:s===nx?["→","#4ade80",isTouch()?"Prochaine":"Prochaine séance"]:["","#2a3646",""];
-  L+=`<div class="card weekList"><div class="wlHead">Cette semaine</div>${w.sessions.slice().sort((a,b)=>sdate(a).localeCompare(sdate(b))).map(s=>{const [ic,c,lab]=icon(s);return`<div class="wlRow" data-open="${s.id}"><span class="wlIc" style="background:${c}">${ic}</span><div style="flex:1;min-width:0"><div class="wlT">${s.title}</div><div class="mut" style="font-size:12.5px">${relDay(sdate(s))} · ${dur(s.t)}${lab?` · ${lab}`:""}</div></div><span class="mut">›</span></div>`;}).join("")}</div>`;
-  Rt+=`<div class="dOnly">${chargeCard()}</div>`+progressionCard();
+  Rt+=`<div class="card weekList"><div class="wlHead">Cette semaine</div>${w.sessions.slice().sort((a,b)=>sdate(a).localeCompare(sdate(b))).map(s=>{const [ic,c,lab]=icon(s);return`<div class="wlRow" data-open="${s.id}"><span class="wlIc" style="background:${c}">${ic}</span><div style="flex:1;min-width:0"><div class="wlT">${s.title}</div><div class="mut" style="font-size:12.5px">${relDay(sdate(s))} · ${dur(s.t)}${lab?` · ${lab}`:""}</div></div><span class="mut">›</span></div>`;}).join("")}</div>`;
+  L+=`<div class="dOnly">${chargeCard()}</div>`;Rt+=progressionCard();
   $("#today").innerHTML=`<div class="tdL">${L}</div><div class="tdR">${Rt}</div>`;
 }
 function renderDash(){
@@ -189,14 +189,16 @@ function renderDash(){
   $("#phases").innerHTML=P.map(w=>{const ms=w.sessions.filter(s=>!s.opt),dn=ms.filter(s=>state.done[s.id]).length;return`<button class="phase ${w.n===cw?"cur":""}" data-week="${w.n}"><div class="wk">S${w.n} · ${fdate(w.mon,{day:"numeric",month:"short"})}</div><div class="nm">${w.phase}</div><div class="bar"><i style="width:${dn/ms.length*100}%"></i></div><div class="mut" style="font-size:12px;margin-top:6px">${dn}/${ms.length} séances · ${km(ms.reduce((a,s)=>a+s.d,0))} km</div></button>`;}).join("");
   const h=!IS10();
   $("#today").style.display=h?"":"none";document.querySelector("#v-dash .hero").style.display=h?"none":"";$("#kpiRow").style.display=h?"none":"";$("#phTitle").style.display=h?"none":"";$("#phases").style.display=h?"none":"";
-  if(h)renderToday();
+  if(h){renderToday();$("#volSlot").appendChild(VOLCARD);$("#chartsGrid").classList.add("one");}
+  else{$("#chartsGrid").prepend(VOLCARD);$("#chartsGrid").classList.remove("one");}
   renderVol();renderZones();renderReal();
 }
+const VOLCARD=document.getElementById("volCard");
 function renderVol(){
   const P=PL(),N=P.length,cw=curWeek();
   const data=P.map(w=>{const ms=w.sessions.filter(s=>!s.opt);return{n:w.n,p:ms.reduce((a,s)=>a+s.d,0),t:ms.reduce((a,s)=>a+s.t,0),d:w.sessions.filter(s=>state.done[s.id]).reduce((a,s)=>a+doneKm(s),0),past:addDays(w.mon,6)<TODAY,cur:w.n===cw};});
   /* une seule échelle pour le prévu et le réalisé : la plus grande des deux valeurs, plus la place des étiquettes */
-  const cwid=$("#volChart").clientWidth,W=cwid>200?Math.max(300,Math.min(560,cwid)):420,H=N>4?236:216,top=40,base=H-(N>4?38:24),pad=28,span=base-top;
+  const cwid=$("#volChart").clientWidth,W=cwid>200?Math.max(300,Math.min(900,cwid)):420,H=N>4?(cwid>600?220:236):216,top=40,base=H-(N>4?38:24),pad=28,span=base-top;
   const mx=Math.max(10,...data.map(x=>Math.max(x.p,x.d)));
   const step=mx>40?20:10,yMax=Math.ceil(mx/step)*step,Y=v=>base-(v/yMax)*span;
   const bw=Math.min(52,(W-pad*2)/N*.66),gap=N>1?(W-pad*2-bw*N)/(N-1):0,r=N>4?6:8,fs=N>4?11:12;
