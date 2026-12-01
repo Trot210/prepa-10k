@@ -102,7 +102,7 @@ function progressionCard(){
    ${row("avant","10 km Adidas","46'26","4'39/km")}
    ${row("avant","Semi-marathon","1h40'37","4'46/km")}
    ${row("15 nov.","10 km HOKA","42'32","record · −3'54 · 4'15/km","#4ade80")}
-   ${row("1er déc.","Test VMA (demi-Cooper)",vm?kmh(vm)+" km/h":"à venir",vm?state.logs.vma.d+" m en 6'":"")}
+   ${row("3 déc.","Test VMA (demi-Cooper)",vm?kmh(vm)+" km/h":"à venir",vm?state.logs.vma.d+" m en 6'":"")}
    ${row("31 déc.","Test 5 km",t5?clock(t5):"à venir",t5?testVerdict(t5)[0]:"objectif ≤ 20'15",t5?testVerdict(t5)[1]:"")}
    <div class="pPred">Estimations ${t5?"d'après ton test 5 km":"d'après ton 42'32"} (formule de Riegel) : 5 km ≈ <b>${clock(t5||base10/2.085)}</b> · 10 km ≈ <b>${clock(base10)}</b> · semi ≈ <b>${clock(riegel(base10,10,21.0975))}</b></div></div>`;
 }
@@ -141,7 +141,7 @@ function renderToday(){
   const ef=efStats(),vm=vmaMeasured();
   L+=h+`<div class="volSlot" id="volSlot"></div>`;h="";
   if(cw>1&&TODAY<=addDays(w.mon,2))Rt+=bilanCard(P[cw-2]);
-  Rt+=`<div class="minis">${mini("Semaine "+cw+" / "+P.length,dn.length+" / "+ms.length+" faites",w.phase)}${mini("Volume semaine",km(dKm)+" / "+km(wkKm)+" km","réalisé / prévu")}${mini("EF ≤ 138 bpm",ef.logged?ef.ok+" / "+ef.logged:"—",ef.logged?(ef.ok===ef.logged?"toutes respectées":"au-dessus du plafond : ralentis"):"note ta FC moyenne",ef.logged?(ef.ok===ef.logged?"#4ade80":"#f59e0b"):"")}${mini("VMA",(vm?"":"≈ ")+kmh(vm||VMA_EST)+" km/h",vm?"mesurée au test":"estimée · test le 1er déc.")}</div>`;
+  Rt+=`<div class="minis">${mini("Semaine "+cw+" / "+P.length,dn.length+" / "+ms.length+" faites",w.phase)}${mini("Volume semaine",km(dKm)+" / "+km(wkKm)+" km","réalisé / prévu")}${mini("EF ≤ 138 bpm",ef.logged?ef.ok+" / "+ef.logged:"—",ef.logged?(ef.ok===ef.logged?"toutes respectées":"au-dessus du plafond : ralentis"):"note ta FC moyenne",ef.logged?(ef.ok===ef.logged?"#4ade80":"#f59e0b"):"")}${mini("VMA",(vm?"":"≈ ")+kmh(vm||VMA_EST)+" km/h",vm?"mesurée au test":"estimée · test le 3 déc.")}</div>`;
   const icon=s=>state.done[s.id]?["✓","#a3e635","Faite"]:skipped(s)?["–","#3a4a60","Non faite"]:sdate(s)<TODAY?["!","#f59e0b","À valider"]:s===nx?["→","#4ade80",isTouch()?"Prochaine":"Prochaine séance"]:["","#2a3646",""];
   Rt+=`<div class="card weekList"><div class="wlHead">Cette semaine</div>${w.sessions.slice().sort((a,b)=>sdate(a).localeCompare(sdate(b))).map(s=>{const [ic,c,lab]=icon(s);return`<div class="wlRow" data-open="${s.id}"><span class="wlIc" style="background:${c}">${ic}</span><div style="flex:1;min-width:0"><div class="wlT">${s.title}</div><div class="mut" style="font-size:12.5px">${relDay(sdate(s))} · ${dur(s.t)}${lab?` · ${lab}`:""}</div></div><span class="mut">›</span></div>`;}).join("")}</div>`;
   L+=`<div class="dOnly">${chargeCard()}</div>`;Rt+=progressionCard();
@@ -179,7 +179,7 @@ function renderDash(){
     $("#kpiRow").innerHTML=kp("Dernier 10 km","46'26","10 km Adidas · 4'39/km")+kp("Équivalent semi","≈ 45'35","1h40'37 converti (Riegel)")+kp("Écart à combler","−3'26","−7,4 % vs 46'26 · −20 s/km")+kp("Allure de course",pace(rp.p),rp.src==="test"?"d'après ton test 5 km · ≈ "+clock(rp.p*10-2):"provisoire · fixée au test du 8 nov.");
   }else{
     const t=testH(),v=t&&testVerdict(t);
-    $("#kpiRow").innerHTML=kp("Référence 10 km","42'32","15 nov. · 4'15/km")+(()=>{const vm=vmaMeasured();return kp("VMA",vm?kmh(vm)+" km/h":"≈ "+kmh(VMA_EST)+" km/h",vm?"test demi-Cooper · "+state.logs.vma.d+" m en 6'":"estimée sur ton 10 km · test le 1er déc.");})()+kp("Plafond EF","≤ 138 bpm","zone 2 Garmin : 118 – 137")+kp("Test du 31 déc.",t?clock(t):"à venir",t?v[0]:"≈ 20'24 attendu · ≤ 20'15 progrès",t?` style="color:${v[1]}"`:"");
+    $("#kpiRow").innerHTML=kp("Référence 10 km","42'32","15 nov. · 4'15/km")+(()=>{const vm=vmaMeasured();return kp("VMA",vm?kmh(vm)+" km/h":"≈ "+kmh(VMA_EST)+" km/h",vm?"test demi-Cooper · "+state.logs.vma.d+" m en 6'":"estimée sur ton 10 km · test le 3 déc.");})()+kp("Plafond EF","≤ 138 bpm","zone 2 Garmin : 118 – 137")+kp("Test du 31 déc.",t?clock(t):"à venir",t?v[0]:"≈ 20'24 attendu · ≤ 20'15 progrès",t?` style="color:${v[1]}"`:"");
   }
   // next session
   const nx=MAIN.filter(s=>!state.done[s.id]&&sdate(s)>=TODAY).sort((a,b)=>sdate(a).localeCompare(sdate(b)))[0]||MAIN.find(s=>!state.done[s.id]&&sdate(s)>=TODAY);
@@ -390,8 +390,8 @@ function renderVMA(){
   const coh=!vm?"":p10>93.5?`<div class="note warn" style="margin-top:12px"><b>Résultat à confirmer.</b> Ton 10 km aurait été couru à ${String(p10).replace(".",",")} % de cette VMA, au-dessus des 88 – 92 % habituels : le test a probablement sous-estimé ta VMA (départ trop rapide, fatigue, vent). Refais-le reposé avant de t'y fier ; en attendant, les séances sont recalées sur cette valeur.</div>`
     :p10<88?`<div class="note goal" style="--tc:#22c55e;margin-top:12px"><b>Ta vitesse est en avance sur ton endurance.</b> Ton 10 km n'utilise que ${String(p10).replace(".",",")} % de ta VMA (norme : 88 – 92 %). Ta marge de progression la plus rapide est au seuil et en sortie longue : c'est pour ça que les allures de seuil restent calées sur ton 10 km.</div>`
     :`<div class="note goal" style="--tc:#22c55e;margin-top:12px"><b>Résultat cohérent.</b> Ton 10 km correspond à ${String(p10).replace(".",",")} % de ta VMA, dans la norme de 88 à 92 %. Les deux mesures se confirment.</div>`;
-  $("#vmaBox").innerHTML=`<h3>Test VMA : demi-Cooper ${vm?"":`<span class="cpTag" style="margin-left:6px">mar. 1er déc.</span>`}</h3>
-   <p class="mut" style="margin-top:0">6' à la vitesse la plus élevée possible sur piste, de façon régulière. <b style="color:var(--text)">VMA (km/h) = distance (m) ÷ 100</b>. Protocole complet dans la séance du 1er décembre.</p>
+  $("#vmaBox").innerHTML=`<h3>Test VMA : demi-Cooper ${vm?"":`<span class="cpTag" style="margin-left:6px">jeu. 3 déc.</span>`}</h3>
+   <p class="mut" style="margin-top:0">6' à la vitesse la plus élevée possible sur piste, de façon régulière. <b style="color:var(--text)">VMA (km/h) = distance (m) ÷ 100</b>. Protocole complet dans la séance du 3 décembre.</p>
    <div class="calcIn"><input id="vmaIn" inputmode="numeric" placeholder="1550" value="${l.d||""}" aria-label="Distance parcourue en 6 minutes, en mètres"><span class="mut" style="font-weight:600">m en 6'</span><button class="btn pri" id="vmaBtn">Calculer</button>${vm?`<button class="btn" id="vmaClr">Effacer</button>`:""}</div>
    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;margin-top:16px"><div><div class="res">${vm?"":"≈ "}${kmh(v)} km/h</div><div class="mut" style="font-size:13px">${vm?"VMA mesurée":"VMA estimée sur ton 42'32, à confirmer par le test"} · ${fm(vp(v,100))}/km · 400 m en ${ft(vp(v,100)*.4)}</div></div></div>
    ${coh}

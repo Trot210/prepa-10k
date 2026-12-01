@@ -20,7 +20,7 @@ const TROT=o=>S("R",Object.assign({hr:null},o));           // trot entre fractio
 const LD=n=>rep(n,S("VM",{d:80,p:225}),S("W",{t:45}),true); // lignes droites de 80 m, retour en marchant
 const WU_STD=()=>({txt:["20' en EF, FC ≤ 138 bpm","5' de gammes : montées de genoux, talons-fesses, pas chassés","3 lignes droites de 80 m relâchées, retour en marchant"],segs:[EF(1200),S("W",{t:300}),...LD(3)]});
 const CD_TROT=m=>({txt:[m+"' de trot lent, sans cible de FC"],segs:[TROT({t:m*60})]});
-/* VMA : estimée sur le 42'32 (10 km ≈ 91–92 % de VMA), puis mesurée par le test demi-Cooper du 1er décembre.
+/* VMA : estimée sur le 42'32 (10 km ≈ 91–92 % de VMA), puis mesurée par le test demi-Cooper du 3 décembre.
    Les séances de fractionné (vma:v=>…) sont écrites en % de VMA et se recalent sur la valeur mesurée. */
 const VMA_EST=15.4;                                    // km/h
 const vp=(v,pct)=>3600/(v*pct/100);                    // allure (s/km) à pct % de la VMA v
@@ -90,24 +90,24 @@ const PLAN_H=[
   tired:"2 × 6' au lieu de 3, à la même allure. On réduit le volume, jamais l'allure."}
  ]},
 {n:3,mon:"2026-11-30",phase:"Développement · vitesse",short:"Semaine chargée",
- goal:"Première semaine chargée : test VMA sur piste mardi, pour caler toutes les séances de fractionné de décembre, puis sortie longue progressive pilotée à la FC dimanche.",
+ goal:"Première semaine chargée : EF légère mardi, test VMA sur piste jeudi (frais, 4 jours après le seuil de dimanche) pour caler toutes les séances de fractionné de décembre, puis sortie longue progressive pilotée à la FC dimanche.",
  sessions:[
- {id:"h3a",date:"2026-12-01",type:"test",vmaTest:true,title:"Test VMA : demi-Cooper",short:"Piste · 6' au maximum, la distance donne ta VMA",
+ {id:"h3b",date:"2026-12-01",type:"ef",title:"EF + lignes droites",short:"35' sous 138 bpm + 4 lignes droites · avant le test",
+  goal:"Volume aérobie et activation de la foulée, sans fatigue, 48 h avant le test VMA.",
+  why:"Placée avant le test plutôt qu'après : sous 138 bpm, l'EF ne laisse aucune fatigue 48 h plus tard, et les 4 lignes droites réveillent la foulée sans entamer la fraîcheur. Si tu ne peux pas courir mardi, mercredi convient aussi.",
+  wu:{txt:["10' de trot, FC ≤ 128 bpm"],segs:[RC(600)]},
+  main:{txt:["35' en EF, FC ≤ 138 bpm","4 lignes droites de 80 m relâchées, retour en marchant"],segs:[EF(2100),...LD(4)]},
+  cd:{txt:["5' de trot lent"],segs:[RC(300)]},
+  tips:[EF_TIP,"Reste vraiment facile : le test de jeudi demande des jambes fraîches."],
+  tired:"30' en EF, sans les lignes droites."},
+ {id:"h3a",date:"2026-12-03",type:"test",vmaTest:true,title:"Test VMA : demi-Cooper",short:"Piste · 6' au maximum, la distance donne ta VMA",
   goal:"Mesurer ta vitesse maximale aérobie (VMA) : la vitesse à partir de laquelle ta consommation d'oxygène plafonne. C'est la référence de toutes les séances de fractionné.",
   why:"Le demi-Cooper (6' à la vitesse la plus élevée possible, de façon régulière) se fait seul, sur une piste, avec ta montre. 6 minutes correspondent à la durée qu'un coureur entraîné tient à sa VMA : ta vitesse moyenne est donc ta VMA, et le calcul est direct (distance en mètres ÷ 100 = VMA en km/h). Un test à paliers comme le VAMEVAL est un peu plus rigoureux, mais il demande une bande sonore, des plots tous les 20 m et quelqu'un pour noter. Le Cooper de 12' sous-estime la VMA, et un calcul à partir du 10 km dépend de ton endurance : c'est justement ce que le test va séparer.",
   wu:{txt:["20' en EF, FC ≤ 138 bpm","5' de gammes : montées de genoux, talons-fesses, pas chassés","3 accélérations progressives de 80 m, retour en marchant","3' de trot, puis place-toi sur la ligne"],segs:[EF(1200),S("W",{t:300}),...LD(3),TROT({t:180})]},
   main:{txt:["6' à la vitesse la plus élevée que tu peux tenir régulièrement","Départ à 1'33 – 1'35 au 400 m (≈ 3'53/km), regarde le chrono à chaque tour","Dernière minute : accélère si tu as de la réserve","À 6'00, la montre vibre : arrête-toi et repère ta position au 10 m près. Distance = tours complets × 400 m + la fin du dernier tour"],segs:[S("VM",{t:360,p:234,pr:null})]},
   cd:{txt:["3' de marche","12' de trot très lent, sans cible de FC"],segs:[S("W",{t:180}),TROT({t:720})]},
   tips:["Piste de 400 m, couloir 1, et bouton tour à chaque passage de la ligne : le GPS est trop imprécis sur piste pour un test.","Avant de partir, repère les marques tous les 100 m à partir de ta ligne de départ : c'est ce qui rend la mesure précise.","La régularité fait le résultat : un départ trop rapide coûte plus de mètres en fin de test qu'il n'en fait gagner au début.","Conditions : pas de séance dure dans les 48 h, pas de repas copieux dans les 3 h, et pas de test par grand vent.","Note aussi la FC maximale affichée à la fin : elle permet de vérifier tes zones Garmin.","Entre la distance dans l'onglet Allures & test : ta VMA et tes allures sont calculées, et les fractionnés des 8, 15 et 22 décembre se recalent automatiquement."],
-  tired:"Jambes lourdes ou mal dormi : ne fais pas le test, il sous-estimerait ta VMA. Cours l'EF du jeudi aujourd'hui et déplace le test au jeudi 3 décembre."},
- {id:"h3b",date:"2026-12-03",type:"ef",title:"Endurance fondamentale",short:"40' sous 138 bpm + 6 lignes droites",
-  goal:"Récupération active et volume aérobie.",
-  why:"Entre deux séances de la semaine la plus dense jusqu'ici, l'EF consolide sans fatiguer.",
-  wu:{txt:["10' de trot, FC ≤ 128 bpm"],segs:[RC(600)]},
-  main:{txt:["40' en EF, FC ≤ 138 bpm","6 lignes droites de 80 m, retour en marchant"],segs:[EF(2400),...LD(6)]},
-  cd:{txt:["5' de trot lent"],segs:[RC(300)]},
-  tips:[EF_TIP],
-  tired:"35' en EF, sans les lignes droites."},
+  tired:"Jambes lourdes, mal dormi ou piste fermée : ne fais pas le test, il sous-estimerait ta VMA. Déplace-le au samedi 5 décembre, et remplace alors la sortie progressive du dimanche par 50' d'EF pure sous 138 bpm."},
  {id:"h3c",date:"2026-12-06",type:"long",title:"Sortie longue progressive en 3 tiers",short:"Pilotée à la FC, de l'EF au haut de la zone 3",
   goal:"Endurance aérobie et capacité à accélérer en fin de sortie, sans jamais atteindre le seuil.",
   why:"Chaque tiers monte d'un cran de FC. Le dernier se court en haut de zone 3, juste sous le seuil : c'est l'intensité qui développe l'endurance aérobie sans coûter autant qu'une séance de qualité.",
