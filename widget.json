@@ -1,0 +1,1346 @@
+{
+ "version": 1,
+ "generated": "2026-12-20T21:38:30.352Z",
+ "cycles": [
+  {
+   "id": "hiver",
+   "name": "Hiver 2026",
+   "full": "Entretien & progression",
+   "from": "2026-11-16",
+   "to": "2026-12-31",
+   "showFrom": "2026-11-15",
+   "lastMove": "2026-12-31",
+   "zones": [
+    {
+     "k": "R",
+     "n": "Récupération",
+     "c": "#94a3b8",
+     "r": "≈ 6'30 – 7'00 (indicatif)",
+     "fc": "≤ 128 bpm"
+    },
+    {
+     "k": "E",
+     "n": "Endurance fondamentale",
+     "c": "#22c55e",
+     "r": "≈ 6'00 – 6'30 (indicatif)",
+     "fc": "≤ 138 bpm"
+    },
+    {
+     "k": "AA",
+     "n": "Endurance active",
+     "c": "#14b8a6",
+     "r": "≈ 4'45 – 5'20 (indicatif)",
+     "fc": "139 – 157 bpm"
+    },
+    {
+     "k": "SE",
+     "n": "Seuil",
+     "c": "#f59e0b",
+     "r": "4'27 – 4'32",
+     "fc": "≈ 168 – 178 bpm"
+    },
+    {
+     "k": "AK",
+     "n": "Allure 10 km",
+     "c": "#a855f7",
+     "r": "4'13 – 4'17",
+     "fc": "> 176 bpm"
+    },
+    {
+     "k": "A5",
+     "n": "Allure 5 km / VMA longue",
+     "c": "#f97316",
+     "r": "4'02 – 4'07",
+     "fc": "zone 5"
+    },
+    {
+     "k": "VM",
+     "n": "Vitesse / VMA courte",
+     "c": "#ef4444",
+     "r": "3'45 – 3'55",
+     "fc": "non pertinent"
+    }
+   ],
+   "weeks": [
+    {
+     "n": 1,
+     "mon": "2026-11-16",
+     "phase": "Récupération post-10 km",
+     "short": "Aucune intensité",
+     "goal": "Éliminer la fatigue du 10 km du 15 novembre, couru à 95 % de ta FC max. Tout se court à la FC, sans aucune allure imposée. Ton mollet passe avant tout."
+    },
+    {
+     "n": 2,
+     "mon": "2026-11-23",
+     "phase": "Reprise de la qualité",
+     "short": "Fartlek et premier seuil",
+     "goal": "Retrouver les allures rapides sans brutalité : un fartlek varié mardi, un seuil court dimanche. Tout le reste en EF sous 138 bpm."
+    },
+    {
+     "n": 3,
+     "mon": "2026-11-30",
+     "phase": "Développement · vitesse",
+     "short": "Semaine chargée",
+     "goal": "Première semaine chargée : EF légère mardi, test VMA sur piste jeudi (frais, 4 jours après le seuil de dimanche) pour caler toutes les séances de fractionné de décembre, puis sortie longue progressive pilotée à la FC dimanche."
+    },
+    {
+     "n": 4,
+     "mon": "2026-12-07",
+     "phase": "Développement · seuil",
+     "short": "Semaine la plus chargée",
+     "goal": "Pic de charge du cycle : fractionné long à double allure mardi, 6 km au seuil dimanche. Le jeudi reste une EF pure."
+    },
+    {
+     "n": 5,
+     "mon": "2026-12-14",
+     "phase": "Assimilation",
+     "short": "Volume −25 %",
+     "goal": "Semaine allégée : on garde un peu de vitesse et on coupe le volume. C'est pendant ces semaines que le corps assimile le travail des deux précédentes."
+    },
+    {
+     "n": 6,
+     "mon": "2026-12-21",
+     "phase": "Développement · fêtes",
+     "short": "Charge modérée, souple",
+     "goal": "Dernier bloc de travail avant le bilan. Les séances peuvent glisser d'un jour selon les fêtes : garde seulement 48 h entre deux séances dures."
+    },
+    {
+     "n": 7,
+     "mon": "2026-12-28",
+     "phase": "Bilan de fin d'année",
+     "short": "Allégée + test 5 km",
+     "goal": "Arriver frais au test du 31 décembre, qui mesure ton niveau au 1er janvier."
+    }
+   ],
+   "sessions": [
+    {
+     "id": "h1a",
+     "date": "2026-11-17",
+     "wk": 1,
+     "type": "recup",
+     "typeName": "Récupération",
+     "typeColor": "#94a3b8",
+     "title": "Footing de déblocage",
+     "short": "25' très faciles, FC ≤ 128 bpm",
+     "goal": "Régénération : relancer la circulation pour réparer les fibres musculaires, sans créer de nouveau stress.",
+     "why": "Deux jours après un 10 km couru à fond, les muscles sont encore marqués. Un footing très lent récupère mieux que le repos complet, à condition de rester sous 128 bpm, même si l'allure te paraît ridiculement lente.",
+     "wu": [
+      "5' de marche active"
+     ],
+     "main": [
+      "25' en récupération, FC ≤ 128 bpm (zone 1 – bas de zone 2)",
+      "Terrain souple si possible (parc, Bois de Vincennes)"
+     ],
+     "cd": [
+      "5' de marche",
+      "Mobilité des chevilles et des mollets (hors chrono)"
+     ],
+     "tips": [
+      "Si la FC dépasse 128 bpm, marche quelques secondes : c'est normal et voulu.",
+      "Au moindre signe au mollet (douleur ≥ 3/10), arrête et marche."
+     ],
+     "tired": "Courbatures marquées : 30' de marche ou de vélo, ou repos complet. Aucune conséquence sur la suite.",
+     "min": 35,
+     "km": 4.5,
+     "hard": false,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h1b",
+     "date": "2026-11-19",
+     "wk": 1,
+     "type": "ef",
+     "typeName": "Endurance fondamentale",
+     "typeColor": "#22c55e",
+     "title": "EF + lignes droites",
+     "short": "30' sous 138 bpm et 4 accélérations relâchées",
+     "goal": "Relancer la base aérobie et la coordination de la foulée.",
+     "why": "L'EF sous 138 bpm développe les capillaires et les mitochondries sans fatiguer. Les lignes droites de 80 m sont trop courtes pour produire du lactate : elles réveillent la foulée sans entamer la récupération.",
+     "wu": [
+      "10' de trot, FC ≤ 128 bpm"
+     ],
+     "main": [
+      "30' en endurance fondamentale, FC ≤ 138 bpm",
+      "4 lignes droites de 80 m relâchées (≈ 90 % de ta vitesse max, pas un sprint), retour en marchant (45\")"
+     ],
+     "cd": [
+      "5' de trot lent"
+     ],
+     "tips": [
+      "Au-dessus de 138 bpm, ralentis, et marche quelques secondes si besoin. L'allure n'a aucune importance : c'est la FC qui fixe l'intensité.",
+      "Lignes droites seulement si le mollet ne tire pas du tout.",
+      "Cherche la fréquence plutôt que l'amplitude, sans modifier volontairement ta foulée."
+     ],
+     "tired": "35' en EF sans les lignes droites.",
+     "min": 49,
+     "km": 7.6,
+     "hard": false,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h1c",
+     "date": "2026-11-22",
+     "wk": 1,
+     "type": "long",
+     "typeName": "Sortie longue",
+     "typeColor": "#3b82f6",
+     "title": "Sortie EF",
+     "short": "45' en aisance, FC ≤ 138 bpm",
+     "goal": "Reprendre du volume en douceur : la sortie longue de la semaine, sans aucune intensité.",
+     "why": "Une semaine après la course, l'objectif est de retrouver le plaisir de courir et de relancer l'endurance. La FC sous 138 bpm garantit que la sortie reste une séance de récupération active.",
+     "wu": [
+      "10' de trot, FC ≤ 128 bpm"
+     ],
+     "main": [
+      "35' en EF, FC ≤ 138 bpm",
+      "6 lignes droites de 80 m, retour en marchant"
+     ],
+     "cd": [
+      "5' de trot lent"
+     ],
+     "tips": [
+      "Au-dessus de 138 bpm, ralentis, et marche quelques secondes si besoin. L'allure n'a aucune importance : c'est la FC qui fixe l'intensité.",
+      "Choisis un parcours plat : en côte, la FC monte vite au-dessus de 138."
+     ],
+     "tired": "40' en EF, sans les lignes droites.",
+     "min": 56,
+     "km": 8.7,
+     "hard": false,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h2a",
+     "date": "2026-11-24",
+     "wk": 2,
+     "type": "fart",
+     "typeName": "Variation d'allure",
+     "typeColor": "#ec4899",
+     "title": "Fartlek pyramidal 1-2-3-2-1",
+     "short": "Toutes les allures dans une séance continue",
+     "goal": "Réactiver la VO₂max, l'allure 10 km et le seuil dans une seule séance, avec des récupérations courtes en trot.",
+     "why": "Le fartlek pyramidal fait passer d'une allure à l'autre sans arrêt complet. Chaque bloc est court, donc la reprise reste douce, mais toutes les sensations sont rappelées. Plus le bloc est long, plus il est lent.",
+     "wu": [
+      "20' en EF, FC ≤ 138 bpm",
+      "5' de gammes : montées de genoux, talons-fesses, pas chassés",
+      "3 lignes droites de 80 m relâchées, retour en marchant"
+     ],
+     "main": [
+      "1' à 4'02 – 4'07/km, puis 30\" de trot",
+      "2' à 4'13 – 4'17/km, puis 1' de trot",
+      "3' à 4'27 – 4'32/km, puis 1'30 de trot",
+      "2' à 4'13 – 4'17/km, puis 1' de trot",
+      "1' à 4'02 – 4'07/km"
+     ],
+     "cd": [
+      "10' de trot lent, sans cible de FC"
+     ],
+     "tips": [
+      "Ce n'est pas un test : chaque bloc doit rester maîtrisé.",
+      "Les récupérations se font en trot, sans cible de FC : le cœur n'a pas le temps de redescendre sous 138."
+     ],
+     "tired": "Seulement la montée : 1' – 2' – 3', puis le retour au calme.",
+     "min": 51,
+     "km": 8.2,
+     "hard": true,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h2b",
+     "date": "2026-11-26",
+     "wk": 2,
+     "type": "ef",
+     "typeName": "Endurance fondamentale",
+     "typeColor": "#22c55e",
+     "title": "Endurance fondamentale",
+     "short": "35' sous 138 bpm + 5 lignes droites",
+     "goal": "Récupérer du mardi et entretenir la base aérobie.",
+     "why": "C'est la séance que l'on gâche le plus souvent en la courant trop vite. Sous 138 bpm, elle prépare le dimanche au lieu de le compromettre.",
+     "wu": [
+      "10' de trot, FC ≤ 128 bpm"
+     ],
+     "main": [
+      "35' en EF, FC ≤ 138 bpm",
+      "5 lignes droites de 80 m, retour en marchant"
+     ],
+     "cd": [
+      "5' de trot lent"
+     ],
+     "tips": [
+      "Au-dessus de 138 bpm, ralentis, et marche quelques secondes si besoin. L'allure n'a aucune importance : c'est la FC qui fixe l'intensité."
+     ],
+     "tired": "30' en EF, sans les lignes droites.",
+     "min": 55,
+     "km": 8.5,
+     "hard": false,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h2c",
+     "date": "2026-11-29",
+     "wk": 2,
+     "type": "long",
+     "typeName": "Sortie longue",
+     "typeColor": "#3b82f6",
+     "title": "Sortie longue avec seuil 3 × 6'",
+     "short": "Premier seuil du cycle · point de contrôle 1",
+     "goal": "Seuil lactique : retrouver l'intensité « confortablement dure », encadrée par de l'endurance fondamentale.",
+     "why": "Ton nouveau seuil (4'27 – 4'32) découle de ton 42'32. Trois blocs de 6' suffisent pour le réactiver sans fatigue excessive, et les 15' d'EF qui suivent entretiennent l'endurance.",
+     "wu": [
+      "20' en EF, FC ≤ 138 bpm"
+     ],
+     "main": [
+      "3 × 6' au seuil à 4'27 – 4'32/km",
+      "Récupération : 2' de trot après chaque bloc",
+      "Puis 15' en EF, FC ≤ 138 bpm (ralentis autant qu'il faut pour que le cœur redescende)"
+     ],
+     "cd": [
+      "5' de trot lent"
+     ],
+     "tips": [
+      "Le seuil est « confortablement dur » : tu peux dire une phrase courte.",
+      "Ne descends pas sous 4'25 : plus vite, ce n'est plus du seuil."
+     ],
+     "tired": "2 × 6' au lieu de 3, à la même allure. On réduit le volume, jamais l'allure.",
+     "check": "Note la FC moyenne et la FC de fin du 3e bloc. Repère : 3e bloc à 4'27 – 4'32 qui finit sous 178 bpm = seuil intact, le cycle continue comme prévu. FC au-dessus de 180 ou allure qui glisse vers 4'40 = récupération incomplète : en semaine 3, fais 2 séries au lieu de 3 mardi et retire le dernier tiers de la sortie progressive.",
+     "min": 64,
+     "km": 11.2,
+     "hard": true,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h3b",
+     "date": "2026-12-01",
+     "wk": 3,
+     "type": "ef",
+     "typeName": "Endurance fondamentale",
+     "typeColor": "#22c55e",
+     "title": "EF + lignes droites",
+     "short": "35' sous 138 bpm + 4 lignes droites · avant le test",
+     "goal": "Volume aérobie et activation de la foulée, sans fatigue, 48 h avant le test VMA.",
+     "why": "Placée avant le test plutôt qu'après : sous 138 bpm, l'EF ne laisse aucune fatigue 48 h plus tard, et les 4 lignes droites réveillent la foulée sans entamer la fraîcheur. Si tu ne peux pas courir mardi, mercredi convient aussi.",
+     "wu": [
+      "10' de trot, FC ≤ 128 bpm"
+     ],
+     "main": [
+      "35' en EF, FC ≤ 138 bpm",
+      "4 lignes droites de 80 m relâchées, retour en marchant"
+     ],
+     "cd": [
+      "5' de trot lent"
+     ],
+     "tips": [
+      "Au-dessus de 138 bpm, ralentis, et marche quelques secondes si besoin. L'allure n'a aucune importance : c'est la FC qui fixe l'intensité.",
+      "Reste vraiment facile : le test de jeudi demande des jambes fraîches."
+     ],
+     "tired": "30' en EF, sans les lignes droites.",
+     "min": 54,
+     "km": 8.4,
+     "hard": false,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h3a",
+     "date": "2026-12-03",
+     "wk": 3,
+     "type": "test",
+     "typeName": "Test",
+     "typeColor": "#06b6d4",
+     "title": "Test VMA : demi-Cooper",
+     "short": "Piste · 6' au maximum, la distance donne ta VMA",
+     "goal": "Mesurer ta vitesse maximale aérobie (VMA) : la vitesse à partir de laquelle ta consommation d'oxygène plafonne. C'est la référence de toutes les séances de fractionné.",
+     "why": "Le demi-Cooper (6' à la vitesse la plus élevée possible, de façon régulière) se fait seul, sur une piste, avec ta montre. 6 minutes correspondent à la durée qu'un coureur entraîné tient à sa VMA : ta vitesse moyenne est donc ta VMA, et le calcul est direct (distance en mètres ÷ 100 = VMA en km/h). Un test à paliers comme le VAMEVAL est un peu plus rigoureux, mais il demande une bande sonore, des plots tous les 20 m et quelqu'un pour noter. Le Cooper de 12' sous-estime la VMA, et un calcul à partir du 10 km dépend de ton endurance : c'est justement ce que le test va séparer.",
+     "wu": [
+      "20' en EF, FC ≤ 138 bpm",
+      "5' de gammes : montées de genoux, talons-fesses, pas chassés",
+      "3 accélérations progressives de 80 m, retour en marchant",
+      "3' de trot, puis place-toi sur la ligne"
+     ],
+     "main": [
+      "6' à la vitesse la plus élevée que tu peux tenir régulièrement",
+      "Départ à 1'33 – 1'35 au 400 m (≈ 3'53/km), regarde le chrono à chaque tour",
+      "Dernière minute : accélère si tu as de la réserve",
+      "À 6'00, la montre vibre : arrête-toi et repère ta position au 10 m près. Distance = tours complets × 400 m + la fin du dernier tour"
+     ],
+     "cd": [
+      "3' de marche",
+      "12' de trot très lent, sans cible de FC"
+     ],
+     "tips": [
+      "Piste de 400 m, couloir 1, et bouton tour à chaque passage de la ligne : le GPS est trop imprécis sur piste pour un test.",
+      "Avant de partir, repère les marques tous les 100 m à partir de ta ligne de départ : c'est ce qui rend la mesure précise.",
+      "La régularité fait le résultat : un départ trop rapide coûte plus de mètres en fin de test qu'il n'en fait gagner au début.",
+      "Conditions : pas de séance dure dans les 48 h, pas de repas copieux dans les 3 h, et pas de test par grand vent.",
+      "Note aussi la FC maximale affichée à la fin : elle permet de vérifier tes zones Garmin.",
+      "Entre la distance dans l'onglet Allures & test : ta VMA et tes allures sont calculées, et les fractionnés des 8, 15 et 22 décembre se recalent automatiquement."
+     ],
+     "tired": "Jambes lourdes, mal dormi ou piste fermée : ne fais pas le test, il sous-estimerait ta VMA. Déplace-le au samedi 5 décembre, et remplace alors la sortie progressive du dimanche par 50' d'EF pure sous 138 bpm.",
+     "min": 52,
+     "km": 8.1,
+     "hard": true,
+     "opt": false,
+     "race": false,
+     "test": true
+    },
+    {
+     "id": "h3c",
+     "date": "2026-12-06",
+     "wk": 3,
+     "type": "long",
+     "typeName": "Sortie longue",
+     "typeColor": "#3b82f6",
+     "title": "Sortie longue progressive en 3 tiers",
+     "short": "Pilotée à la FC, de l'EF au haut de la zone 3",
+     "goal": "Endurance aérobie et capacité à accélérer en fin de sortie, sans jamais atteindre le seuil.",
+     "why": "Chaque tiers monte d'un cran de FC. Le dernier se court en haut de zone 3, juste sous le seuil : c'est l'intensité qui développe l'endurance aérobie sans coûter autant qu'une séance de qualité.",
+     "wu": [
+      "10' de trot, FC ≤ 128 bpm"
+     ],
+     "main": [
+      "30' en EF, FC ≤ 138 bpm",
+      "20' en endurance active basse, FC 139 – 150 bpm",
+      "10' en endurance active haute, FC 150 – 157 bpm (≈ 4'45 – 4'55/km)"
+     ],
+     "cd": [
+      "5' de trot lent, sans cible de FC"
+     ],
+     "tips": [
+      "Si la FC dépasse 157 bpm dans le dernier tiers, ralentis : on reste sous le seuil.",
+      "La progression vient de la FC, pas de l'allure : un jour de vent, tu iras moins vite pour la même FC, et c'est correct."
+     ],
+     "tired": "Supprime le dernier tiers : 30' en EF + 20' à 139 – 150 bpm.",
+     "min": 75,
+     "km": 12.9,
+     "hard": false,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h4a",
+     "date": "2026-12-08",
+     "wk": 4,
+     "type": "frac",
+     "typeName": "Fractionné",
+     "typeColor": "#ef4444",
+     "title": "4 × 1200 m à double allure",
+     "short": "Piste · 800 m à allure 5 km, puis 400 m plus vite",
+     "goal": "Puissance aérobie et capacité à changer de rythme alors que la fatigue est déjà là, comme dans une fin de 10 km.",
+     "why": "Accélérer sur les 400 derniers mètres de chaque répétition apprend à relancer en état de fatigue. C'est ce qui t'a permis de finir en 4'11 au km 10 le 15 novembre : on l'entretient.",
+     "wu": [
+      "20' en EF, FC ≤ 138 bpm",
+      "5' de gammes : montées de genoux, talons-fesses, pas chassés",
+      "3 lignes droites de 80 m relâchées, retour en marchant"
+     ],
+     "main": [
+      "4 × 1200 m : 800 m en 3'18 (4'08/km), puis sans pause 400 m en 1'35 (3'58/km)",
+      "Récupération : 2'30 de trot"
+     ],
+     "cd": [
+      "10' de trot lent, sans cible de FC"
+     ],
+     "tips": [
+      "Contrôle au tour : 1'39 sur les deux premiers tours, 1'35 sur le dernier.",
+      "Le changement d'allure doit être net, mais sans sprint."
+     ],
+     "tired": "3 répétitions au lieu de 4.",
+     "min": 65,
+     "km": 11.4,
+     "hard": true,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h4b",
+     "date": "2026-12-10",
+     "wk": 4,
+     "type": "ef",
+     "typeName": "Endurance fondamentale",
+     "typeColor": "#22c55e",
+     "title": "EF pure",
+     "short": "50' sous 138 bpm, sans accélération",
+     "goal": "Absorber la charge de la semaine en entretenant l'endurance.",
+     "why": "Entre les deux séances les plus exigeantes du cycle, aucune accélération : uniquement du volume facile.",
+     "wu": [
+      "5' de trot, FC ≤ 128 bpm"
+     ],
+     "main": [
+      "50' en EF, FC ≤ 138 bpm"
+     ],
+     "cd": [
+      "5' de trot lent"
+     ],
+     "tips": [
+      "Au-dessus de 138 bpm, ralentis, et marche quelques secondes si besoin. L'allure n'a aucune importance : c'est la FC qui fixe l'intensité."
+     ],
+     "tired": "40' en EF.",
+     "min": 60,
+     "km": 9.5,
+     "hard": false,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h4c",
+     "date": "2026-12-13",
+     "wk": 4,
+     "type": "long",
+     "typeName": "Sortie longue",
+     "typeColor": "#3b82f6",
+     "title": "Sortie longue avec 3 × 2000 m au seuil",
+     "short": "6 km au seuil · point de contrôle 2",
+     "goal": "Seuil lactique : environ 27 minutes cumulées au seuil, la séance qui maintient le mieux ton niveau sur 10 km.",
+     "why": "Le seuil est la qualité qui se perd le plus vite sans entretien, et celle qui porte le plus ton 10 km. Trois blocs de 2000 m à allure constante, encadrés par de l'EF, en font une vraie sortie longue de qualité.",
+     "wu": [
+      "20' en EF, FC ≤ 138 bpm"
+     ],
+     "main": [
+      "3 × 2000 m en 9'00 (4'27 – 4'32/km)",
+      "Récupération : 2'30 de trot après chaque bloc",
+      "Puis 15' en EF, FC ≤ 138 bpm"
+     ],
+     "cd": [
+      "5' de trot lent"
+     ],
+     "tips": [
+      "Garde la même allure sur les 3 blocs. S'il le faut, réduis le nombre de blocs, jamais l'allure.",
+      "Parcours plat (berges de Seine, canal) pour une allure fiable."
+     ],
+     "tired": "2 × 2000 m + 10' d'EF.",
+     "check": "Note l'allure et la FC moyennes de chaque bloc. Repère : 3 blocs à 4'27 – 4'32, FC sous 178 bpm et dérive de 5 bpm maximum entre le 1er et le 3e = seuil maintenu, voire en progrès. 3e bloc qui glisse vers 4'38 ou FC au-dessus de 180 = fatigue : garde la semaine 5 telle quelle, et remplace la pyramide de la semaine 6 par 2 × 2000 m au seuil.",
+     "min": 75,
+     "km": 13.5,
+     "hard": true,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h5a",
+     "date": "2026-12-15",
+     "wk": 5,
+     "type": "frac",
+     "typeName": "Fractionné",
+     "typeColor": "#ef4444",
+     "title": "30-30 en 2 séries",
+     "short": "VMA courte, volume réduit",
+     "goal": "Garder la vitesse sans ajouter de fatigue.",
+     "why": "Le 30-30 sollicite la VO₂max avec très peu de fatigue musculaire : idéal pour une semaine allégée, qui réduit le volume mais pas l'intensité.",
+     "wu": [
+      "20' en EF, FC ≤ 138 bpm",
+      "5' de gammes : montées de genoux, talons-fesses, pas chassés",
+      "3 lignes droites de 80 m relâchées, retour en marchant"
+     ],
+     "main": [
+      "2 séries de 6 × (30\" vite à 3'45 – 3'50/km, soit ≈ 130 m, puis 30\" de trot)",
+      "3' de trot entre les séries"
+     ],
+     "cd": [
+      "10' de trot lent, sans cible de FC"
+     ],
+     "tips": [
+      "Sur 30\", l'allure de la montre réagit avec retard : fie-toi à la sensation (vite et relâché), la distance d'environ 130 m sert de repère.",
+      "Peut se faire sur route plate ou en parc."
+     ],
+     "tired": "Une seule série de 6.",
+     "min": 52,
+     "km": 8.3,
+     "hard": true,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h5b",
+     "date": "2026-12-17",
+     "wk": 5,
+     "type": "ef",
+     "typeName": "Endurance fondamentale",
+     "typeColor": "#22c55e",
+     "title": "Endurance fondamentale",
+     "short": "35' sous 138 bpm",
+     "goal": "Récupération active.",
+     "why": "Volume réduit : une EF courte suffit pour entretenir.",
+     "wu": [
+      "5' de trot, FC ≤ 128 bpm"
+     ],
+     "main": [
+      "35' en EF, FC ≤ 138 bpm"
+     ],
+     "cd": [
+      "5' de trot lent"
+     ],
+     "tips": [
+      "Au-dessus de 138 bpm, ralentis, et marche quelques secondes si besoin. L'allure n'a aucune importance : c'est la FC qui fixe l'intensité."
+     ],
+     "tired": "Repos, ou 30' très faciles.",
+     "min": 45,
+     "km": 7.1,
+     "hard": false,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h5c",
+     "date": "2026-12-20",
+     "wk": 5,
+     "type": "long",
+     "typeName": "Sortie longue",
+     "typeColor": "#3b82f6",
+     "title": "La ligne 174 en EF",
+     "short": "La Défense → Saint-Ouen RER · 9 km, seulement la FC",
+     "goal": "Courir sans contrainte : endurance aérobie et plaisir, sur le trajet du bus 174.",
+     "why": "Pas d'allure, pas de chrono : uniquement la FC sous 138 bpm. Les 9 km de la ligne correspondent presque exactement aux 55' d'EF prévues dans cette semaine allégée, sans ajouter de volume. Le sens La Défense → Saint-Ouen met la seule descente au début, pendant l'échauffement ; dans l'autre sens, la montée finale vers La Défense ferait passer la FC au-dessus de 138.",
+     "wu": [
+      "Départ de l'arrêt La Défense : 5' de trot, FC ≤ 128 bpm, en descendant vers le Pont de Neuilly"
+     ],
+     "main": [
+      "Le reste de la ligne en EF, FC ≤ 138 bpm, allure libre : Neuilly, Levallois, Clichy, jusqu'à Saint-Ouen RER (≈ 50')",
+      "6 lignes droites de 80 m, relâchées, une fois arrivé à Saint-Ouen"
+     ],
+     "cd": [
+      "5' de trot lent"
+     ],
+     "tips": [
+      "Au-dessus de 138 bpm, ralentis, et marche quelques secondes si besoin. L'allure n'a aucune importance : c'est la FC qui fixe l'intensité.",
+      "Aux feux, arrête-toi simplement, sans mettre la montre en pause : la FC redescend, c'est très bien.",
+      "La Forerunner 55 n'affiche pas de tracé : garde le GPX sur le téléphone, ou suis les 27 arrêts du 174, qui jalonnent tout le parcours.",
+      "Pars vers 9 h 30 – 10 h : il fait jour et les grands axes de Levallois et Clichy sont calmes le dimanche matin. Retour possible en 174, ou en RER C / métro 14 depuis Saint-Ouen."
+     ],
+     "tired": "45' en EF.",
+     "min": 66,
+     "km": 10.3,
+     "hard": false,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h6a",
+     "date": "2026-12-22",
+     "wk": 6,
+     "type": "frac",
+     "typeName": "Fractionné",
+     "typeColor": "#ef4444",
+     "title": "Pyramide 400-800-1200, descente plus rapide",
+     "short": "Piste · finir plus vite qu'on a commencé",
+     "goal": "VMA et seuil haut. La descente se court 2 à 3 s/km plus vite que la montée, pour apprendre à finir fort.",
+     "why": "La montée habitue à tenir des fractions de plus en plus longues, la descente plus rapide travaille la capacité à accélérer en fatigue. 4,8 km de travail au total, la dose d'une semaine chargée.",
+     "wu": [
+      "20' en EF, FC ≤ 138 bpm",
+      "5' de gammes : montées de genoux, talons-fesses, pas chassés",
+      "3 lignes droites de 80 m relâchées, retour en marchant"
+     ],
+     "main": [
+      "Montée : 400 m en 1'34 (3'55/km) · 800 m en 3'14 (4'03/km) · 1200 m en 4'58 (4'08/km)",
+      "Descente : 1200 m en 4'55 (4'06/km) · 800 m en 3'12 (4'00/km) · 400 m en 1'33 (3'52/km)",
+      "Récupération en trot : 1' · 1'30 · 2' · 2' · 1'30"
+     ],
+     "cd": [
+      "10' de trot lent, sans cible de FC"
+     ],
+     "tips": [
+      "Le 1200 m de la montée est le piège : 1'39 – 1'40 au tour, pas plus vite.",
+      "Si la descente devient impossible à tenir, cours-la à l'allure de la montée."
+     ],
+     "tired": "Supprime le 1200 m de la descente.",
+     "min": 66,
+     "km": 11.5,
+     "hard": true,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h6b",
+     "date": "2026-12-24",
+     "wk": 6,
+     "type": "ef",
+     "typeName": "Endurance fondamentale",
+     "typeColor": "#22c55e",
+     "title": "EF avant le réveillon",
+     "short": "45' sous 138 bpm + 4 lignes droites",
+     "goal": "Entretien aérobie et récupération du mardi.",
+     "why": "Une EF courue tôt dans la journée laisse le reste du 24 décembre libre, sans fatigue.",
+     "wu": [
+      "5' de trot, FC ≤ 128 bpm"
+     ],
+     "main": [
+      "40' en EF, FC ≤ 138 bpm",
+      "4 lignes droites de 80 m, retour en marchant"
+     ],
+     "cd": [
+      "5' de trot lent"
+     ],
+     "tips": [
+      "Au-dessus de 138 bpm, ralentis, et marche quelques secondes si besoin. L'allure n'a aucune importance : c'est la FC qui fixe l'intensité.",
+      "Peut être avancée au mercredi 23."
+     ],
+     "tired": "30' en EF.",
+     "min": 54,
+     "km": 8.5,
+     "hard": false,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h6c",
+     "date": "2026-12-27",
+     "wk": 6,
+     "type": "long",
+     "typeName": "Sortie longue",
+     "typeColor": "#3b82f6",
+     "title": "Sortie longue en alternance d'allures",
+     "short": "3 × (5' soutenu / 5' souple) au milieu d'une sortie EF",
+     "goal": "Endurance aérobie et capacité à relancer, deux jours après Noël.",
+     "why": "Alterner 5' soutenus et 5' souples, sans arrêt, apprend à récupérer en courant. Le cœur n'a pas le temps de redescendre sous 138 pendant les phases souples : elles se pilotent donc à l'allure, pas à la FC.",
+     "wu": [
+      "25' en EF, FC ≤ 138 bpm"
+     ],
+     "main": [
+      "3 × (5' à 4'40 – 4'45/km, puis 5' souple à 5'30 – 5'45/km), sans arrêt",
+      "Puis 10' en EF, FC ≤ 138 bpm"
+     ],
+     "cd": [
+      "5' de trot lent"
+     ],
+     "tips": [
+      "Les phases soutenues restent sous le seuil : si la FC dépasse 170, ralentis de 5 s/km.",
+      "Digestion des fêtes : si tu te sens lourd, remplace l'alternance par 60' d'EF."
+     ],
+     "tired": "2 alternances au lieu de 3.",
+     "min": 65,
+     "km": 11.3,
+     "hard": false,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h7a",
+     "date": "2026-12-29",
+     "wk": 7,
+     "type": "ef",
+     "typeName": "Endurance fondamentale",
+     "typeColor": "#22c55e",
+     "title": "Activation",
+     "short": "30' sous 138 bpm + 4 × 1' à allure 5 km",
+     "goal": "Garder le tonus avant le test, sans fatigue.",
+     "why": "Quatre minutes cumulées à allure 5 km suffisent à rappeler les sensations deux jours avant le test.",
+     "wu": [
+      "5' de trot, FC ≤ 128 bpm"
+     ],
+     "main": [
+      "30' en EF, FC ≤ 138 bpm",
+      "4 × 1' à 4'02 – 4'07/km, récupération 1' de trot"
+     ],
+     "cd": [
+      "5' de trot lent, sans cible de FC"
+     ],
+     "tips": [
+      "Aucune séance « pour se rassurer » en plus."
+     ],
+     "tired": "30' en EF, sans les accélérations.",
+     "min": 47,
+     "km": 7.7,
+     "hard": true,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "h7b",
+     "date": "2026-12-31",
+     "wk": 7,
+     "type": "test",
+     "typeName": "Test",
+     "typeColor": "#06b6d4",
+     "title": "Test 5 km de fin d'année",
+     "short": "Mesurer ton niveau · point de contrôle 3",
+     "goal": "Mesurer ton niveau au 1er janvier et vérifier que les acquis de la prépa 10 km sont conservés.",
+     "why": "Ton 42'32 équivaut à environ 20'24 sur 5 km (coefficient 2,085). Le test dit si tu as maintenu ce niveau, si tu l'as dépassé ou si les fêtes ont laissé une trace. Terrain plat obligatoire : piste (12,5 tours) ou boucle plate mesurée.",
+     "wu": [
+      "20' en EF, FC ≤ 138 bpm",
+      "5' de gammes",
+      "4 accélérations de 100 m, dont les 2 dernières à allure 5 km"
+     ],
+     "main": [
+      "5 km à fond mais réguliers",
+      "Km 1 à 3 : 4'04 – 4'06/km, sans t'emballer",
+      "Km 4 et 5 : accélère si tu as de la réserve"
+     ],
+     "cd": [
+      "15' de trot lent, sans cible de FC"
+     ],
+     "tips": [
+      "Conditions de course : chaussures de compétition, petit-déjeuner habituel.",
+      "Entre ton chrono dans « Mon ressenti » (champ durée) : le tableau de bord affiche le verdict.",
+      "Si une course de 5 km a lieu près de chez toi ce jour-là, elle peut remplacer le test."
+     ],
+     "tired": "Malade ou très fatigué : reporte le test au 2 ou 3 janvier, et fais 30' d'EF à la place.",
+     "check": "Lecture du chrono, par rapport à ton 42'32 (≈ 20'24 sur 5 km). 20'15 ou moins : progression. 20'16 à 20'45 : niveau maintenu, objectif rempli. Au-delà de 20'45 : légère baisse, normale avec les fêtes et rattrapable en 2 à 3 semaines.",
+     "min": 65,
+     "km": 11.5,
+     "hard": true,
+     "opt": false,
+     "race": false,
+     "test": false
+    }
+   ]
+  },
+  {
+   "id": "10k",
+   "name": "Prépa 10 km",
+   "full": "10 km HOKA Paris Centre",
+   "from": "2026-10-19",
+   "to": "2026-11-15",
+   "showFrom": "2026-10-19",
+   "lastMove": "2026-11-14",
+   "zones": [
+    {
+     "k": "Z1",
+     "n": "Récupération",
+     "c": "#94a3b8",
+     "r": "6'00 – 6'20",
+     "fc": "< 70 %"
+    },
+    {
+     "k": "Z2",
+     "n": "Endurance fondamentale",
+     "c": "#22c55e",
+     "r": "5'30 – 5'50",
+     "fc": "65 – 75 %"
+    },
+    {
+     "k": "Z3",
+     "n": "Seuil",
+     "c": "#f59e0b",
+     "r": "4'30 – 4'35",
+     "fc": "86 – 90 %"
+    },
+    {
+     "k": "Z4",
+     "n": "Allure 10 km",
+     "c": "#a855f7",
+     "r": "4'16 – 4'20",
+     "fc": "90 – 93 %"
+    },
+    {
+     "k": "Z5",
+     "n": "Allure 5 km / VMA longue",
+     "c": "#f97316",
+     "r": "4'05 – 4'10",
+     "fc": "93 – 96 %"
+    },
+    {
+     "k": "Z6",
+     "n": "Vitesse / VMA courte",
+     "c": "#ef4444",
+     "r": "3'45 – 3'55",
+     "fc": "non pertinent"
+    }
+   ],
+   "weeks": [
+    {
+     "n": 1,
+     "mon": "2026-10-19",
+     "phase": "Assimilation post-semi",
+     "short": "Récupération & réactivation",
+     "goal": "Digérer le semi du 18 octobre, puis relancer la qualité par le seuil, moins agressif que l'allure 10 km. Pas de travail à 4'18 cette semaine : les muscles ne sont pas prêts."
+    },
+    {
+     "n": 2,
+     "mon": "2026-10-26",
+     "phase": "Développement",
+     "short": "Semaine la plus chargée",
+     "goal": "Pic de charge de la préparation : VMA courte pour élever ton plafond, puis premier gros bloc à l'allure cible. Le jeudi reste vraiment facile pour encaisser."
+    },
+    {
+     "n": 3,
+     "mon": "2026-11-02",
+     "phase": "Spécifique & test",
+     "short": "Volume −15 %, qualité maintenue",
+     "goal": "Dernier stimulus intense avec des fractions plus rapides que l'allure cible, puis le test 5 km qui fixe ton allure de course. Le volume baisse légèrement : c'est le début de l'assimilation."
+    },
+    {
+     "n": 4,
+     "mon": "2026-11-09",
+     "phase": "Affûtage",
+     "short": "Volume −40 %, intensité gardée",
+     "goal": "Faire disparaître la fatigue en gardant le tonus : on réduit fortement le volume, pas l'intensité. L'organisme surcompense et tu arrives frais le 15."
+    }
+   ],
+   "sessions": [
+    {
+     "id": "w1a",
+     "date": "2026-10-20",
+     "wk": 1,
+     "type": "recup",
+     "typeName": "Récupération",
+     "typeColor": "#94a3b8",
+     "title": "Footing de déblocage",
+     "short": "30' très lents pour évacuer le semi",
+     "goal": "Régénération : relancer la circulation sanguine pour accélérer la réparation musculaire, sans créer de nouveau stress.",
+     "why": "Deux jours après un semi, les fibres musculaires sont encore micro-lésées. Un footing très lent récupère mieux que le repos complet, à condition de rester vraiment lent. C'est la seule séance du plan où l'allure n'a aucune importance, à part de ne pas aller trop vite.",
+     "wu": [
+      "3' de marche active, puis 2' de trot très lent"
+     ],
+     "main": [
+      "25' en récupération à 6'00 – 6'20/km",
+      "Terrain souple si possible (parc, chemins du Bois de Vincennes)"
+     ],
+     "cd": [
+      "5' de marche",
+      "Puis 5' de mobilité douce : hanches, chevilles, mollets (hors chrono)"
+     ],
+     "tips": [
+      "Si la montre affiche plus vite que 5'50/km, ralentis.",
+      "Foulée courte et légère, aucune recherche d'amplitude."
+     ],
+     "tired": "Courbatures marquées ou douleur supérieure à 3/10 : remplace par 30' de vélo ou de marche, ou par du repos. Aucune conséquence sur la suite.",
+     "min": 35,
+     "km": 5,
+     "hard": false,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "w1b",
+     "date": "2026-10-22",
+     "wk": 1,
+     "type": "ef",
+     "typeName": "Endurance fondamentale",
+     "typeColor": "#22c55e",
+     "title": "Endurance fondamentale + lignes droites",
+     "short": "45' faciles et 6 accélérations relâchées",
+     "goal": "Reconstruire le socle aérobie et réveiller la coordination neuromusculaire (foulée, cadence) après la récupération.",
+     "why": "Les lignes droites ne fatiguent pas : 80 m, c'est trop court pour produire du lactate. Elles rappellent au système nerveux la mécanique de vitesse avant le retour de la qualité dimanche.",
+     "wu": [
+      "10' de trot progressif, de 6'10 à 5'45/km"
+     ],
+     "main": [
+      "30' en endurance fondamentale à 5'30 – 5'50/km",
+      "6 lignes droites de 80 m relâchées (≈ 90 % de ta vitesse max, pas un sprint), retour en marchant (≈ 45\")"
+     ],
+     "cd": [
+      "5' de trot lent"
+     ],
+     "tips": [
+      "Lignes droites : buste haut, bras relâchés, cherche la fréquence plutôt que l'amplitude.",
+      "Vise une cadence ≥ 170 pas/min sur l'EF, ≥ 180 sur les lignes droites."
+     ],
+     "tired": "Jambes encore lourdes : 35' en EF, sans les lignes droites.",
+     "min": 51,
+     "km": 8.6,
+     "hard": false,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "w1c",
+     "date": "2026-10-25",
+     "wk": 1,
+     "type": "seuil",
+     "typeName": "Seuil",
+     "typeColor": "#f59e0b",
+     "title": "Seuil 3 × 8'",
+     "short": "Retour de la qualité · point de contrôle 1",
+     "goal": "Seuil lactique : repousser l'intensité à partir de laquelle le lactate s'accumule. C'est le socle d'une allure 10 km tenable pendant 43 minutes.",
+     "why": "Le seuil est moins agressif que l'allure 10 km : idéal une semaine après un semi pour relancer la qualité sans risque. 4'32/km correspond à ton seuil actuel estimé. Ton tempo du 1er octobre à 4'35 (FC moyenne 178) montre que cette zone reste exigeante pour toi : c'est là que se trouve ta plus grosse marge de progrès.",
+     "wu": [
+      "20' en EF à 5'40/km",
+      "3 accélérations progressives de 100 m, récupération en marchant"
+     ],
+     "main": [
+      "3 × 8' à 4'30 – 4'35/km",
+      "Récupération : 2' de trot à 6'00 – 6'20/km entre les blocs"
+     ],
+     "cd": [
+      "10' de trot lent"
+     ],
+     "tips": [
+      "Le 1er bloc doit sembler « presque trop facile » : c'est normal.",
+      "Respiration rythmée mais maîtrisée : tu peux dire une phrase courte, pas tenir une conversation.",
+      "Ne descends pas sous 4'28 : plus vite, ce n'est plus du seuil."
+     ],
+     "tired": "Fais 2 × 8' au lieu de 3, à la même allure. On réduit le volume, jamais l'allure.",
+     "check": "Note l'allure et la FC moyennes du 3e bloc. Repère : 4'32 tenus avec une FC inférieure à celle de ton tempo du 1er octobre (178) = bonne récupération, la semaine 2 se déroule comme prévu. 3e bloc plus lent que 4'40 ou arrêt nécessaire = le semi n'est pas digéré : en semaine 2, retire 1/3 des répétitions du mardi et la moitié du 3e bloc de dimanche.",
+     "min": 61,
+     "km": 11.6,
+     "hard": true,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "w2a",
+     "date": "2026-10-27",
+     "wk": 2,
+     "type": "frac",
+     "typeName": "Fractionné",
+     "typeColor": "#ef4444",
+     "title": "VMA courte 12 × 400 m",
+     "short": "Piste · élever ton plafond aérobie",
+     "goal": "Puissance aérobie (VO₂max) et économie de course : plus ton plafond monte, plus 4'18 représente une petite fraction de ton maximum, donc plus elle devient tenable.",
+     "why": "Des répétitions de 400 m à 3'52/km sollicitent fortement la VO₂max tout en restant assez courtes pour garder une belle foulée. Sur piste, le contrôle est simple : 1'33 au tour, soit 23\" aux 100 m.",
+     "wu": [
+      "20' en EF à 5'40/km",
+      "5' de gammes : montées de genoux, talons-fesses, pas chassés, foulées bondissantes",
+      "3 lignes droites de 80 m"
+     ],
+     "main": [
+      "12 × 400 m en 1'32 – 1'34 (3'50 – 3'55/km)",
+      "Récupération : 200 m en trot (≈ 1'15)"
+     ],
+     "cd": [
+      "10' de trot lent"
+     ],
+     "tips": [
+      "Les deux premières ne doivent pas descendre sous 1'32. Régularité avant vitesse : 2\" d'écart maximum entre ta plus rapide et ta plus lente.",
+      "Couloir 1 et tours manuels sur la Garmin : le GPS est imprécis sur piste."
+     ],
+     "tired": "8 à 10 répétitions au lieu de 12. Si tu ne tiens plus 1'35, arrête : la séance a fait son travail, la suite ne serait que de la fatigue.",
+     "min": 71,
+     "km": 13,
+     "hard": true,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "w2b",
+     "date": "2026-10-29",
+     "wk": 2,
+     "type": "ef",
+     "typeName": "Endurance fondamentale",
+     "typeColor": "#22c55e",
+     "title": "Footing progressif",
+     "short": "Volume facile avec une fin en accélération",
+     "goal": "Volume aérobie et apprentissage de l'accélération en légère fatigue, sans entamer la récupération entre deux séances clés.",
+     "why": "La progression s'arrête à 4'50/km, bien plus lent que le seuil : tu restes sous la zone qui fatigue. C'est la séance « facile » de la semaine la plus chargée. Elle doit le rester.",
+     "wu": [
+      "10' de trot à 6'00 – 6'10/km"
+     ],
+     "main": [
+      "25' en EF à 5'40/km",
+      "Puis 10' en progression : 3'20 à 5'20, 3'20 à 5'05, 3'20 à 4'50/km"
+     ],
+     "cd": [
+      "5' de trot lent"
+     ],
+     "tips": [
+      "Si mardi a été très dur, saute la progression : 40' en EF suffisent."
+     ],
+     "tired": "40' en EF sans progressif, ou 30' si les jambes sont lourdes.",
+     "min": 50,
+     "km": 8.8,
+     "hard": true,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "w2c",
+     "date": "2026-11-01",
+     "wk": 2,
+     "type": "spec",
+     "typeName": "Allure spécifique",
+     "typeColor": "#a855f7",
+     "title": "Sortie longue spécifique 3 × 2 km",
+     "short": "6 km à 4'18 · point de contrôle 2",
+     "goal": "Endurance spécifique : habituer l'organisme à tenir l'allure cible sur des segments longs (6 km cumulés), puis prolonger en endurance pour conserver un stimulus de sortie longue.",
+     "why": "C'est la séance qui dit le plus de choses sur l'objectif. Les 15' d'EF après le bloc entretiennent ton endurance de semi : c'est elle qui évitera de craquer entre le 7e et le 9e kilomètre.",
+     "wu": [
+      "20' en EF à 5'40/km",
+      "3 accélérations progressives de 100 m"
+     ],
+     "main": [
+      "3 × 2000 m à 4'18/km (8'36 par bloc)",
+      "Récupération : 2'30 de trot à 6'00 – 6'20/km",
+      "Enchaîne directement 15' en EF à 5'40/km"
+     ],
+     "cd": [
+      "5' de trot lent"
+     ],
+     "tips": [
+      "Parcours plat (Berges de Seine, canal Saint-Denis) pour une allure fiable.",
+      "Mets tes chaussures de course : c'est la répétition générale du matériel.",
+      "Premier bloc à 4'20, puis cale-toi sur 4'18. Ne gagne pas de temps au début."
+     ],
+     "tired": "2 × 2 km + 10' d'EF. Si même 2 blocs semblent impossibles, fais 45' d'EF et déplace cette séance au lundi.",
+     "check": "Note ton RPE (effort ressenti de 1 à 10) sur le 3e bloc et l'écart de FC moyenne entre le 1er et le 3e. Repère : 3e bloc à 4'18 avec RPE ≤ 7 et dérive ≤ 5 bpm = très bon signe pour 43'. RPE 9, ou allure qui glisse vers 4'25 = 43' sera très difficile, le test du 8 novembre tranchera.",
+     "min": 74,
+     "km": 14.3,
+     "hard": true,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "w3a",
+     "date": "2026-11-03",
+     "wk": 3,
+     "type": "frac",
+     "typeName": "Fractionné",
+     "typeColor": "#ef4444",
+     "title": "Fractionné long 5 × 1200 m",
+     "short": "Piste · rendre 4'18 confortable",
+     "goal": "Puissance aérobie sur des efforts d'environ 5 minutes, à une allure légèrement plus rapide que l'allure 10 km : après cette séance, 4'18 doit paraître maîtrisée.",
+     "why": "Courir 10 s/km plus vite que l'allure cible améliore la tolérance à l'acidité musculaire et l'économie de course à 4'18. Une répétition = 3 tours de piste à ≈ 1'39 le tour.",
+     "wu": [
+      "20' en EF à 5'40/km",
+      "5' de gammes",
+      "3 lignes droites de 80 m"
+     ],
+     "main": [
+      "5 × 1200 m en 4'55 – 5'00 (4'06 – 4'10/km)",
+      "Récupération : 2' de trot"
+     ],
+     "cd": [
+      "10' de trot lent"
+     ],
+     "tips": [
+      "Contrôle au tour : 1'38 – 1'40. Le 2e tour est celui où l'on ralentit sans s'en rendre compte.",
+      "La dernière doit être aussi rapide que la première, pas plus."
+     ],
+     "tired": "4 × 1200 m à la même allure.",
+     "min": 71,
+     "km": 13.3,
+     "hard": true,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "w3b",
+     "date": "2026-11-05",
+     "wk": 3,
+     "type": "ef",
+     "typeName": "Endurance fondamentale",
+     "typeColor": "#22c55e",
+     "title": "Endurance fondamentale",
+     "short": "Récupération active avant le test",
+     "goal": "Récupération active entre le fractionné et le test, entretien aérobie.",
+     "why": "Arriver frais au test est plus important que n'importe quel kilomètre supplémentaire. Un test fait en état de fatigue fausserait ton allure de course.",
+     "wu": [
+      "10' de trot à 6'00/km"
+     ],
+     "main": [
+      "30' en EF à 5'30 – 5'50/km",
+      "5 lignes droites de 80 m, retour en marchant"
+     ],
+     "cd": [
+      "5' de trot lent"
+     ],
+     "tips": [
+      "Si le doute existe entre faire plus ou moins : fais moins."
+     ],
+     "tired": "30' très faciles, ou repos complet pour maximiser le test.",
+     "min": 50,
+     "km": 8.4,
+     "hard": false,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "w3c",
+     "date": "2026-11-08",
+     "wk": 3,
+     "type": "test",
+     "typeName": "Test",
+     "typeColor": "#06b6d4",
+     "title": "Test 5 km chrono",
+     "short": "Mesurer ta forme · point de contrôle 3",
+     "goal": "Mesurer ta forme réelle pour fixer ton allure de course. Un 5 km à fond prédit ton 10 km de façon fiable (coefficient × 2,085).",
+     "why": "Sept jours avant la course, l'effort est assez court pour être récupéré à temps et assez long pour être prédictif. Terrain plat obligatoire : la piste (12,5 tours) ou une boucle plate mesurée.",
+     "wu": [
+      "20' en EF à 5'40/km",
+      "5' de gammes",
+      "4 accélérations de 100 m, dont les 2 dernières à allure 5 km"
+     ],
+     "main": [
+      "5 km à fond, mais régulier",
+      "Km 1 à 3 : 4'05 – 4'10/km, sans t'emballer",
+      "Km 4 et 5 : accélère si tu as de la réserve"
+     ],
+     "cd": [
+      "15' de trot très lent"
+     ],
+     "tips": [
+      "Fais-le en conditions de course : chaussures de compétition, petit-déjeuner habituel.",
+      "Entre ton chrono dans l'onglet « Allures & test » juste après."
+     ],
+     "tired": "Malade ou très fatigué : remplace par 3 × 1600 m à 4'18, récupération 2', et pars le jour J sur 4'22 par prudence.",
+     "check": "Point décisif. ≤ 20'35 → plan A, départ à 4'18 pour 43'. 20'36 – 21'05 → allure 4'21 – 4'23 (≈ 43'40). 21'06 – 21'35 → 4'24 – 4'26 (≈ 44'15). Au-delà → 4'27 ou plus, objectif record personnel. Le calculateur fait le calcul exact.",
+     "min": 65,
+     "km": 12,
+     "hard": true,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "w4a",
+     "date": "2026-11-10",
+     "wk": 4,
+     "type": "spec",
+     "typeName": "Allure spécifique",
+     "typeColor": "#a855f7",
+     "title": "Rappel allure + vitesse",
+     "short": "3 km à allure course + 4 × 200 m",
+     "goal": "Graver l'allure de course dans les jambes et garder les sensations de vitesse, avec un volume réduit.",
+     "why": "En affûtage, on baisse le volume d'environ 40 % mais pas l'intensité : couper la vitesse rendrait les jambes « molles » le jour J. Les 200 m réveillent la fréquence et rendent l'allure de course plus facile par contraste.",
+     "wu": [
+      "20' en EF à 5'40/km",
+      "5' de gammes",
+      "2 lignes droites de 80 m"
+     ],
+     "main": [
+      "3 × 1000 m à ton allure de course (4'18 ou celle fixée par le test), récupération 1'30 en trot",
+      "3' de trot",
+      "4 × 200 m en 45 – 46\" (3'45 – 3'50/km), récupération 200 m en trot"
+     ],
+     "cd": [
+      "10' de trot lent"
+     ],
+     "tips": [
+      "Les 1000 m doivent sembler contrôlés. S'ils sont durs, ce n'est pas grave : la fraîcheur arrive en fin de semaine.",
+      "Pas de séance « pour se rassurer » en plus."
+     ],
+     "tired": "2 × 1000 m + 4 × 200 m.",
+     "min": 63,
+     "km": 11.2,
+     "hard": true,
+     "opt": false,
+     "race": true,
+     "test": false
+    },
+    {
+     "id": "w4b",
+     "date": "2026-11-12",
+     "wk": 4,
+     "type": "ef",
+     "typeName": "Endurance fondamentale",
+     "typeColor": "#22c55e",
+     "title": "Footing d'affûtage",
+     "short": "35' légers avec 3 rappels d'allure",
+     "goal": "Fraîcheur : entretenir le tonus musculaire et les repères d'allure sans aucune fatigue.",
+     "why": "Trois minutes cumulées à allure course suffisent à garder les sensations. Tout le reste sert à faire circuler le sang.",
+     "wu": [
+      "10' de trot à 6'00/km"
+     ],
+     "main": [
+      "15' en EF à 5'40/km",
+      "3 × 1' à allure de course, récupération 1' en EF"
+     ],
+     "cd": [
+      "5' de trot lent"
+     ],
+     "tips": [
+      "Prépare ton matériel ce soir-là : dossard, chaussures, gel éventuel."
+     ],
+     "tired": "20' très faciles.",
+     "min": 36,
+     "km": 6.3,
+     "hard": true,
+     "opt": false,
+     "race": true,
+     "test": false
+    },
+    {
+     "id": "w4o",
+     "date": "2026-11-14",
+     "wk": 4,
+     "type": "recup",
+     "typeName": "Récupération",
+     "typeColor": "#94a3b8",
+     "title": "Déblocage (optionnel)",
+     "short": "15' très légers la veille",
+     "goal": "Réveiller les jambes la veille, si tu en ressens le besoin. Facultatif : ne compte pas dans les 12 séances.",
+     "why": "Certains coureurs se sentent « rouillés » après un jour de repos. Si ce n'est pas ton cas, repos complet.",
+     "wu": [
+      "5' de marche puis trot"
+     ],
+     "main": [
+      "10' en EF très facile",
+      "3 accélérations de 15\", récupération en marchant"
+     ],
+     "cd": [
+      "Quelques minutes de marche"
+     ],
+     "tips": [
+      "Repas du soir riche en glucides et connu : pâtes, riz, pas de nouveauté."
+     ],
+     "tired": "Repos complet.",
+     "min": 20,
+     "km": 3,
+     "hard": false,
+     "opt": true,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "w4c",
+     "date": "2026-11-15",
+     "wk": 4,
+     "type": "race",
+     "typeName": "Course",
+     "typeColor": "#facc15",
+     "title": "10 km HOKA Paris Centre",
+     "short": "Départ 9h30 · rue de Rivoli",
+     "goal": "Jour J. Exécuter le plan d'allure : patience jusqu'au 8e kilomètre, puis tout donner.",
+     "why": "Sur 10 km, partir trop vite coûte cher : chaque seconde gagnée au premier kilomètre se repaie au double entre les kilomètres 7 et 9. La régularité est la stratégie la plus rapide.",
+     "wu": [
+      "Petit-déjeuner vers 6h30 (3 h avant)",
+      "Échauffement de 15' à partir de 8h55 : 10' de trot, 3' de gammes, 3 accélérations progressives jusqu'à l'allure de course",
+      "Entrée dans le sas vers 9h20"
+     ],
+     "main": [
+      "Km 1 : 2 s plus lent que l'allure prévue, malgré la foule",
+      "Km 2 à 5 : allure prévue, passage aux 5 km en ≈ 21'28 pour 43'",
+      "Km 6 à 8 : la zone mentale, reste sur l'allure, relâche les épaules",
+      "Km 9 : relance de 1 à 2 s",
+      "Km 10 : tout ce qui reste, accélération finale sur l'avenue de l'Opéra"
+     ],
+     "cd": [
+      "10' de marche et de trot très lent",
+      "Hydratation, puis un vrai repas"
+     ],
+     "tips": [
+      "Tours manuels à chaque panneau kilométrique : le GPS est imprécis entre les immeubles.",
+      "Place-toi dans le sas correspondant à 43 – 45' pour ne pas zigzaguer.",
+      "Chaussures déjà testées sur la séance 3 × 2 km : rien de nouveau ce jour-là.",
+      "Un gel 15' avant le départ est possible si tu en as l'habitude, inutile pendant la course."
+     ],
+     "tired": "Si la forme du jour n'y est pas (sommeil, chaleur, maladie), pars sur 4'22 et accélère à partir du 6e km si les sensations sont bonnes.",
+     "min": 69,
+     "km": 13.2,
+     "hard": true,
+     "opt": false,
+     "race": true,
+     "test": false
+    }
+   ]
+  }
+ ]
+}

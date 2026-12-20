@@ -1,0 +1,26 @@
+# Régénère widget.json (lu par l'app et les widgets iPhone / Mac) quand le plan change.
+name: widget.json
+on:
+  push:
+    branches: [main]
+    paths: ["js/plan.js", "js/plan-hiver.js", "tools/export-widget.mjs"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/export-widget.mjs
+      - name: Commit widget.json
+        run: |
+          if git diff --quiet -- widget.json; then echo "Aucun changement"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add widget.json
+          git commit -m "widget.json : programme mis à jour"
+          git push
