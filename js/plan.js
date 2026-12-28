@@ -155,7 +155,7 @@ const PLAN=[
 /* Prépare les séances d'un cycle : semaine, cycle, segments, durée, distance, séance dure ou non. */
 const isQ=z=>Z[z].lvl>=3.4;
 /* ligne droite / accélération : courte, sans allure imposée (le GPS n'est pas fiable sur si peu) */
-const isStride=x=>(x.z==="Z6"||x.z==="VM")&&x.pr===undefined&&((x.d!=null&&x.d<=200)||(x.t!=null&&x.t<=30));
+const isStride=x=>(x.z==="Z6"||x.z==="VM"||x.z==="VP")&&x.pr===undefined&&((x.d!=null&&x.d<=200)||(x.t!=null&&x.t<=30));
 function calcSess(s){
   s.segs=[...s.wu.segs,...s.main.segs,...s.cd.segs];let t=0,d=0;s.segs.forEach(x=>{const r=st(x);t+=r.t;d+=r.d;});s.t=t;s.d=d/1000;
   s.hard=s.main.segs.some(x=>isQ(x.z)&&!isStride(x));

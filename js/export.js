@@ -2,19 +2,19 @@
 /* Aucun serveur, aucun compte Garmin : tout est généré dans le navigateur. */
 
 const ascii=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘]/g,"'").replace(/[–—]/g,"-").replace(/×/g,"x").replace(/[^\x20-\x7e]/g,"");
-const ZSHORT={W:"Marche",Z1:"Recup",Z2:"EF",Z3:"Seuil",Z4:"Allure 10K",Z5:"Allure 5K",Z6:"Vitesse",R:"Recup",E:"EF",AA:"Active",SE:"Seuil",AK:"Allure 10K",A5:"Allure 5K",VM:"Vitesse"};
+const ZSHORT={RP:"Recup",EP:"EF",AP:"Active",SP:"Seuil",KP:"Allure 10K",FP:"Allure 5K",VP:"Vitesse",TQ:"Technique",W:"Marche",Z1:"Recup",Z2:"EF",Z3:"Seuil",Z4:"Allure 10K",Z5:"Allure 5K",Z6:"Vitesse",R:"Recup",E:"EF",AA:"Active",SE:"Seuil",AK:"Allure 10K",A5:"Allure 5K",VM:"Vitesse"};
 
 /* Cible FC d'un segment : [min, max] en bpm, ou null. Ordre : seg.hr (null = libre) > zone pilotée à la FC.
    Une allure explicite (seg.pr) l'emporte : le segment est alors piloté à l'allure. */
 function hrRange(seg){
-  if(seg.z==="W"||seg.pr!==undefined)return null;
+  if(seg.z==="W"||Z[seg.z].free||seg.pr!==undefined)return null;
   if(seg.hr!==undefined)return seg.hr;
   return Z[seg.z].hr||null;
 }
 /* Allure cible d'un segment : [allure lente, allure rapide] en s/km, ou null (cible libre).
    Ordre : plage exacte du plan (seg.pr) > zone du plan (tableau « Tes zones »). Aucun élargissement. */
 function paceRange(seg,s){
-  if(seg.z==="W")return null;
+  if(seg.z==="W"||Z[seg.z].free)return null;
   if(seg.pr!==undefined)return seg.pr;
   if(seg.hr!==undefined||Z[seg.z].hr)return null;   // segment piloté à la FC (ou trot libre)
   if(isStride(seg))return null; // lignes droites : le GPS n'est pas fiable
@@ -50,11 +50,11 @@ function workoutSteps(s){
     if(kind==="wu")it=role==null?2:(role===0?0:4);
     else if(kind==="cd")it=3;
     else if(isQ(seg.z))it=5;
-    else it=hard&&(seg.z==="Z1"||seg.z==="R"||seg.z==="W")?4:0;
+    else it=hard&&(seg.z==="Z1"||seg.z==="R"||seg.z==="RP"||seg.z==="W")?4:0;
     const pr=paceRange(seg,s),hr=pr?null:hrRange(seg);
     const dur=seg.d!=null?{type:1,val:Math.round(seg.d*100)}:{type:0,val:Math.round(seg.t*1000)};
     const lab=seg.d!=null?(seg.d>=1000?(seg.d/1000)+"km":seg.d+"m"):(seg.t>=60?(seg.t%60?Math.floor(seg.t/60)+"'"+String(seg.t%60).padStart(2,"0"):seg.t/60+"min"):seg.t+"s");
-    return{name:ascii(ZSHORT[seg.z]+" "+lab).slice(0,15),dur,pace:pr,hr,it};
+    return{name:ascii(seg.nm?seg.nm+(/Cadence/.test(seg.nm)?"":" "+lab):ZSHORT[seg.z]+" "+lab).slice(0,15),dur,pace:pr,hr,it};
   };
   const phase=(segs,kind)=>{
     foldSegs(segs).forEach(nd=>{

@@ -6,11 +6,25 @@ const GZ=[117,137,157,176];                       // bornes hautes des zones Gar
 const gzone=h=>h<=GZ[0]?0:h<=GZ[1]?1:h<=GZ[2]?2:h<=GZ[3]?3:4;
 const GZC=["#94a3b8","#22c55e","#14b8a6","#f59e0b","#ef4444"];
 const RPE_DEF={recup:2,ef:3,long:4,fart:6,seuil:6,frac:7,spec:7,test:8,race:9};
+const RPE_HIIT=4;                                   // renfo / HIIT sans ressenti noté
+const isRun=a=>!a||a.sport==null||a.sport===1;      // anciennes importations : course
+const freeCap=a=>!isRun(a)?null:a.date>="2027-01-01"?148:138;   // repère de FC d'une sortie hors plan
+/* allure, FC et cadence « de croisière » d'une sortie facile : kilomètres 3 à n-1 (hors échauffement et fin) */
+function effOf(a,s){
+  if(!a||!isRun(a)||!a.km||a.km.length<5)return null;
+  if(s?!efCap(s):(a.hrAvg||0)>156)return null;
+  const ks=a.km.slice(2,-1).filter(k=>k[0]>=300&&k[0]<=480&&k[1]>90);
+  if(ks.length<3)return null;
+  const avg=f=>{const v=ks.map(f).filter(x=>x>0);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null;};
+  const p=avg(k=>k[0]),h=avg(k=>k[1]),c=avg(k=>k[2])||a.cad||null;
+  return{p:Math.round(p),h:Math.round(h),c:c?Math.round(c):null};
+}
 const pace1=(t,d)=>d>0?pace(Math.round(t/d*1000)):"—";
 const clk=t=>clock(t).replace("h",":").replace("'",":");
 
 /* ----- analyse d'une sortie par rapport à la séance prévue ----- */
 function analyzeAct(sum,s){
+  if(sum.sport!=null&&sum.sport!==1)s=null;
   const steps=s?workoutSteps(s):[],recs=sum._recs;
   const inRange=(a,b,lo,hi)=>{let tin=0,tot=0;recs.forEach(([t,h,dt])=>{if(t<a||t>=b||h==null)return;tot+=dt;if(h>=lo&&h<=hi)tin+=dt;});return tot?tin/tot:null;};
   const laps=sum.laps.map((l,i)=>{
@@ -19,15 +33,17 @@ function analyzeAct(sum,s){
     const lp=l.d>0?l.t/l.d*1000:null;let ok=null,pin=null;
     if(tg&&tg.p&&lp)ok=lp<=tg.p[0]+3&&lp>=tg.p[1]-3;
     if(tg&&tg.h&&l.st!=null&&l.end!=null){pin=inRange(l.st,l.end,tg.h[0],tg.h[1]);ok=pin==null?null:pin>=.8;}
-    return{n:st?st.name:"Tour "+(i+1),t:l.t,d:l.d,hr:l.hr,tg,ok,pin:pin==null?null:Math.round(pin*100)};
+    return{n:st?st.name:"Tour "+(i+1),t:l.t,d:l.d,hr:l.hr,cad:l.cad||null,tg,ok,pin:pin==null?null:Math.round(pin*100)};
   });
   // temps dans la cible de FC : sur les étapes pilotées à la FC, sinon sur toute la sortie (plafond EF)
   let inT=null;const hrL=sum.laps.map((l,i)=>[l,laps[i]]).filter(([l,x])=>x.tg&&x.tg.h&&l.st!=null);
   if(hrL.length){let a=0,b=0;hrL.forEach(([l,x])=>{recs.forEach(([t,h,dt])=>{if(t<l.st||t>=l.end||h==null)return;b+=dt;if(h>=x.tg.h[0]&&h<=x.tg.h[1])a+=dt;});});
     if(b)inT={pct:Math.round(a/b*100),lab:"du temps facile dans la cible de FC"};}
-  else{const cap=s?efCap(s):138;if(cap){const r=inRange(0,1e9,0,cap);if(r!=null)inT={pct:Math.round(r*100),cap,lab:`du temps sous ${cap} bpm`};}}
+  else{const cap=s?efCap(s):freeCap(sum);if(cap){const r=inRange(0,1e9,0,cap);if(r!=null)inT={pct:Math.round(r*100),cap,lab:`du temps sous ${cap} bpm`};}}
   const z=[0,0,0,0,0];recs.forEach(([t,h,dt])=>{if(h!=null)z[gzone(h)]+=dt;});
-  return{start:sum.start,date:sum.date,dur:sum.dur,dist:sum.dist,hrAvg:sum.hrAvg,hrMax:sum.hrMax,hr15:sum.hr15,km:sum.km,laps,inT,z:z.map(Math.round)};
+  const a={start:sum.start,date:sum.date,dur:sum.dur,dist:sum.dist,hrAvg:sum.hrAvg,hrMax:sum.hrMax,hr15:sum.hr15,km:sum.km,laps,inT,z:z.map(Math.round),sport:sum.sport,cad:sum.cad};
+  if(!isRun(a)){a.laps=[];a.inT=null;a.km=[];}else a.eff=effOf(a,s);
+  return a;
 }
 
 /* ----- import ----- */
@@ -36,13 +52,14 @@ function actLogs(){return Object.entries(state.logs||{}).filter(([k,l])=>l&&l.ac
 function importFiles(files){
   const arr=[...files];if(!arr.length)return;
   Promise.all(arr.map(f=>f.arrayBuffer().then(b=>{try{return{f,sum:summarizeFit(readFit(b))};}catch(e){return{f,err:e.message};}}))).then(res=>{
-    IMP=res;const known=new Set(actLogs().map(x=>x.l.act.start));
+    IMP=res;const known={};actLogs().forEach(x=>{known[x.l.act.start]=x.k;});
     const cand=d=>ALL.filter(s=>Math.abs((D(sdate(s))-D(d))/864e5)<=3).sort((a,b)=>Math.abs(D(sdate(a))-D(d))-Math.abs(D(sdate(b))-D(d)));
     $("#moreBody").innerHTML=`<div class="grab"></div><div class="eyebrow" style="color:#4ade80">Importer des sorties</div><div class="qsTitle">${res.length} fichier${res.length>1?"s":""}</div>
      ${res.map((r,i)=>{if(r.err)return`<div class="impRow"><b>${escH(r.f.name)}</b><div class="mut" style="color:#f59e0b">${escH(r.err)}</div></div>`;
-       const a=r.sum,dup=known.has(a.start),c=cand(a.date),def=dup?"skip":(c.find(s=>sdate(s)===a.date&&!(state.logs[s.id]||{}).act)||c.find(s=>!state.done[s.id]&&!(state.logs[s.id]||{}).act)||{id:"free"}).id;
-       return`<div class="impRow"><b>${fdate(a.date,{weekday:"long",day:"numeric",month:"short"})} · ${new Date(a.start).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</b><div class="mut">${clk(a.dur)} · ${km(a.dist/1000)} km${a.hrAvg?" · FC "+a.hrAvg:""}${dup?' · <span style="color:#f59e0b">déjà importée</span>':""}</div>
-        <select data-imp="${i}">${c.map(s=>`<option value="${s.id}" ${s.id===def?"selected":""}>${fdate(sdate(s),{weekday:"short",day:"numeric",month:"short"})} · ${s.title}${state.done[s.id]?" (validée)":""}</option>`).join("")}<option value="free" ${def==="free"?"selected":""}>Sortie hors plan</option><option value="skip" ${def==="skip"?"selected":""}>Ne pas importer</option></select></div>`;}).join("")}
+       const a=r.sum,run=a.sport==null||a.sport===1,dupK=known[a.start],c=run?cand(a.date):[],def=dupK?(dupK.startsWith("x-")?"free":dupK):!run?"free":(c.find(s=>sdate(s)===a.date&&!(state.logs[s.id]||{}).act)||c.find(s=>!state.done[s.id]&&!(state.logs[s.id]||{}).act)||{id:"free"}).id;
+       if(dupK&&!dupK.startsWith("x-")&&!c.some(s=>s.id===dupK)){const s0=ALL.find(s=>s.id===dupK);if(s0)c.unshift(s0);}
+       return`<div class="impRow"><b>${fdate(a.date,{weekday:"long",day:"numeric",month:"short"})} · ${new Date(a.start).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</b><div class="mut">${run?"":"💪 Renfo / HIIT · "}${clk(a.dur)}${run?" · "+km(a.dist/1000)+" km":""}${a.hrAvg?" · FC "+a.hrAvg:""}${a.cad&&run?" · "+a.cad+" pas/min":""}${dupK?' · <span style="color:#06b6d4">déjà importée : sera mise à jour (ressenti et notes conservés)</span>':""}</div>
+        <select data-imp="${i}">${c.map(s=>`<option value="${s.id}" ${s.id===def?"selected":""}>${fdate(sdate(s),{weekday:"short",day:"numeric",month:"short"})} · ${s.title}${state.done[s.id]?" (validée)":""}</option>`).join("")}<option value="free" ${def==="free"?"selected":""}>${run?"Sortie hors plan":"Renfo / HIIT (compte dans la charge)"}</option><option value="skip" ${def==="skip"?"selected":""}>Ne pas importer</option></select></div>`;}).join("")}
      <button class="btn ok qSave" data-impgo>Importer</button><button class="btn" style="width:100%;margin-top:8px" data-moreclose>Annuler</button>`;
     $("#more").classList.add("on");document.body.style.overflow="hidden";
   });
@@ -54,7 +71,7 @@ function importGo(){
     const s=v==="free"?null:ALL.find(x=>x.id===v),act=analyzeAct(r.sum,s);act.file=r.f.name;
     const key=s?s.id:"x-"+r.sum.date.replace(/-/g,"")+"-"+new Date(r.sum.start).toTimeString().slice(0,5).replace(":","");
     const old=state.logs[key]||{};
-    state.logs[key]=Object.assign({},old,{dur:clk(act.dur),dist:String(Math.round(act.dist/10)/100),fc:act.hrAvg?String(act.hrAvg):old.fc||"",act},!old.shoe&&defShoe()?{shoe:defShoe()}:{});
+    state.logs[key]=Object.assign({},old,{dur:clk(act.dur),dist:String(Math.round(act.dist/10)/100),fc:act.hrAvg?String(act.hrAvg):old.fc||"",act},!old.shoe&&defShoe()&&isRun(act)?{shoe:defShoe()}:{});
     delete state.logs[key].skip;
     if(s)state.done[s.id]=true;n++;
   });
@@ -72,7 +89,7 @@ function hrChart(a,cap){
   return`<svg viewBox="0 0 ${W} ${H}" class="hrc" preserveAspectRatio="none">${cap?`<defs><clipPath id="ca"><rect x="0" y="0" width="${W}" height="${cy}"/></clipPath><clipPath id="cb"><rect x="0" y="${cy}" width="${W}" height="${H}"/></clipPath></defs><line x1="0" x2="${W}" y1="${cy}" y2="${cy}" stroke="#ff3b5c" stroke-dasharray="6 5" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="${path}" fill="none" stroke="#22c55e" stroke-width="2" vector-effect="non-scaling-stroke" clip-path="url(#cb)"/><path d="${path}" fill="none" stroke="#ff3b5c" stroke-width="2.4" vector-effect="non-scaling-stroke" clip-path="url(#ca)"/>`:`<path d="${path}" fill="none" stroke="#f59e0b" stroke-width="2" vector-effect="non-scaling-stroke"/>`}</svg><div class="hrcAx"><span>0'</span>${cap?`<span style="color:#ff6b84">— ${cap} bpm</span>`:""}<span>${Math.round(a.dur/60)}'</span></div>`;
 }
 function actBlock(a,s){
-  const cap=s?efCap(s):138,l=s?state.logs[s.id]||{}:{};
+  const cap=s?efCap(s):freeCap(a),l=s?state.logs[s.id]||{}:{};
   const row=(k,p,r,ok)=>`<div class="cmpR"><span class="mut">${k}</span><span>${p}</span><b${ok===false?' style="color:#f59e0b"':ok?' style="color:#4ade80"':""}>${r}</b></div>`;
   const cmp=s?`<div class="cmp"><div class="cmpR cmpH"><span></span><span>Prévu</span><span>Réalisé</span></div>${row("Durée",dur(s.t),clk(a.dur))}${row("Distance",km(s.d)+" km",km(a.dist/1000)+" km")}${row("FC moyenne",cap?"≤ "+cap:"—",a.hrAvg||"—",cap&&a.hrAvg?a.hrAvg<=cap:null)}</div>`:"";
   const inT=a.inT?`<div class="inT"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>Fréquence cardiaque</b><span><b style="font-size:20px;color:${a.inT.pct>=85?"#4ade80":a.inT.pct>=65?"#f59e0b":"#ff6b84"}">${a.inT.pct} %</b> <span class="mut" style="font-size:12.5px">${a.inT.lab}</span></span></div><div class="inBar"><i style="width:${a.inT.pct}%"></i></div></div>`:`<b>Fréquence cardiaque</b>`;
@@ -81,17 +98,19 @@ function actBlock(a,s){
   const tgL=a.laps.filter(x=>x.tg);
   const laps=tgL.length?`<details class="sec fold"${tgL.some(x=>x.tg.p)?" open":""}><summary>Étapes de la séance · ${tgL.filter(x=>x.ok).length} / ${tgL.filter(x=>x.ok!=null).length} dans la cible</summary><div class="lapT"><div class="lapR lapH"><span title="Étape de la séance enregistrée par la montre">Étape</span><span title="Durée de l'étape">Durée</span><span title="Allure moyenne au kilomètre ; distance parcourue pour les étapes de moins de 200 m">Allure</span><span title="Fréquence cardiaque moyenne de l'étape">FC moy.</span><span title="Ce que prévoyait la séance">Cible</span><span></span></div>${a.laps.map(x=>`<div class="lapR"><span>${escH(x.n)}</span><span>${clk(x.t)}</span><span>${x.d>=200?pace1(x.t,x.d):x.d+" m"}</span><span>${x.hr||""}</span><span class="mut">${x.tg?x.tg.p?pace(x.tg.p[1])+"–"+pace(x.tg.p[0]):(x.pin!=null?x.pin+" % ":"")+"≤ "+x.tg.h[1]:""}</span><b>${x.ok==null?"":x.ok?'<span style="color:#4ade80">✓</span>':'<span style="color:#f59e0b">⚠</span>'}</b></div>`).join("")}</div>
    <div class="lapLeg"><span><b>Allure</b> temps moyen au km (min/km) ; distance parcourue pour les étapes courtes</span><span><b>FC moy.</b> fréquence cardiaque moyenne, en bpm</span><span><b>Cible</b> plage d'allure prévue, ou part du temps sous le plafond de FC</span><span><b style="color:#4ade80">✓</b> dans la cible <b style="color:#f59e0b;margin-left:6px">⚠</b> hors cible · sans symbole : étape libre (trot, marche, lignes droites)</span></div></details>`:"";
-  const kms=a.km.length?`<details class="sec fold"><summary>Kilomètres · ${a.km.length}</summary><div class="lapLeg" style="margin:0 0 8px"><span><b>N°</b> du kilomètre · <b>allure</b> (min/km) · <b>FC</b> moyenne</span></div><div class="kmL">${a.km.map((k,i)=>`<span><b>${i+1}</b> ${pace(k[0])}${k[1]?` · ${k[1]}`:""}</span>`).join("")}</div></details>`:"";
+  const kms=a.km.length?`<details class="sec fold"><summary>Kilomètres · ${a.km.length}</summary><div class="lapLeg" style="margin:0 0 8px"><span><b>N°</b> du kilomètre · <b>allure</b> (min/km) · <b>FC</b> moyenne${a.km.some(k=>k[2])?" · <b>cadence</b> (pas/min)":""}</span></div><div class="kmL">${a.km.map((k,i)=>`<span><b>${i+1}</b> ${pace(k[0])}${k[1]?` · ${k[1]}`:""}${k[2]?` · ${k[2]}`:""}</span>`).join("")}</div></details>`:"";
   let tip="";
   if(a.inT&&cap&&a.inT.pct<85)tip=`<div class="note warn" style="margin-top:10px;font-size:13.5px">${100-a.inT.pct} % du temps facile au-dessus de la cible. Sur la prochaine EF, ralentis dès que la montre vibre, et marche 20" en côte si besoin.</div>`;
   else if(tgL.some(x=>x.tg.p&&x.ok===false))tip=`<div class="note warn" style="margin-top:10px;font-size:13.5px">Certaines fractions sont hors de la plage d'allure. Plus rapide que prévu : garde de la marge pour les dernières ; plus lent : vérifie la fatigue de la semaine.</div>`;
-  return`<div class="sec act"><h4>Sortie importée · ${escH(a.file||"montre")}</h4>${cmp}<div class="card2b">${inT}${hrChart(a,cap)}${zones}</div>${tip}${laps}${kms}</div>`;
+  const ef=isRun(a)?a.eff||effOf(a,s):null;
+  const extra=isRun(a)&&(a.cad||ef)?`<div class="minis" style="margin:10px 0 4px">${a.cad?`<div class="mini"><div class="lab">Cadence moyenne</div><div class="v">${a.cad}</div><div class="s">pas/min${ef&&ef.c?" · "+ef.c+" en croisière":""}</div></div>`:""}${ef?`<div class="mini"><div class="lab">Allure de croisière</div><div class="v">${pace(ef.p)}</div><div class="s">FC ${ef.h} · hors 2 premiers km</div></div>`:""}${ef&&s&&s.cy==="r27"?`<div class="mini"><div class="lab">Consigne EF</div><div class="v" style="color:${ef.p>=362&&ef.p<=398?"#4ade80":"#f59e0b"}">${ef.p<362?"trop vite":ef.p>398?"trop lent":"respectée"}</div><div class="s">6'05 – 6'35/km</div></div>`:""}</div>`:"";
+  return`<div class="sec act"><h4>${isRun(a)?"Sortie importée":"Séance importée"} · ${escH(a.file||"montre")}</h4>${cmp}${extra}<div class="card2b">${inT}${hrChart(a,cap)}${zones}</div>${tip}${laps}${kms}</div>`;
 }
 function openAct(k){
   const l=state.logs[k];if(!l||!l.act)return;
   $("#panel").style.setProperty("--tc","#06b6d4");
-  $("#panel").innerHTML=`<div class="phd"><button class="close" data-close>×</button><span class="badge" style="background:#06b6d422;color:#06b6d4;border:1px solid #06b6d455">Sortie hors plan</span><h2>${fdate(l.act.date,{weekday:"long",day:"numeric",month:"long"})}</h2><div class="stats"><div class="stat"><div class="l">Durée</div><div class="v">${clk(l.act.dur)}</div></div><div class="stat"><div class="l">Distance</div><div class="v">${km(l.act.dist/1000)} km</div></div><div class="stat"><div class="l">FC moy.</div><div class="v">${l.act.hrAvg||"—"}</div></div></div></div>
-   <div class="pbd">${actBlock(l.act,null)}<div class="sec"><button class="btn" data-actdel="${k}">Supprimer cette sortie</button></div></div>`;
+  $("#panel").innerHTML=`<div class="phd"><button class="close" data-close>×</button><span class="badge" style="background:#06b6d422;color:#06b6d4;border:1px solid #06b6d455">${isRun(l.act)?"Sortie hors plan":"Renfo / HIIT"}</span><h2>${fdate(l.act.date,{weekday:"long",day:"numeric",month:"long"})}</h2><div class="stats"><div class="stat"><div class="l">Durée</div><div class="v">${clk(l.act.dur)}</div></div>${isRun(l.act)?`<div class="stat"><div class="l">Distance</div><div class="v">${km(l.act.dist/1000)} km</div></div>`:""}<div class="stat"><div class="l">FC moy.</div><div class="v">${l.act.hrAvg||"—"}</div></div>${l.act.hrMax?`<div class="stat"><div class="l">FC max</div><div class="v">${l.act.hrMax}</div></div>`:""}</div></div>
+   <div class="pbd">${actBlock(l.act,null)}${isRun(l.act)?"":`<div class="sec"><div class="mut" style="font-size:13px">Compte dans ta charge d'entraînement (ressenti estimé à ${RPE_HIIT} / 10), pas dans ton volume de course.</div></div>`}<div class="sec"><button class="btn" data-actdel="${k}">Supprimer cette sortie</button></div></div>`;
   $("#ov").classList.add("on");document.body.style.overflow="hidden";
 }
 
@@ -102,9 +121,9 @@ function loadItems(){
     const s=ALL.find(x=>x.id===k);
     if(s&&!state.done[k])return;if(!s&&!(l&&l.act))return;
     const date=s?sdate(s):l.act.date,min=(l.act?l.act.dur:parseT(l.dur)||s.t)/60;
-    const rpe=+l.rpe||(s?RPE_DEF[s.type]||4:4);out.push({date,load:Math.round(min*rpe),est:!+l.rpe});
+    const rpe=+l.rpe||(s?RPE_DEF[s.type]||4:l.act&&!isRun(l.act)?RPE_HIIT:4);out.push({date,load:Math.round(min*rpe),est:!+l.rpe,run:!l.act||isRun(l.act),key:k});
   });
-  ALL.forEach(s=>{if(state.done[s.id]&&!state.logs[s.id])out.push({date:sdate(s),load:Math.round(s.t/60*(RPE_DEF[s.type]||4)),est:true});});
+  ALL.forEach(s=>{if(state.done[s.id]&&!state.logs[s.id])out.push({date:sdate(s),load:Math.round(s.t/60*(RPE_DEF[s.type]||4)),est:true,run:true,key:s.id});});
   return out;
 }
 function chargeCard(){
@@ -150,12 +169,13 @@ function renderActs(){
   const el=$("#actsRoot");if(!el)return;
   const list=actLogs().sort((a,b)=>b.l.act.start.localeCompare(a.l.act.start)),wide=wideActs();
   if(wide&&list.length&&!list.some(x=>x.k===actSel))actSel=list[0].k;
-  const row=({k,l,s})=>`<div class="wlRow${wide&&k===actSel?" sel":""}" ${wide?`data-actsel="${k}"`:s?`data-open="${k}"`:`data-act="${k}"`}><span class="wlIc" style="background:${s?T[s.type].c:"#06b6d4"}">${l.act.inT?(l.act.inT.pct>=85?"✓":"!"):"·"}</span><div style="flex:1;min-width:0"><div class="wlT">${s?s.title:"Sortie hors plan"}</div><div class="mut" style="font-size:12.5px">${fdate(l.act.date,{weekday:"short",day:"numeric",month:"short"})} · ${clk(l.act.dur)} · ${km(l.act.dist/1000)} km${l.act.hrAvg?" · FC "+l.act.hrAvg:""}${l.act.inT?" · "+l.act.inT.pct+" % en cible":""}${l.rpe?"":' · <span style="color:#f59e0b">ressenti à noter</span>'}</div></div><span class="mut">›</span></div>`;
+  const row=({k,l,s})=>{const run=isRun(l.act);return`<div class="wlRow${wide&&k===actSel?" sel":""}" ${wide?`data-actsel="${k}"`:s?`data-open="${k}"`:`data-act="${k}"`}><span class="wlIc" style="background:${s?T[s.type].c:run?"#06b6d4":"#64748b"}">${!run?"💪":l.act.inT?(l.act.inT.pct>=85?"✓":"!"):"·"}</span><div style="flex:1;min-width:0"><div class="wlT">${s?s.title:run?"Sortie hors plan":"Renfo / HIIT"}</div><div class="mut" style="font-size:12.5px">${fdate(l.act.date,{weekday:"short",day:"numeric",month:"short"})} · ${clk(l.act.dur)}${run?" · "+km(l.act.dist/1000)+" km":""}${l.act.hrAvg?" · FC "+l.act.hrAvg:""}${run&&l.act.cad?" · "+l.act.cad+" pas/min":""}${l.act.inT?" · "+l.act.inT.pct+" % en cible":""}${l.rpe||!run?"":' · <span style="color:#f59e0b">ressenti à noter</span>'}</div></div><span class="mut">›</span></div>`;};
   const head=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><b style="font-size:17px">Mes sorties</b><div class="mut" style="font-size:13px">${isTouch()?"Importe depuis le Mac (montre branchée), ou depuis Fichiers si tu y as copié les sorties.":"Branche la montre : les sorties sont dans GARMIN/Activity (fichiers .fit). Tu peux aussi les glisser ici."}</div></div><label class="btn ok" style="cursor:pointer">⌚ Importer des sorties<input type="file" accept=".fit,.FIT" multiple hidden id="actFile"></label></div>`;
   const items=list.length?list.slice(0,wide?30:12).map(row).join(""):`<div class="mut" style="margin-top:10px;font-size:13.5px">Aucune sortie importée pour l'instant.</div>`;
   el.innerHTML=wide&&list.length
-    ?`<div class="card actsCard">${head}<div class="actsSplit"><div class="actsList">${items}</div><div class="actsPane" id="actPane">${actPane(actSel)}</div></div></div>${chargeCard()}`
-    :`<div class="card actsCard">${head}${list.length?`<div style="margin-top:10px">${items}</div>`:items}</div>${chargeCard()}`;
+    ?`<div class="card actsCard">${head}<div class="actsSplit"><div class="actsList">${items}</div><div class="actsPane" id="actPane">${actPane(actSel)}</div></div></div>`
+    :`<div class="card actsCard">${head}${list.length?`<div style="margin-top:10px">${items}</div>`:items}</div>`;
+  el.innerHTML+=typeof insightsHtml==="function"?insightsHtml():chargeCard();
   $("#actFile").onchange=e=>{importFiles(e.target.files);e.target.value="";};
 }
 /* glisser des fichiers .fit sur la page Analyse (ordinateur) */

@@ -231,7 +231,7 @@ const PLAN_H=[
 
 /* ---------- CYCLES ---------- */
 const CYCLES=[
-  {id:"hiver",name:"Hiver 2026",full:"Entretien & progression",from:"2026-11-16",to:"2026-12-31",showFrom:"2026-11-15",lastMove:"2026-12-31",plan:PLAN_H,zones:["R","E","AA","SE","AK","A5","VM"]},
+  {id:"hiver",name:"Hiver 2026",full:"Entretien & progression",testId:"h7b",ref:"42'32",days:"mardi / jeudi / dimanche",from:"2026-11-16",to:"2026-12-31",showFrom:"2026-11-15",lastMove:"2026-12-31",plan:PLAN_H,zones:["R","E","AA","SE","AK","A5","VM"]},
   {id:"10k",name:"Prépa 10 km",full:"10 km HOKA Paris Centre",from:"2026-10-19",to:"2026-11-15",lastMove:"2026-11-14",plan:PLAN,zones:["Z1","Z2","Z3","Z4","Z5","Z6"]}
 ];
 PLAN_H.forEach(w=>w.sessions.forEach(s=>{if(s.vma)s.main=s.vma(VMA_EST);}));
@@ -242,8 +242,8 @@ function vmaMeasured(){const l=typeof state!=="undefined"&&state.logs&&state.log
 let VMA_CUR=VMA_EST;
 function applyVMA(){
   const v=vmaMeasured()||VMA_EST;if(v===VMA_CUR)return;VMA_CUR=v;
-  CYCLES[0].all.forEach(s=>{if(s.vma){s.main=s.vma(v);calcSess(s);}});
+  CYCLES.find(c=>c.id==="hiver").all.forEach(s=>{if(s.vma){s.main=s.vma(v);calcSess(s);}});
   Z.VM.r=v===VMA_EST?"3'45 – 3'55":fm(vp(v,105))+" – "+fm(vp(v,100));
 }
-const ALL=CYCLES.flatMap(c=>c.all);
+let ALL=CYCLES.flatMap(c=>c.all);   // complété par plan-2027.js
 const cycleOf=s=>CYCLES.find(c=>c.id===s.cy);

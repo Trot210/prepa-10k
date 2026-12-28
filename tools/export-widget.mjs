@@ -1,4 +1,4 @@
-// Génère widget.json (programme lu par l'app et les widgets iPhone / Mac) à partir de js/plan.js et js/plan-hiver.js.
+// Génère widget.json (programme lu par l'app et les widgets iPhone / Mac) à partir de js/plan.js, js/plan-hiver.js et js/plan-2027.js.
 // Usage : node tools/export-widget.mjs   (relancé automatiquement par GitHub Actions à chaque modification du plan)
 import fs from "fs";
 import vm from "vm";
@@ -7,7 +7,7 @@ import { fileURLToPath } from "url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = f => fs.readFileSync(path.join(root, f), "utf8");
-const { CYCLES, Z, T } = vm.runInNewContext(read("js/plan.js") + "\n" + read("js/plan-hiver.js") + "\n;({CYCLES,Z,T})", {});
+const { CYCLES, Z, T } = vm.runInNewContext(read("js/plan.js") + "\n" + read("js/plan-hiver.js") + "\n" + read("js/plan-2027.js") + "\n;({CYCLES,Z,T})", {});
 
 const clean = s => String(s ?? "").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const list = a => (Array.isArray(a) ? a : a ? [a] : []).map(clean).filter(Boolean);

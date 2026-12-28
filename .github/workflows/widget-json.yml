@@ -3,7 +3,7 @@ name: widget.json
 on:
   push:
     branches: [main]
-    paths: ["js/plan.js", "js/plan-hiver.js", "tools/export-widget.mjs"]
+    paths: ["js/plan.js", "js/plan-hiver.js", "js/plan-2027.js", "tools/export-widget.mjs"]
   workflow_dispatch:
 permissions:
   contents: write

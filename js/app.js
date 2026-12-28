@@ -31,7 +31,11 @@ const CYC_KEY="prepa10kCycle";
 function defaultCycle(){return CYCLES.find(c=>(c.showFrom||c.from)<=TODAY&&TODAY<=c.to)||CYCLES.find(c=>(c.showFrom||c.from)<=TODAY)||CYCLES[CYCLES.length-1];}
 let CY=(()=>{try{const id=sessionStorage.getItem(CYC_KEY);return CYCLES.find(c=>c.id===id)||defaultCycle();}catch(e){return defaultCycle();}})();
 const PL=()=>CY.plan;
-const IS10=()=>CY.id==="10k";
+const IS10=()=>CY.id==="10k",IS27=()=>CY.id==="r27";
+/* consigne d'EF du cycle affiché : plafond de FC (hiver 2026) ou plage d'allure + FC repère (2027) */
+const EFR=()=>IS27()?{lab:"EF · FC ≤ 148",short:"FC repère ≤ 148",ok:"l'EF est restée sous la FC repère de 148 bpm",bad:"au-dessus de la FC repère (148 bpm) : garde le bas de la plage d'allure (6'35), sans ralentir davantage",hint:"repère"}
+  :{lab:"EF ≤ 138",short:"plafond 138",ok:"l'EF est restée sous 138 bpm",bad:"au-dessus de 138 bpm : ralentis, quitte à marcher en côte",hint:"plafond"};
+const inBreak=(ds,c)=>((c||CY).breaks||[]).find(b=>ds>=b.from&&ds<=b.to)||null;
 function renderCycBar(){
   const def=defaultCycle();
   document.querySelectorAll("[data-cycbar]").forEach(el=>{
@@ -39,7 +43,7 @@ function renderCycBar(){
     else el.innerHTML=CY===def?"":`<div class="note archive"><span>Tu consultes l'archive <b>${CY.name}</b>.</span><button class="btn" data-cycle="${def.id}">Revenir à ${def.name}</button></div>`;
   });
   const rt=document.querySelector('[data-tab="race"]');if(rt)rt.style.display=IS10()?"":"none";
-  $("#brandTxt").innerHTML=IS10()?`Objectif 43:00<small>10 km HOKA Paris Centre · archive</small>`:`Hiver 2026<small>Entretien & progression · réf. 42'32</small>`;
+  $("#brandTxt").innerHTML=IS10()?`Objectif 43:00<small>10 km HOKA Paris Centre · archive</small>`:IS27()?`Reprise 2027<small>Coupure & reprise · réf. 42'34</small>`:`Hiver 2026<small>Entretien & progression · réf. 42'32</small>`;
 }
 function setCycle(id){
   const c=CYCLES.find(x=>x.id===id);if(!c||c===CY)return;
@@ -75,7 +79,10 @@ function unmoveSession(id){if(state.moves)delete state.moves[id];save();refresh(
 
 /* ---------- DASHBOARD ---------- */
 /* chrono du test 5 km du 31 décembre, saisi dans le champ « durée » de la séance */
-function testH(){const l=state.logs.h7b,t=l&&parseT(l.dur);return t&&t>=900&&t<=1800?t:null;}
+function testT(id){const l=state.logs[id],t=l&&parseT(l.dur);return t&&t>=900&&t<=1800?t:null;}
+function testH(){return testT("h7b");}
+function testM(){return testT("r10c");}
+function testVerdict27(t){return t<=1215?["Progression nette","#22c55e"]:t<=1250?["Niveau retrouvé","#a855f7"]:["Reprise en cours","#f59e0b"];}
 function testVerdict(t){return t<=1215?["Progression","#22c55e"]:t<=1245?["Niveau maintenu","#a855f7"]:["Légère baisse, rattrapable","#f59e0b"];}
 /* ---------- BILAN DE SEMAINE ---------- */
 function weekStats(w){
@@ -85,14 +92,15 @@ function weekStats(w){
     rpe:rp.length?(rp.reduce((a,b)=>a+b,0)/rp.length).toFixed(1).replace(".",","):"",missed:ms.filter(s=>!state.done[s.id]&&!(state.logs[s.id]||{}).skip&&sdate(s)<TODAY)};
 }
 function bilanCard(w){
-  const b=weekStats(w),all=b.done.length===b.ms.length,efBad=b.efLogged&&b.efOk<b.efLogged;
-  const verdict=all&&!efBad?["Semaine réussie 👍","Toutes les séances faites"+(b.efLogged?", et l'EF est restée sous 138 bpm.":"."),"#4ade80"]
+  const b=weekStats(w),all=b.done.length===b.ms.length,efBad=b.efLogged&&b.efOk<b.efLogged,E=EFR();
+  if(!b.ms.length){const opt=w.sessions.filter(s=>state.done[s.id]);return`<div class="card bilan"><div class="eyebrow" style="color:#06b6d4">Bilan de la semaine ${w.n} · ${w.phase}</div><div class="bTitle">✈️ Semaine de voyage</div><div class="mut">${opt.length?`${opt.length} footing${opt.length>1?"s":""} facultatif${opt.length>1?"s":""} fait${opt.length>1?"s":""} : un bonus pour la reprise.`:"Aucune séance prévue : rien à rattraper."}</div></div>`;}
+  const verdict=all&&!efBad?["Semaine réussie 👍","Toutes les séances faites"+(b.efLogged?", et "+E.ok+".":"."),"#4ade80"]
     :!b.done.length?["Semaine blanche","Pas de rattrapage : reprends le plan normalement, sans doubler les séances.","#f59e0b"]
-    :efBad?["Attention à l'EF",`${b.efLogged-b.efOk} sortie${b.efLogged-b.efOk>1?"s":""} facile${b.efLogged-b.efOk>1?"s":""} au-dessus de 138 bpm : ralentis, quitte à marcher en côte.`,"#f59e0b"]
+    :efBad?["Attention à l'EF",`${b.efLogged-b.efOk} sortie${b.efLogged-b.efOk>1?"s":""} facile${b.efLogged-b.efOk>1?"s":""} ${E.bad}.`,"#f59e0b"]
     :["Semaine correcte",`${b.ms.length-b.done.length} séance${b.ms.length-b.done.length>1?"s":""} non faite${b.ms.length-b.done.length>1?"s":""} : pas de rattrapage, la suite du plan en tient compte.`,"#a855f7"];
   const mini=(l,v,s)=>`<div class="mini"><div class="lab">${l}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:""}</div>`;
   return`<div class="card bilan"><div class="eyebrow" style="color:${verdict[2]}">Bilan de la semaine ${w.n} · ${w.phase}</div><div class="bTitle">${verdict[0]}</div><div class="mut">${verdict[1]}</div>
-   <div class="minis" style="margin-top:12px">${mini("Séances",b.done.length+" / "+b.ms.length)}${mini("Volume",km(b.kmDone)+" km","prévu "+km(b.kmPlan))}${mini("EF ≤ 138",b.efLogged?b.efOk+" / "+b.efLogged:"—",b.efLogged?"":"FC non notée")}${mini("Ressenti moyen",b.rpe?b.rpe+" / 10":"—")}</div></div>`;
+   <div class="minis" style="margin-top:12px">${mini("Séances",b.done.length+" / "+b.ms.length)}${mini("Volume",km(b.kmDone)+" km","prévu "+km(b.kmPlan))}${mini(E.lab,b.efLogged?b.efOk+" / "+b.efLogged:"—",b.efLogged?"":"FC non notée")}${mini("Ressenti moyen",b.rpe?b.rpe+" / 10":"—")}</div></div>`;
 }
 /* ---------- PROGRESSION ---------- */
 function progressionCard(){
@@ -109,12 +117,16 @@ function progressionCard(){
 /* ---------- AUJOURD'HUI ---------- */
 const isTouch=()=>matchMedia("(pointer:coarse)").matches;
 const addDays=(ds,n)=>{const d=D(ds);d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+/* plage d'allure EF d'une séance 2027 (certaines reprises sont plus lentes que 6'05 – 6'35) */
+function efRange(s){const pr=s.main.segs.filter(x=>x.z==="EP"&&x.pr).map(x=>x.pr);if(!pr.length)return Z.EP.r;return pace(Math.min(...pr.map(p=>p[1])))+" – "+pace(Math.max(...pr.map(p=>p[0])));}
 /* plafond de FC d'une séance facile (EF, récupération, sortie longue en EF) ; null pour les autres */
 function efCap(s){
   if(s.hard)return null;
-  const z=s.main.segs.filter(x=>x.z!=="W"&&!isStride(x));
-  if(!z.length||!z.every(x=>(x.z==="E"||x.z==="R")&&x.hr!==null))return null;
-  return Math.max(...z.map(x=>(x.hr||Z[x.z].hr)[1]));
+  const z=s.main.segs.filter(x=>x.z!=="W"&&!Z[x.z].free&&!isStride(x));
+  if(!z.length)return null;
+  if(z.every(x=>(x.z==="E"||x.z==="R")&&x.hr!==null))return Math.max(...z.map(x=>(x.hr||Z[x.z].hr)[1]));
+  if(z.every(x=>x.z==="EP"||x.z==="RP"))return Z.EP.hrc;   // 2027 : FC repère de contrôle, la consigne est l'allure
+  return null;
 }
 function efStats(){
   const xs=CY.main.filter(s=>efCap(s)&&state.done[s.id]&&+((state.logs[s.id]||{}).fc)>0);
@@ -132,19 +144,20 @@ function renderToday(){
   if(nx){const cap=efCap(nx),isT=sdate(nx)===TODAY,tc=T[nx.type].c;
     h+=`<div class="card todayCard" style="--tc:${tc}"><div class="eyebrow" style="color:${tc}">${isT?"Aujourd'hui":"Prochaine séance · "+relDay(sdate(nx))}</div>
      <div class="tTitle">${nx.title}</div><div class="mut">${nx.short}</div>
-     <div class="tMeta"><span>⏱ ${dur(nx.t)}</span><span>📍 ≈ ${km(nx.d)} km</span>${cap?`<span style="color:#4ade80">❤️ ≤ ${cap}</span>`:nx.cp?`<span class="cpTag">CP${nx.cp}</span>`:""}</div>
+     <div class="tMeta"><span>⏱ ${dur(nx.t)}</span><span>📍 ≈ ${km(nx.d)} km</span>${cap&&nx.cy==="r27"?`<span style="color:#4ade80">🏃 ${efRange(nx)}</span><span class="mut">❤️ repère ${cap}</span>`:cap?`<span style="color:#4ade80">❤️ ≤ ${cap}</span>`:nx.cp?`<span class="cpTag">CP${nx.cp}</span>`:""}</div>
      ${profile(nx.segs)}
      ${nx.tips&&nx.tips[0]?`<div class="tTip">💡 ${nx.tips[0]}</div>`:""}
      <div class="tBtns"><button class="btn" data-open="${nx.id}">Détail</button><button class="btn" data-watch="${nx.id}">⌚ Montre</button><button class="btn ok" data-finish="${nx.id}">✓ Terminer</button></div></div>`;}
   else h+=`<div class="card"><b>${MAIN.every(s=>state.done[s.id])?"Toutes les séances sont validées. Bravo !":"Plus aucune séance à venir dans ce cycle."}</b></div>`;
   const ms=w.sessions.filter(s=>!s.opt),dn=ms.filter(s=>state.done[s.id]),wkKm=ms.reduce((a,s)=>a+s.d,0),dKm=dn.reduce((a,s)=>a+doneKm(s),0);
-  const ef=efStats(),vm=vmaMeasured();
-  L+=h+`<div class="volSlot" id="volSlot"></div>`;h="";
+  const ef=efStats(),vm=vmaMeasured(),E=EFR(),br=inBreak(TODAY);
+  if(br)L+=`<div class="card tripCard"><div class="eyebrow" style="color:#06b6d4">✈️ ${br.label} · jusqu'au ${fdate(br.to,{weekday:"long",day:"numeric",month:"long"})}</div><div class="tTitle" style="font-size:20px">Aucune séance obligatoire</div><div class="mut">Un footing facile de 30 – 40' si l'occasion se présente, sinon rien : la reprise du ${fdate(addDays(br.to,1),{weekday:"long",day:"numeric"})} est construite pour une coupure complète. Pas de rattrapage au retour.</div></div>`;
+  L+=h+`<div class="adviceSlot">${typeof adviceCard==="function"?adviceCard(2):""}</div><div class="volSlot" id="volSlot"></div>`;h="";
   if(cw>1&&TODAY<=addDays(w.mon,2))Rt+=bilanCard(P[cw-2]);
-  Rt+=`<div class="minis">${mini("Semaine "+cw+" / "+P.length,dn.length+" / "+ms.length+" faites",w.phase)}${mini("Volume semaine",km(dKm)+" / "+km(wkKm)+" km","réalisé / prévu")}${mini("EF ≤ 138 bpm",ef.logged?ef.ok+" / "+ef.logged:"—",ef.logged?(ef.ok===ef.logged?"toutes respectées":"au-dessus du plafond : ralentis"):"note ta FC moyenne",ef.logged?(ef.ok===ef.logged?"#4ade80":"#f59e0b"):"")}${mini("VMA",(vm?"":"≈ ")+kmh(vm||VMA_EST)+" km/h",vm?"mesurée au test":"estimée · test le 3 déc.")}</div>`;
+  Rt+=`<div class="minis">${mini("Semaine "+cw+" / "+P.length,ms.length?dn.length+" / "+ms.length+" faites":"✈️ voyage",w.phase)}${mini("Volume semaine",km(dKm)+" / "+km(wkKm)+" km","réalisé / prévu")}${IS27()?mini("Consigne EF","6'05 – 6'35","FC repère ≤ 148 bpm"):mini("EF ≤ 138 bpm",ef.logged?ef.ok+" / "+ef.logged:"—",ef.logged?(ef.ok===ef.logged?"toutes respectées":"au-dessus du plafond : ralentis"):"note ta FC moyenne",ef.logged?(ef.ok===ef.logged?"#4ade80":"#f59e0b"):"")}${IS27()?mini("VMA de référence",kmh(vmaRef27())+" km/h",testH()?"recalée sur le test 5 km":vm?"test du 3 déc.":"estimée"):mini("VMA",(vm?"":"≈ ")+kmh(vm||VMA_EST)+" km/h",vm?"mesurée au test":"estimée · test le 3 déc.")}</div>`;
   const icon=s=>state.done[s.id]?["✓","#a3e635","Faite"]:skipped(s)?["–","#3a4a60","Non faite"]:sdate(s)<TODAY?["!","#f59e0b","À valider"]:s===nx?["→","#4ade80",isTouch()?"Prochaine":"Prochaine séance"]:["","#2a3646",""];
   Rt+=`<div class="card weekList"><div class="wlHead">Cette semaine</div>${w.sessions.slice().sort((a,b)=>sdate(a).localeCompare(sdate(b))).map(s=>{const [ic,c,lab]=icon(s);return`<div class="wlRow" data-open="${s.id}"><span class="wlIc" style="background:${c}">${ic}</span><div style="flex:1;min-width:0"><div class="wlT">${s.title}</div><div class="mut" style="font-size:12.5px">${relDay(sdate(s))} · ${dur(s.t)}${lab?` · ${lab}`:""}</div></div><span class="mut">›</span></div>`;}).join("")}</div>`;
-  L+=`<div class="dOnly">${chargeCard()}</div>`;Rt+=progressionCard();
+  L+=`<div class="dOnly">${chargeCard()}</div>`;Rt+=IS27()&&typeof recordsCard==="function"?recordsCard(true):progressionCard();
   $("#today").innerHTML=`<div class="tdL">${L}</div><div class="tdR">${Rt}</div>`;
 }
 function renderDash(){
@@ -160,6 +173,12 @@ function renderDash(){
     $("#heroBig").innerHTML="43:00<span>sur 10 km</span>";
     $("#heroSub").innerHTML=`Allure cible <b style="color:var(--text)">4'18/km</b> · 4 semaines · 12 séances · mardi / jeudi / dimanche`;
     chip0=days>0?`<span class="chip">⏱ <b>J-${days}</b></span>`:days>-1?`<span class="chip">🏁 <b>C'est le jour J</b></span>`:`<span class="chip">🏁 Course terminée · 42'32</span>`;
+  }else if(IS27()){
+    const days=Math.ceil((new Date(CY.to+"T23:59:00")-now)/864e5),br=inBreak(TODAY),rep=Math.ceil((D("2027-01-27")-D(TODAY))/864e5);
+    $("#heroEye").textContent="3 janvier → 7 mars 2027 · voyage du 9 au 26 janvier";
+    $("#heroBig").innerHTML="42:34<span>ta référence 10 km</span>";
+    $("#heroSub").innerHTML=`EF à l'allure <b style="color:var(--text)">6'05 – 6'35/km</b> (FC repère 148), technique chaque semaine · ${P.length} semaines · ${MAIN.length} séances · mardi / jeudi / dimanche`;
+    chip0=TODAY<CY.from?`<span class="chip">🌱 Début le <b>dimanche 3 janv.</b></span>`:br?`<span class="chip">✈️ Voyage · reprise dans <b>${rep} jour${rep>1?"s":""}</b></span>`:days>0?`<span class="chip">⏳ <b>${days} jours</b> jusqu'au test du 7 mars</span>`:`<span class="chip">✅ Cycle terminé</span>`;
   }else{
     const days=Math.ceil((new Date(CY.to+"T23:59:00")-now)/864e5);
     $("#heroEye").textContent="16 novembre → 31 décembre 2026 · après le 10 km HOKA";
@@ -177,6 +196,9 @@ function renderDash(){
   if(IS10()){
     const rp=racePace();
     $("#kpiRow").innerHTML=kp("Dernier 10 km","46'26","10 km Adidas · 4'39/km")+kp("Équivalent semi","≈ 45'35","1h40'37 converti (Riegel)")+kp("Écart à combler","−3'26","−7,4 % vs 46'26 · −20 s/km")+kp("Allure de course",pace(rp.p),rp.src==="test"?"d'après ton test 5 km · ≈ "+clock(rp.p*10-2):"provisoire · fixée au test du 8 nov.");
+  }else if(IS27()){
+    const t=testM(),v=t&&testVerdict27(t),pr=typeof predict==="function"?predict():null;
+    $("#kpiRow").innerHTML=kp("Référence 10 km","42'34","Strava · 4'15/km")+kp("VMA de référence",kmh(vmaRef27())+" km/h",testH()?"recalée sur le test 5 km du 31 déc.":vmaMeasured()?"test demi-Cooper du 3 déc.":"estimée")+(t?kp("Test 5 km de mars",clock(t),v[0],` style="color:${v[1]}"`):kp("Prédiction 10 km",pr?clock(pr.t10):"—",pr?pr.src:"importe tes sorties"))+(()=>{const c=typeof cadEF==="function"?cadEF():null;return kp("Cadence en EF",c?Math.round(c)+" pas/min":"—",c?(c>=172?"objectif 172 – 174 atteint":"objectif 172 – 174 d'ici mars"):"importe tes sorties de la montre",c?` style="color:${c>=172?"#4ade80":"var(--text)"}"`:"");})();
   }else{
     const t=testH(),v=t&&testVerdict(t);
     $("#kpiRow").innerHTML=kp("Référence 10 km","42'32","15 nov. · 4'15/km")+(()=>{const vm=vmaMeasured();return kp("VMA",vm?kmh(vm)+" km/h":"≈ "+kmh(VMA_EST)+" km/h",vm?"test demi-Cooper · "+state.logs.vma.d+" m en 6'":"estimée sur ton 10 km · test le 3 déc.");})()+kp("Plafond EF","≤ 138 bpm","zone 2 Garmin : 118 – 137")+kp("Test du 31 déc.",t?clock(t):"à venir",t?v[0]:"≈ 20'24 attendu · ≤ 20'15 progrès",t?` style="color:${v[1]}"`:"");
@@ -186,7 +208,7 @@ function renderDash(){
   $("#nextBox").innerHTML=nx?`<div class="note goal" style="--tc:${T[nx.type].c}"><div class="next"><div><div class="mut" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em">Prochaine séance · ${fdate(sdate(nx))}</div><div style="font-weight:800;font-size:16px;margin:2px 0">${nx.title}</div><div class="meta"><span><b>${dur(nx.t)}</b></span><span><b>${km(nx.d)} km</b></span></div></div><button class="btn pri" data-open="${nx.id}">Voir</button></div></div>`:`<div class="note">${doneN===MAIN.length?"Toutes les séances sont cochées. Bravo !":"Plus aucune séance à venir dans ce cycle."}</div>`;
   // phases
   $("#phTitle").textContent=IS10()?"Les 4 phases":`Les ${P.length} semaines`;
-  $("#phases").innerHTML=P.map(w=>{const ms=w.sessions.filter(s=>!s.opt),dn=ms.filter(s=>state.done[s.id]).length;return`<button class="phase ${w.n===cw?"cur":""}" data-week="${w.n}"><div class="wk">S${w.n} · ${fdate(w.mon,{day:"numeric",month:"short"})}</div><div class="nm">${w.phase}</div><div class="bar"><i style="width:${dn/ms.length*100}%"></i></div><div class="mut" style="font-size:12px;margin-top:6px">${dn}/${ms.length} séances · ${km(ms.reduce((a,s)=>a+s.d,0))} km</div></button>`;}).join("");
+  $("#phases").innerHTML=P.map(w=>{const ms=w.sessions.filter(s=>!s.opt),dn=ms.filter(s=>state.done[s.id]).length;return`<button class="phase ${w.n===cw?"cur":""}" data-week="${w.n}"><div class="wk">S${w.n} · ${fdate(w.mon,{day:"numeric",month:"short"})}</div><div class="nm">${w.phase}</div><div class="bar"><i style="width:${ms.length?dn/ms.length*100:0}%"></i></div><div class="mut" style="font-size:12px;margin-top:6px">${dn}/${ms.length} séances · ${km(ms.reduce((a,s)=>a+s.d,0))} km</div></button>`;}).join("");
   const h=!IS10();
   $("#today").style.display=h?"":"none";document.querySelector("#v-dash .hero").style.display=h?"none":"";$("#kpiRow").style.display=h?"none":"";$("#phTitle").style.display=h?"none":"";$("#phases").style.display=h?"none":"";
   if(h){renderToday();$("#volSlot").appendChild(VOLCARD);$("#chartsGrid").classList.add("one");}
@@ -235,11 +257,24 @@ function renderZones(){
   const tot=Object.values(tz).reduce((a,b)=>a+b,0),order=CY.zones;
   const easy=order.slice(0,2).reduce((a,z)=>a+(tz[z]||0),0)/tot;
   $("#zoneChart").innerHTML=`<div style="display:flex;height:22px;border-radius:8px;overflow:hidden;gap:2px">${order.map(z=>`<div title="${Z[z].n}" style="flex:${tz[z]||0};background:${Z[z].c}"></div>`).join("")}</div>
-  <div style="margin-top:14px;display:grid;gap:7px">${order.map(z=>`<div style="display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;font-size:13.5px"><span><i class="dot" style="background:${Z[z].c};margin-right:8px"></i>${Z[z].n}${Z[z].hr?` <span class="mut" style="font-size:12px">${Z[z].fc}</span>`:""}</span><span class="mut">${dur(tz[z]||0)}</span><b style="width:42px;text-align:right">${Math.round((tz[z]||0)/tot*100)}%</b></div>`).join("")}</div>
-  <div class="note" style="margin-top:14px;font-size:13.5px"><b>${Math.round(easy*100)} % du temps en intensité facile${IS10()?"":" (sous 138 bpm)"}.</b> C'est voulu : l'essentiel du gain vient des séances dures, à condition que tout le reste soit réellement facile.</div>`;
+  <div style="margin-top:14px;display:grid;gap:7px">${order.map(z=>`<div style="display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;font-size:13.5px"><span><i class="dot" style="background:${Z[z].c};margin-right:8px"></i>${Z[z].n}${Z[z].hr?` <span class="mut" style="font-size:12px">${Z[z].fc}</span>`:Z[z].hrc?` <span class="mut" style="font-size:12px">${Z[z].r}</span>`:""}</span><span class="mut">${dur(tz[z]||0)}</span><b style="width:42px;text-align:right">${Math.round((tz[z]||0)/tot*100)}%</b></div>`).join("")}</div>
+  <div class="note" style="margin-top:14px;font-size:13.5px"><b>${Math.round(easy*100)} % du temps en intensité facile${IS10()?"":IS27()?" (EF à l'allure, FC repère ≤ 148)":" (sous 138 bpm)"}.</b> C'est voulu : l'essentiel du gain vient des séances dures, à condition que tout le reste soit réellement facile.</div>`;
 }
 function renderReal(){
   $("#realTitle").textContent=IS10()?"Projection honnête":"Le cycle en bref";
+  if(IS27()){
+    const cps=CY.main.filter(s=>s.cp),v=vmaRef27();
+    $("#realism").innerHTML=`<div class="grid g2"><div class="prose"><p><b>Objectif : traverser la coupure de janvier sans perdre ta base, puis retrouver et dépasser ton niveau de 42'34 d'ici le 7 mars</b>, avec une meilleure technique.</p>
+    <ul><li><b>3 séances par semaine</b>, mardi / jeudi / dimanche, sauf la semaine du retour (mercredi, vendredi facultatif, dimanche).</li>
+    <li><b>Voyage du 9 au 26 janvier</b> : aucune séance obligatoire, aucun rattrapage. Reprise en 3 temps : footings courts, puis EF + technique, puis retour du seuil (S7) et de la vitesse (S8), d'abord à 97 % de tes allures.</li>
+    <li><b>L'EF se court à l'allure</b> : <b>6'05 – 6'35/km</b>, avec une FC repère de 148 bpm. Plage tirée de tes sorties de novembre et décembre : à ces allures, ta FC se stabilise à 141 – 148 bpm.</li>
+    <li><b>Technique au programme chaque semaine</b> : éducatifs, lignes droites, technique de pied et blocs de cadence (≈ 169 → 172 – 174 pas/min en EF, sans viser 180 en footing).</li>
+    <li><b>Allures de qualité</b> calées sur ta VMA de référence (${kmh(v)} km/h${testH()?", recalée sur ton test 5 km":""}) : seuil ${Z.SP.r}, allure 10 km ${Z.KP.r}, allure 5 km ${Z.FP.r}.</li></ul></div>
+    <div><div class="mut" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Point de contrôle</div>
+    ${cps.map(s=>{const dn=state.done[s.id];return`<div class="note" style="margin-bottom:8px;cursor:pointer" data-open="${s.id}"><span class="cpTag">CP${s.cp}</span> <b>${fdate(sdate(s),{weekday:"short",day:"numeric",month:"short"})} · ${s.title}</b><div class="mut" style="font-size:12.5px;margin-top:4px">${dn?"✓ Réalisée"+(testM()?" · "+clock(testM())+" : "+testVerdict27(testM())[0]:""):"À venir"}</div></div>`;}).join("")}
+    <p class="mut" style="font-size:12.5px">Importe tes sorties depuis la montre : l'onglet Analyse suit ta forme, l'efficacité de ton EF et ta cadence, et propose des ajustements.</p></div></div>`;
+    return;
+  }
   if(!IS10()){
     const cps=CY.main.filter(s=>s.cp);
     $("#realism").innerHTML=`<div class="grid g2"><div class="prose"><p><b>Objectif : arriver au 1er janvier avec au moins ton niveau du 15 novembre</b>, en gardant le plaisir de courir.</p>
@@ -269,9 +304,9 @@ let planMode=(()=>{try{return sessionStorage.getItem("prepa10kPlanMode")||"week"
 function renderCal(){
   const P=PL(),dn=["lun","mar","mer","jeu","ven","sam","dim"];
   let h=`<div class="calG"><div class="calH"></div>${dn.map(d=>`<div class="calH">${d}</div>`).join("")}`;
-  P.forEach(w=>{h+=`<div class="calW">S${w.n}</div>`;for(let i=0;i<7;i++){const ds=addDays(w.mon,i),s=CY.all.find(x=>sdate(x)===ds),dnS=s&&state.done[s.id],sk=s&&(state.logs[s.id]||{}).skip,miss=s&&!dnS&&!sk&&ds<TODAY,out=ds<CY.from||ds>CY.to;
+  P.forEach(w=>{h+=`<div class="calW">S${w.n}</div>`;for(let i=0;i<7;i++){const ds=addDays(w.mon,i),s=CY.all.find(x=>sdate(x)===ds),dnS=s&&state.done[s.id],sk=s&&(state.logs[s.id]||{}).skip,miss=s&&!dnS&&!sk&&ds<TODAY,out=ds<CY.from||ds>CY.to,br=inBreak(ds);
     const drag=s&&!dnS&&ds>=TODAY&&ds<=cycleOf(s).lastMove&&!isTouch();
-    h+=`<div class="calD ${ds===TODAY?"today":""} ${miss?"miss":""} ${out?"out":""}" data-cday="${ds}" ${s?`data-open="${s.id}"`:""}><span class="cdn">${+ds.slice(8)}</span>${s?`<span class="tl" ${drag?`draggable="true" data-drag="${s.id}"`:""} style="background:${T[s.type].c}">${CALS[s.type]||SHORT[s.type]||T[s.type].n}</span><span class="cT">${s.title}</span><span class="cDu">${dur(s.t)}</span>${dnS?'<span class="cOk">✓</span>':sk?'<span class="cSk">–</span>':s.cp?`<span class="cpMini">CP${s.cp}</span>`:""}`:""}</div>`;}});
+    h+=`<div class="calD ${ds===TODAY?"today":""} ${miss?"miss":""} ${out?"out":""} ${br?"trip":""}" data-cday="${ds}" ${s?`data-open="${s.id}"`:""}><span class="cdn">${+ds.slice(8)}</span>${br&&!s?`<span class="cTrip">✈️<span class="cT"> ${br.label}</span></span>`:""}${s?`<span class="tl" ${drag?`draggable="true" data-drag="${s.id}"`:""} style="background:${T[s.type].c}">${CALS[s.type]||SHORT[s.type]||T[s.type].n}</span><span class="cT">${s.title}</span><span class="cDu">${dur(s.t)}</span>${dnS?'<span class="cOk">✓</span>':sk?'<span class="cSk">–</span>':s.cp?`<span class="cpMini">CP${s.cp}</span>`:""}`:""}</div>`;}});
   $("#calGrid").innerHTML=h+`</div><div class="mut" style="font-size:12.5px;margin-top:10px">${isTouch()?"Touche une séance pour l'ouvrir. Pour la déplacer : fiche → Déplacer la séance.":"Glisse une séance à venir sur un autre jour pour la déplacer (deux séances dures ne peuvent pas se suivre)."}</div>`;
 }
 function renderPlan(){
@@ -283,11 +318,11 @@ function renderPlan(){
   const ms=w.sessions.filter(s=>!s.opt),dn=ms.filter(s=>state.done[s.id]).length,wkKm=ms.reduce((a,s)=>a+s.d,0),wkT=ms.reduce((a,s)=>a+s.t,0);
   const maxKm=Math.max(...P.map(x=>x.sessions.filter(s=>!s.opt).reduce((a,s)=>a+s.d,0)));
   const ws=weekStats(w),past=w.mon<=TODAY;
-  $("#weekHead").innerHTML=`<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><div style="flex:1;min-width:240px"><div class="eyebrow">Semaine ${w.n} · ${w.short}</div><h2 style="margin:4px 0 6px">${w.phase}</h2><div class="mut">${w.goal}</div></div>
+  $("#weekHead").innerHTML=`<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><div style="flex:1;min-width:240px"><div class="eyebrow">Semaine ${w.n} · ${w.short}</div><h2 style="margin:4px 0 6px">${w.pause?"✈️ ":""}${w.phase}</h2><div class="mut">${w.goal}</div></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start"><div class="stat"><div class="l">Distance</div><div class="v">${km(wkKm)} km</div></div><div class="stat"><div class="l">Durée</div><div class="v">${dur(wkT)}</div></div><div class="stat"><div class="l">Faites</div><div class="v">${dn} / ${ms.length}</div></div><div class="stat" style="min-width:120px"><div class="l">Charge relative</div><div class="bar" style="margin-top:8px"><i style="width:${wkKm/maxKm*100}%"></i></div></div></div></div>${past&&ws.done.length?`<div class="wkBilan">Réalisé : <b>${km(ws.kmDone)} km</b> sur ${km(ws.kmPlan)}${ws.efLogged?` · EF sous ${CY.id==="hiver"?"138":"le plafond"} : <b>${ws.efOk} / ${ws.efLogged}</b>`:""}${ws.rpe?` · ressenti moyen <b>${ws.rpe}</b> / 10`:""}${ws.missed.length?` · <span style="color:#f59e0b">${ws.missed.length} à valider</span>`:""}</div>`:""}`;
   // strip
   let strip="";for(let i=0;i<7;i++){const d=new Date(D(w.mon));d.setDate(d.getDate()+i);const ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const s=w.sessions.find(x=>sdate(x)===ds);
-    strip+=`<div class="day ${s?"has":""} ${ds===TODAY?"today":""} ${s&&state.done[s.id]?"done":""} ${s&&!state.done[s.id]&&!(state.logs[s.id]||{}).skip&&ds<TODAY?"miss":""}" ${s?`data-open="${s.id}"`:""} style="${s?`border-color:${T[s.type].c}66;background:${T[s.type].c}10`:""}"><div class="dn">${d.toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","")}</div><div class="dd">${d.getDate()}</div>${s?`<span class="tl" style="background:${T[s.type].c}">${SHORT[s.type]||T[s.type].n.split(" ")[0]}</span>${s.cp?`<span class="cpMini">CP${s.cp}</span>`:""}${(state.logs[s.id]||{}).skip?`<span class="dt" style="display:block">non faite</span>`:!state.done[s.id]&&ds<TODAY?`<span class="missMini">à valider</span>`:`<div class="dt">${dur(s.t)}</div>`}`:`<div class="dt">Repos</div>`}</div>`;}
+    strip+=`<div class="day ${s?"has":""} ${!s&&inBreak(ds)?"trip":""} ${ds===TODAY?"today":""} ${s&&state.done[s.id]?"done":""} ${s&&!state.done[s.id]&&!(state.logs[s.id]||{}).skip&&ds<TODAY?"miss":""}" ${s?`data-open="${s.id}"`:""} style="${s?`border-color:${T[s.type].c}66;background:${T[s.type].c}10`:""}"><div class="dn">${d.toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","")}</div><div class="dd">${d.getDate()}</div>${s?`<span class="tl" style="background:${T[s.type].c}">${SHORT[s.type]||T[s.type].n.split(" ")[0]}</span>${s.cp?`<span class="cpMini">CP${s.cp}</span>`:""}${(state.logs[s.id]||{}).skip?`<span class="dt" style="display:block">non faite</span>`:!state.done[s.id]&&ds<TODAY?`<span class="missMini">à valider</span>`:`<div class="dt">${dur(s.t)}</div>`}`:inBreak(ds)?`<div class="dt tripT">✈️ Voyage</div>`:`<div class="dt">Repos</div>`}</div>`;}
   $("#strip").innerHTML=strip;
   $("#sessGrid").innerHTML=w.sessions.slice().sort((a,b)=>sdate(a).localeCompare(sdate(b))).map(card).join("");
   $("#legendTypes").innerHTML=Object.values(T).map(t=>`<span><i class="dot" style="background:${t.c}"></i>${t.n}</span>`).join("")+`<span style="margin-left:auto"><span class="cpTag">CP</span>&nbsp;point de contrôle</span>`;
@@ -322,7 +357,7 @@ function openS(id,o){
    <details class="sec fold"><summary>Pourquoi cette séance</summary><div>${s.why}</div></details>
    <details class="sec fold"><summary>Fatigue ou séance raccourcie</summary><div class="note warn">${s.tired}</div></details>
    ${(s.id==="w4c"||dn||cycleOf(s).lastMove<TODAY)?"":`<details class="sec fold"><summary>Déplacer la séance</summary><div class="note"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input type="date" id="mvDate" value="${sdate(s)<TODAY?TODAY:sdate(s)}" min="${TODAY}" max="${cycleOf(s).lastMove}" style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:inherit"><button class="btn pri" data-move="${id}">Déplacer</button>${state.moves&&state.moves[id]?`<button class="btn" data-unmove="${id}">Date prévue (${fdate(s.date,{day:"numeric",month:"short"})})</button>`:""}</div><div class="mut" style="font-size:12.5px;margin-top:8px">Le calendrier (.ics) et les fichiers de la montre suivent la nouvelle date. Évite deux séances intenses de suite.</div></div></details>`}
-   <details class="sec fold"${isTouch()&&!s.gpx?"":" open"}><summary>${s.gpx?"Sur ma montre · tracé GPX":"Sur ma montre"}</summary><div class="note">${isTouch()?`<div><b>À préparer depuis le Mac.</b> La Forerunner 55 se charge par câble : sur le Mac, ouvre cette séance, télécharge le fichier (ou le zip de la semaine dans Programme), puis copie-le dans <b>GARMIN/NewFiles</b>.</div>`:`<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn pri" data-fit="${id}">⌚ Télécharger la séance (.fit)</button><span class="mut" style="font-size:13px">Forerunner 55 · ${s.cy==="10k"?"allures":"cibles FC et allures"} et répétitions incluses</span></div>`}${s.gpx?`<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px"><a class="btn" href="${s.gpx.href}" download>🗺 ${s.gpx.label}</a><span class="mut" style="font-size:13px">${km(s.gpx.km)} km · à ouvrir sur le téléphone (Plans, Komoot…) · © contributeurs OpenStreetMap</span></div>`:""}${FIT_HELP}</div></details>
+   <details class="sec fold"${isTouch()&&!s.gpx?"":" open"}><summary>${s.gpx?"Sur ma montre · tracé GPX":"Sur ma montre"}</summary><div class="note">${isTouch()?`<div><b>À préparer depuis le Mac.</b> La Forerunner 55 se charge par câble : sur le Mac, ouvre cette séance, télécharge le fichier (ou le zip de la semaine dans Programme), puis copie-le dans <b>GARMIN/NewFiles</b>.</div>`:`<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn pri" data-fit="${id}">⌚ Télécharger la séance (.fit)</button><span class="mut" style="font-size:13px">Forerunner 55 · ${s.cy==="hiver"?"cibles FC et allures":"cibles d'allure"} et répétitions incluses</span></div>`}${s.gpx?`<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px"><a class="btn" href="${s.gpx.href}" download>🗺 ${s.gpx.label}</a><span class="mut" style="font-size:13px">${km(s.gpx.km)} km · à ouvrir sur le téléphone (Plans, Komoot…) · © contributeurs OpenStreetMap</span></div>`:""}${FIT_HELP}</div></details>
   </div>
   <div class="pact">${isTouch()?"":`<button class="btn" data-fit="${id}">⌚ Montre (.fit)</button>`}<button class="btn ${dn?"doneTag":"ok"}" data-finish="${id}">${dn?"✓ Réalisée · modifier":"✓ Terminer la séance"}</button></div>`;
   $("#ov").classList.add("on");document.body.style.overflow="hidden";
@@ -340,7 +375,7 @@ function logSummary(s){
 /* ---------- TERMINER LA SÉANCE ---------- */
 let qsAt=0; // ouverture du panneau : un double toucher sur « Terminer » ne doit pas valider la séance
 function openQS(id){
-  const s=ALL.find(x=>x.id===id);if(!s)return;const l=state.logs[id]||{},dn=!!state.done[id],cap=efCap(s),test5=s.id==="h7b";
+  const s=ALL.find(x=>x.id===id);if(!s)return;const l=state.logs[id]||{},dn=!!state.done[id],cap=efCap(s),test5=s.id==="h7b"||!!s.test5;
   const durV=l.dur||(test5?"":clock(s.t).replace("h",":").replace("'",":")),distV=l.dist?String(l.dist).replace(".",","):km(s.d);
   $("#qsBody").innerHTML=`<div class="grab"></div>
    <div class="eyebrow" style="color:#4ade80">${dn?"Modifier la séance":"Terminer la séance"} · ${relDay(sdate(s))}</div>
@@ -348,7 +383,7 @@ function openQS(id){
    <div class="qsGrid">
     <div class="fld"><label>${test5?"Chrono du 5 km (mm:ss)":"Durée (h:mm:ss)"}</label><input id="qDur" value="${durV}" ${test5?'placeholder="20:24"':""}></div>
     <div class="fld"><label>Distance (km)</label><input id="qDist" inputmode="decimal" value="${distV}"></div>
-    <div class="fld"><label>FC moyenne${cap?` · plafond ${cap}`:""}</label><input id="qFc" inputmode="numeric" placeholder="bpm" value="${l.fc||""}"><div id="qFcHint" class="qHint"></div></div>
+    <div class="fld"><label>FC moyenne${cap?` · ${s.cy==="r27"?"repère":"plafond"} ${cap}`:""}</label><input id="qFc" inputmode="numeric" placeholder="bpm" value="${l.fc||""}"><div id="qFcHint" class="qHint"></div></div>
     ${s.vmaTest?`<div class="fld"><label>Distance en 6' (m)</label><input id="qVma" inputmode="numeric" placeholder="1550" value="${(state.logs.vma||{}).d||""}"></div>`:""}
    </div>
    <div class="qLab">Effort ressenti</div>
@@ -371,7 +406,7 @@ function saveQS(id){
   if(s.vmaTest&&$("#qVma").value.trim()){const d=Math.round(+$("#qVma").value.replace(/\s/g,""));if(!(d>=1100&&d<=2200)){toast("Distance en 6' attendue entre 1100 et 2200 m",3000);return;}state.logs.vma={d:String(d),date:TODAY};applyVMA();}
   const shSel=$("#qShoe");state.logs[id]=Object.assign({},old,{dist:$("#qDist").value.replace(",",".").trim(),dur:durV,fc:fcV,rpe:rb?rb.dataset.rpe:(old.rpe||""),note:$("#qNote").value,shoe:shSel?shSel.value:(old.shoe||defShoe())});delete state.logs[id].skip;
   state.done[id]=true;save();refresh();if(s.vmaTest)renderPaces();closeQS();if($("#ov").classList.contains("on"))openS(id);
-  const v=+fcV;toast(cap&&v?(v<=cap?`Séance validée 💪 · EF respectée (≤ ${cap})`:`Séance validée · FC au-dessus de ${cap} : ralentis la prochaine fois`):"Séance validée 💪",cap&&v?3500:2000);
+  const v=+fcV;toast(cap&&v?(v<=cap?`Séance validée 💪 · EF respectée (≤ ${cap})`:s.cy==="r27"?`Séance validée · FC au-dessus du repère ${cap} : la prochaine fois, reste vers 6'35`:`Séance validée · FC au-dessus de ${cap} : ralentis la prochaine fois`):"Séance validée 💪",cap&&v?3500:2000);
 }
 function closeS(o){
   const was=$("#ov").classList.contains("on");$("#ov").classList.remove("on");document.body.style.overflow="";
@@ -383,9 +418,10 @@ function closeS(o){
 const kmh=v=>v.toFixed(1).replace(".",",");
 const V10=36000/2552; // vitesse du 10 km HOKA (42'32), km/h
 function renderVMA(){
-  const vm=vmaMeasured(),v=vm||VMA_EST,l=state.logs.vma||{};
+  const r27=IS27(),vm=vmaMeasured(),v=r27?vmaRef27():vm||VMA_EST,l=state.logs.vma||{};
   const rng=(lo,hi,d)=>{const a=vp(v,hi)*d/1000,b=vp(v,lo)*d/1000;return d===1000?fm(a)+" – "+fm(b):ft(a)+" – "+ft(b);};
-  const rows=[["Seuil",85,88,"le plan garde 4'27 – 4'32, tiré de ton 10 km"],["VMA longue · 800 à 1200 m",93,97,"4 × 1200 m, pyramide"],["VMA · 400 m",98,101,"400 m de la pyramide"],["VMA courte · 200 m, 30-30",101.5,105,"30-30, 200 m"]];
+  const rows=r27?[["Seuil",86,88,"3 × 8', 3 × 6', 2 × 10'"],["Allure 10 km",91.5,93,"5 × 1000 m"],["Allure 5 km",95,97,"activation, test du 7 mars"],["VMA courte · 400 m, 30-30",100,105,"10 × 400 m, 30-30"]]
+    :[["Seuil",85,88,"le plan garde 4'27 – 4'32, tiré de ton 10 km"],["VMA longue · 800 à 1200 m",93,97,"4 × 1200 m, pyramide"],["VMA · 400 m",98,101,"400 m de la pyramide"],["VMA courte · 200 m, 30-30",101.5,105,"30-30, 200 m"]];
   const p10=Math.round(V10/v*1000)/10;
   const coh=!vm?"":p10>93.5?`<div class="note warn" style="margin-top:12px"><b>Résultat à confirmer.</b> Ton 10 km aurait été couru à ${String(p10).replace(".",",")} % de cette VMA, au-dessus des 88 – 92 % habituels : le test a probablement sous-estimé ta VMA (départ trop rapide, fatigue, vent). Refais-le reposé avant de t'y fier ; en attendant, les séances sont recalées sur cette valeur.</div>`
     :p10<88?`<div class="note goal" style="--tc:#22c55e;margin-top:12px"><b>Ta vitesse est en avance sur ton endurance.</b> Ton 10 km n'utilise que ${String(p10).replace(".",",")} % de ta VMA (norme : 88 – 92 %). Ta marge de progression la plus rapide est au seuil et en sortie longue : c'est pour ça que les allures de seuil restent calées sur ton 10 km.</div>`
@@ -393,10 +429,10 @@ function renderVMA(){
   $("#vmaBox").innerHTML=`<h3>Test VMA : demi-Cooper ${vm?"":`<span class="cpTag" style="margin-left:6px">jeu. 3 déc.</span>`}</h3>
    <p class="mut" style="margin-top:0">6' à la vitesse la plus élevée possible sur piste, de façon régulière. <b style="color:var(--text)">VMA (km/h) = distance (m) ÷ 100</b>. Protocole complet dans la séance du 3 décembre.</p>
    <div class="calcIn"><input id="vmaIn" inputmode="numeric" placeholder="1550" value="${l.d||""}" aria-label="Distance parcourue en 6 minutes, en mètres"><span class="mut" style="font-weight:600">m en 6'</span><button class="btn pri" id="vmaBtn">Calculer</button>${vm?`<button class="btn" id="vmaClr">Effacer</button>`:""}</div>
-   <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;margin-top:16px"><div><div class="res">${vm?"":"≈ "}${kmh(v)} km/h</div><div class="mut" style="font-size:13px">${vm?"VMA mesurée":"VMA estimée sur ton 42'32, à confirmer par le test"} · ${fm(vp(v,100))}/km · 400 m en ${ft(vp(v,100)*.4)}</div></div></div>
+   <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;margin-top:16px"><div><div class="res">${vm||r27?"":"≈ "}${kmh(v)} km/h</div><div class="mut" style="font-size:13px">${r27?(testH()?"VMA de référence, recalée sur ton test 5 km du 31 déc. ("+clock(testH())+")":vm?"VMA de référence : test demi-Cooper du 3 déc.":"VMA estimée"):vm?"VMA mesurée":"VMA estimée sur ton 42'32, à confirmer par le test"} · ${fm(vp(v,100))}/km · 400 m en ${ft(vp(v,100)*.4)}</div></div></div>
    ${coh}
    <div class="tscroll" style="margin-top:14px"><table class="ztab"><tr><th>Zone</th><th>% VMA</th><th>Allure /km</th><th>400 m</th><th>200 m</th><th>Dans le plan</th></tr>${rows.map(([n,lo,hi,u])=>`<tr><td><b>${n}</b></td><td class="num" data-l="% VMA">${String(lo).replace(".",",")} – ${hi} %</td><td class="num" data-l="Allure /km"><b>${rng(lo,hi,1000)}</b></td><td class="num" data-l="400 m">${rng(lo,hi,400)}</td><td class="num" data-l="200 m">${rng(lo,hi,200)}</td><td class="mut wide">${u}</td></tr>`).join("")}</table></div>
-   <p class="mut" style="font-size:12.5px;margin:10px 0 0">${vm?"Les fractionnés des 8, 15 et 22 décembre (4 × 1200 m, 30-30, pyramide) sont recalés sur cette VMA.":"Dès que tu entres ton résultat, les fractionnés des 8, 15 et 22 décembre (4 × 1200 m, 30-30, pyramide) se recalent dessus."} L'endurance fondamentale ne figure pas ici : elle reste pilotée à la FC (≤ 138 bpm), jamais à un pourcentage de VMA. Le seuil, l'allure 10 km et le test 5 km restent calés sur ton 42'32 : une allure tirée d'une vraie course est plus fiable qu'un pourcentage de VMA pour ces efforts longs.</p>`;
+   <p class="mut" style="font-size:12.5px;margin:10px 0 0">${r27?"Les séances de qualité du cycle sont calées sur cette VMA, à 97 % pendant les deux semaines qui suivent le voyage. Le test 5 km du 31 décembre, dès qu'il est saisi, recale toutes ces allures. L'EF, elle, ne dépend pas de la VMA : sa plage (6'05 – 6'35) est tirée de tes sorties.":vm?"Les fractionnés des 8, 15 et 22 décembre (4 × 1200 m, 30-30, pyramide) sont recalés sur cette VMA.":"Dès que tu entres ton résultat, les fractionnés des 8, 15 et 22 décembre (4 × 1200 m, 30-30, pyramide) se recalent dessus."}${r27?"":" L'endurance fondamentale ne figure pas ici : elle reste pilotée à la FC (≤ 138 bpm), jamais à un pourcentage de VMA. Le seuil, l'allure 10 km et le test 5 km restent calés sur ton 42'32 : une allure tirée d'une vraie course est plus fiable qu'un pourcentage de VMA pour ces efforts longs."}</p>`;
   $("#vmaBtn").onclick=()=>{const d=Math.round(+String($("#vmaIn").value).replace(/\s/g,"").replace(",","."));if(!(d>=1100&&d<=2200)){toast("Distance attendue entre 1100 et 2200 m");return;}state.logs.vma={d:String(d),date:TODAY};save();applyVMA();renderPaces();refresh();toast("VMA : "+kmh(d/100)+" km/h · séances recalées");};
   $("#vmaIn").onkeydown=e=>{if(e.key==="Enter")$("#vmaBtn").click();};
   if(vm)$("#vmaClr").onclick=()=>{if(!confirm("Effacer le résultat du test VMA ? Les séances reviennent aux allures estimées."))return;delete state.logs.vma;save();applyVMA();renderPaces();refresh();};
@@ -410,6 +446,16 @@ function renderPaces(){
     <p>Les allures indiquées pour l'EF et la récupération ne servent qu'à <b>estimer les distances</b>. Si tu cours plus lentement que prévu sous 138 bpm, c'est normal, et c'est exactement le but.</p>
     <div class="kpi" style="margin-top:12px"><div class="lab">Tes zones Garmin (bpm)</div></div><div class="gzones">${GARMIN_ZONES.map(g=>`<div><span>${g[0]}</span><b>${g[1].replace(/ – /,"–")}</b></div>`).join("")}</div>`;
     $("#zoneTable").innerHTML=`<tr><th>Zone</th><th>FC</th><th>Zone Garmin</th><th>Allure</th><th>RPE</th><th>Sensation</th><th>Usage</th></tr>`+CY.zones.map(z=>`<tr><td><span style="display:inline-flex;gap:8px;align-items:center;font-weight:700"><i class="dot" style="background:${Z[z].c}"></i>${Z[z].n}</span></td><td class="num" data-l="FC">${Z[z].hr?`<b>${Z[z].fc}</b>`:Z[z].fc}</td><td class="mut" data-l="Zone Garmin">${Z[z].gz}</td><td class="num" data-l="Allure">${Z[z].hr?`<span class="mut">${Z[z].r}</span>`:`<b>${Z[z].r}</b>`}</td><td class="num" data-l="RPE">${Z[z].rpe}</td><td class="wide">${Z[z].feel}</td><td class="mut wide">${Z[z].use}</td></tr>`).join("");
+    if(IS27()){
+      $("#pacesProseH").innerHTML=`<h3>La logique des intensités</h3><p><b>Tout se court à l'allure, la FC sert de contrôle.</b> Pour l'endurance fondamentale, la consigne est désormais une plage d'allure : <b>6'05 – 6'35/km</b>, avec une <b>FC repère de 148 bpm</b>.</p>
+      <p><b>D'où vient cette plage ?</b> De tes sorties de novembre et décembre (Forerunner 55) : en EF, ta FC se stabilise entre 141 et 149 bpm quelle que soit l'allure entre 6'00 et 6'45/km. Courir à 7'00 ne la fait baisser que de 3 bpm. Le plafond de 138 te faisait donc ralentir pour presque rien. 148 bpm représente environ 78 % de ta FC max (190 – 191) : c'est sous ton premier seuil, donc bien de l'endurance fondamentale.</p>
+      <p><b>Comment l'appliquer :</b> cours dans la plage. Jusqu'à 148 bpm, rien à faire. Au-dessus de 150 pendant plus de 3 – 4 min sur le plat, cale-toi sur 6'35, sans descendre plus bas et sans marcher. Un pic en côte ne compte pas. Chaleur, vent, fatigue ou dénivelé : garde 6'35 et accepte jusqu'à 152 bpm. Si la FC reste haute à 6'35 deux sorties de suite, c'est un signe de fatigue : le conseil du tableau de bord te proposera d'alléger.</p>
+      <p>Allures de qualité sur ta VMA de référence (${kmh(vmaRef27())} km/h) : seuil <b>${Z.SP.r}</b>, allure 10 km <b>${Z.KP.r}</b>, allure 5 km <b>${Z.FP.r}</b>, VMA courte <b>${Z.VP.r}</b>.</p>
+      <p><b>Cadence :</b> ≈ 169 pas/min en EF aujourd'hui, 173 – 177 au seuil et à allure 10 km. Objectif : 172 – 174 en EF d'ici mars, par les blocs de cadence et les éducatifs. 180 est un repère pour les allures rapides, pas une consigne de footing.</p>
+      <div class="kpi" style="margin-top:12px"><div class="lab">Tes zones Garmin (bpm), sur la montre</div></div><div class="gzones">${GARMIN_ZONES.map(g=>`<div><span>${g[0]}</span><b>${g[1].replace(/ – /,"–")}</b></div>`).join("")}</div>`;
+      $("#zoneTable").innerHTML=`<tr><th>Zone</th><th>Allure</th><th>FC</th><th>Zone Garmin</th><th>RPE</th><th>Sensation</th><th>Usage</th></tr>`+CY.zones.map(z=>`<tr><td><span style="display:inline-flex;gap:8px;align-items:center;font-weight:700"><i class="dot" style="background:${Z[z].c}"></i>${Z[z].n}</span></td><td class="num" data-l="Allure"><b>${Z[z].r}</b></td><td class="num" data-l="FC">${Z[z].fc}</td><td class="mut" data-l="Zone Garmin">${Z[z].gz}</td><td class="num" data-l="RPE">${Z[z].rpe}</td><td class="wide">${Z[z].feel}</td><td class="mut wide">${Z[z].use}</td></tr>`).join("");
+      $("#zoneNote").innerHTML="En gras : la consigne. La FC est un contrôle : repère de 148 bpm en EF, observé sur tes sorties. Sur les fractions de moins de 2 min, la FC n'a pas le temps de monter : seule l'allure compte.";
+    }else
     $("#zoneNote").innerHTML="En gras : la référence de chaque zone. FC pour la récupération, l'EF et l'endurance active ; allure pour le seuil et au-delà. Les FC de seuil et d'allure 10 km sont des repères observés sur ton 10 km (FC moyenne 180, max 189) et sur ton tempo d'octobre (4'35 à 178).";
   }else{
   $("#zoneNote").innerHTML="%FCmax indicatifs, seulement si tu connais ta vraie FCmax (pas la formule 220 − âge). Pour l'EF, le test de la conversation prime sur la montre. Sur les fractions de moins de 2 min, la FC n'a pas le temps de monter : fie-toi à l'allure.";
@@ -500,7 +546,17 @@ function renderGuide(){
   ["Les 3 points de contrôle",`<ul><li><b>CP1 · dim. 29 nov. · Seuil 3 × 6'</b> : le seuil est-il intact après la course ? FC de fin du 3e bloc sous 178.</li><li><b>CP2 · dim. 13 déc. · 3 × 2000 m au seuil</b> : allure constante, dérive de 5 bpm maximum.</li><li><b>CP3 · jeu. 31 déc. · Test 5 km</b> : 20'15 ou moins = progression, jusqu'à 20'45 = niveau maintenu.</li></ul><p>Entre le chrono du test dans le champ « durée » de la séance : le tableau de bord affiche le verdict.</p>`],
   ["Renforcement (conseillé)",`<p>2 × 15' par semaine, après la séance du jeudi et celle du dimanche :</p><ul><li><b>Mollets</b> : montées sur pointes de pied, descente lente sur 3 secondes, 3 × 12 par jambe (sur une marche).</li><li><b>Gainage</b> : planche face et côtés, 3 × 30 à 45".</li><li><b>Fentes avant</b> : 3 × 10 par jambe.</li><li><b>Pont fessier</b> sur une jambe : 3 × 10.</li></ul><p class="mut">Le renforcement des mollets est la meilleure prévention contre une récidive.</p>`]
   ];
-  $("#guideGrid").innerHTML=(IS10()?g:gh).map(x=>`<div class="card prose"><h3>${x[0]}</h3>${x[1]}</div>`).join("");
+  const g27=[
+  ["La structure de chaque semaine",`<p>Trois séances, trois rôles, au moins 48 h entre deux séances dures :</p><ul><li><b>Mardi : qualité</b>. Seuil, VMA courte ou allure spécifique, toujours précédée d'éducatifs.</li><li><b>Jeudi : EF + technique</b>. Éducatifs, lignes droites, technique de pied ou blocs de cadence. Elle sert à récupérer du mardi.</li><li><b>Dimanche : sortie longue</b>, en EF, parfois avec de l'endurance active ou une fin progressive.</li><li><b>Semaine du retour</b> : mercredi 27, vendredi 29 (facultatif) et dimanche 31. Le rythme habituel reprend le mardi 2 février.</li></ul>`],
+  ["L'EF à l'allure, la FC en contrôle",`<ul><li><b>Consigne : 6'05 – 6'35/km.</b> C'est l'allure où ta FC se stabilise à 141 – 148 bpm sur tes sorties de novembre et décembre.</li><li><b>FC repère : 148 bpm.</b> Au-dessus de 150 pendant plus de 3 – 4 min sur le plat, cale-toi sur 6'35, sans ralentir davantage ni marcher.</li><li><b>Côtes, chaleur, vent, fin de sortie longue</b> : la FC monte de 5 à 10 bpm à allure égale. Garde 6'35 et accepte jusqu'à 152.</li><li><b>Ne force jamais</b> pour rester dans la plage si tu te sens mal : la sensation prime.</li><li><b>Test de la conversation</b> : tu dois pouvoir parler en phrases complètes. Si ce n'est plus le cas à 6'35, c'est un jour de fatigue.</li></ul>`],
+  ["Technique et cadence",`<ul><li><b>Éducatifs</b> (2 × 20 m chacun) : montées de genoux, talons-fesses, skipping, foulées bondissantes, pas chassés. Buste droit, appuis brefs et silencieux.</li><li><b>Technique de pied</b> : sautillements chevilles toniques sur l'avant du pied, puis foulée « sous le bassin ». Le pied se pose sous le corps, pas devant.</li><li><b>Lignes droites</b> de 80 à 100 m, relâchées ou progressives : la vitesse vient du relâchement.</li><li><b>Cadence</b> : ≈ 169 pas/min en EF aujourd'hui. Les blocs à +5 % (≈ 176 – 178, au métronome) apprennent une foulée plus courte à allure égale. Objectif : 172 – 174 en EF d'ici mars, naturellement. 180 n'est pas une consigne de footing : ta cadence est déjà de 175 – 180 en fractionné.</li></ul>`],
+  ["Le voyage et la reprise",`<ul><li><b>Du 9 au 26 janvier</b> : aucune séance obligatoire. Un footing facile de 30 – 40' par semaine, si l'occasion se présente, divise la perte par deux. Marche, vélo et natation comptent aussi.</li><li><b>Aucun rattrapage</b> au retour : le plan est construit pour une coupure complète.</li><li><b>Les tendons reviennent plus lentement que le souffle</b> : même si tu te sens bien, ne rallonge pas les premières sorties.</li><li><b>Douleur localisée</b> (tendon d'Achille, tibia, mollet) : 2 jours sans courir, puis reprends à la séance où tu en étais, sans sauter d'étape.</li><li><b>Qualité à 97 %</b> pendant deux semaines (S7 et S8), puis retour à 100 % à partir du 23 février.</li></ul>`],
+  ["Sur la montre",`<ul><li>Les fichiers .fit contiennent une <b>cible d'allure</b> pour l'EF (6'05 – 6'35) et pour toutes les fractions : la montre vibre si tu sors de la plage.</li><li>Le <b>trot</b>, l'échauffement en trot et le retour au calme n'ont <b>pas de cible</b>.</li><li>Les étapes <b>« Educatifs »</b> et <b>« Pied »</b> durent un temps fixe, sans cible : fais les exercices, la montre passe seule à la suite.</li><li>Les blocs <b>« Cadence +5% »</b> gardent la cible d'allure EF : la montre ne guide pas la cadence. Active le métronome (176) pour ces blocs.</li><li>Pour suivre ta FC sans alerte, ajoute le champ « FC » à ton écran de course.</li></ul>`],
+  ["Séance manquée, imprévus",`<ul><li><b>Mardi manqué</b> : décale-le au mercredi. Le jeudi devient 30' d'EF, le dimanche reste inchangé.</li><li><b>Jeudi manqué</b> : ne le rattrape pas.</li><li><b>Dimanche manqué</b> : fais-le le lundi, en EF pure si le mardi suit.</li><li><b>Deux séances dures ne se suivent jamais</b> : le déplacement est bloqué dans le calendrier.</li><li>Marque la séance « Pas faite » : le bilan et les conseils en tiennent compte.</li></ul>`],
+  ["Fatigue : les signaux",`<div class="tscroll"><table><tr><th>Signal</th><th>Réponse</th></tr><tr><td>FC au-dessus de 150 à 6'35 deux sorties de suite</td><td>Fatigue accumulée : la qualité suivante perd 1/3 des répétitions</td></tr><tr><td>Ressenti ≥ 8 sur une séance prévue à 6 – 7</td><td>Version « fatigue » pour la séance dure suivante</td></tr><tr><td>Charge des 7 derniers jours +30 % au-dessus de ta moyenne</td><td>Garde l'EF au bas de la plage et dors davantage</td></tr><tr><td>Douleur de tendon ou de mollet le matin</td><td>2 jours sans courir, puis EF uniquement</td></tr></table></div>`],
+  ["HIIT et renforcement",`<p>Ta montre enregistre <b>3 séances de HIIT par semaine</b> (lundi, mercredi, vendredi), de 45 à 75 minutes. Elles comptent dans ta charge : importe-les avec tes sorties pour que la forme et la fatigue soient justes.</p><ul><li>Le HIIT du <b>lundi</b> précède la qualité du mardi : garde-le léger pour les jambes (pas de sauts ni de squats lourds).</li><li>Place le travail de jambes le <b>mercredi</b>, après la qualité et avant l'EF du jeudi.</li><li><b>Mollets</b> : montées sur pointes, descente lente sur 3 secondes, 3 × 12 par jambe, deux fois par semaine.</li></ul>`]
+  ];
+  $("#guideGrid").innerHTML=(IS10()?g:IS27()?g27:gh).map(x=>`<div class="card prose"><h3>${x[0]}</h3>${x[1]}</div>`).join("");
 }
 
 /* ---------- EVENTS ---------- */
@@ -540,7 +596,7 @@ function openMore(){
 }
 function closeMore(){$("#more").classList.remove("on");if(!$("#ov").classList.contains("on")&&!$("#qs").classList.contains("on"))document.body.style.overflow="";}
 matchMedia("(min-width:1100px)").addEventListener("change",()=>{if(curView()==="analysis")renderActs();});
-function refresh(){applyVMA();renderDash();renderPlan();if(curView()==="analysis")renderActs();}
+function refresh(){applyVMA();if(applyVMA27()&&IS27())renderPaces();renderDash();renderPlan();if(curView()==="analysis")renderActs();}
 document.addEventListener("click",e=>{
   const el=e.target.closest("[data-actsel],[data-act],[data-impgo],[data-shoe],[data-shoes],[data-actdel],[data-skip],[data-unskip],[data-pmode],[data-bn],[data-moreclose],[data-gofoot],[data-finish],[data-watch],[data-qsclose],[data-qsave],[data-rpe],[data-undo],[data-tab],[data-cycle],[data-week],[data-wnav],[data-open],[data-close],[data-toggle],[data-savelog],[data-gotest],[data-bandtheme],[data-move],[data-unmove],[data-big],[data-bigclose],[data-print],[data-usetgt],[data-sync],[data-fit],[data-zipfit],[data-ics],[data-bkexp],[data-bkimp],[data-bkpaste]");
   if(e.target===$("#ov")){closeS();return;}
@@ -670,7 +726,7 @@ function nbspTree(root){
   for(let n=w.nextNode();n;n=w.nextNode()){const v=nbspText(n.data);if(v!==n.data)n.data=v;}}
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(nbspTree))).observe(document.body,{childList:true,subtree:true});
 
-applyVMA();renderCycBar();renderDash();renderPlan();renderPaces();renderGuide();
+applyVMA();applyVMA27();renderCycBar();renderDash();renderPlan();renderPaces();renderGuide();
 if(location.hash.length>1)route();else try{history.replaceState(null,"","#dash");}catch(e){}
 nbspTree(document.body);
 syncInit();

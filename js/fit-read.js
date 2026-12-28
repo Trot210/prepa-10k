@@ -6,9 +6,9 @@ const FIT_BT=[[1,"u8",0xFF],[1,"s8",0x7F],[1,"u8",0xFF],[2,"s16",0x7FFF],[2,"u16
 /* champs utiles : numéro de message → { numéro de champ : [nom, échelle, décalage] } */
 const FIT_FIELDS={
   0:{0:["type"],4:["timeCreated"]},
-  18:{2:["startTime"],5:["sport"],7:["elapsed",1000],8:["timer",1000],9:["distance",100],14:["avgSpeed",1000],124:["avgSpeedE",1000],16:["avgHr"],17:["maxHr"]},
-  19:{253:["timestamp"],2:["startTime"],7:["elapsed",1000],8:["timer",1000],9:["distance",100],13:["avgSpeed",1000],110:["avgSpeedE",1000],15:["avgHr"],16:["maxHr"],71:["step"],24:["trigger"]},
-  20:{253:["timestamp"],3:["hr"],5:["distance",100],6:["speed",1000],73:["speedE",1000],4:["cadence"]}
+  18:{2:["startTime"],5:["sport"],7:["elapsed",1000],8:["timer",1000],9:["distance",100],14:["avgSpeed",1000],124:["avgSpeedE",1000],16:["avgHr"],17:["maxHr"],18:["avgCad"],92:["avgCadF",128]},
+  19:{253:["timestamp"],2:["startTime"],7:["elapsed",1000],8:["timer",1000],9:["distance",100],13:["avgSpeed",1000],110:["avgSpeedE",1000],15:["avgHr"],16:["maxHr"],71:["step"],24:["trigger"],17:["avgCad"],80:["avgCadF",128]},
+  20:{253:["timestamp"],3:["hr"],5:["distance",100],6:["speed",1000],73:["speedE",1000],4:["cadence"],53:["cadF",128]}
 };
 function readFit(buf){
   const d=new DataView(buf instanceof ArrayBuffer?buf:buf.buffer,buf.byteOffset||0,buf.byteLength);
@@ -71,10 +71,14 @@ function summarizeFit(raw){
   // temps par point (borné à 10 s pour ne pas compter les pauses)
   const dt=i=>i+1<recs.length?Math.min(10,Math.max(0,recs[i+1].timestamp-recs[i].timestamp)):1;
   // kilomètres
-  const km=[];let next=1000,prevT=t0,hrS=0,hrN=0;
-  recs.forEach((r,i)=>{if(r.hr>30){hrS+=r.hr;hrN++;}if(r.distance!=null&&r.distance>=next){km.push([Math.round(r.timestamp-prevT),hrN?Math.round(hrS/hrN):null]);prevT=r.timestamp;next+=1000;hrS=0;hrN=0;}});
-  const laps=raw[19].map(l=>({st:l.startTime!=null?l.startTime-t0:null,end:l.timestamp!=null?l.timestamp-t0:null,t:Math.round(l.timer||l.elapsed||0),d:Math.round(l.distance||0),hr:l.avgHr||null,step:l.step!=null?l.step:null,trig:l.trigger}));
+  // cadence en pas/min (la montre l'enregistre en cycles : un cycle = deux pas)
+  const spm=r=>r.cadence!=null&&r.cadence>0?(r.cadence+(r.cadF||0))*2:null;
+  const km=[];let next=1000,prevT=t0,hrS=0,hrN=0,cS=0,cN=0;
+  recs.forEach((r,i)=>{if(r.hr>30){hrS+=r.hr;hrN++;}const c=spm(r);if(c&&c>120){cS+=c;cN++;}if(r.distance!=null&&r.distance>=next){km.push([Math.round(r.timestamp-prevT),hrN?Math.round(hrS/hrN):null,cN?Math.round(cS/cN):null]);prevT=r.timestamp;next+=1000;hrS=0;hrN=0;cS=0;cN=0;}});
+  const laps=raw[19].map(l=>({st:l.startTime!=null?l.startTime-t0:null,end:l.timestamp!=null?l.timestamp-t0:null,t:Math.round(l.timer||l.elapsed||0),d:Math.round(l.distance||0),hr:l.avgHr||null,cad:l.avgCad?Math.round((l.avgCad+(l.avgCadF||0))*2):null,step:l.step!=null?l.step:null,trig:l.trigger}));
+  const sport=ses&&ses.sport!=null?ses.sport:(recs.some(r=>r.distance>0)?1:0);
+  const cad=ses&&ses.avgCad?Math.round((ses.avgCad+(ses.avgCadF||0))*2):null;
   return{start:start.toISOString(),date:start.getFullYear()+"-"+String(start.getMonth()+1).padStart(2,"0")+"-"+String(start.getDate()).padStart(2,"0"),
-    dur:Math.round(timer),dist:Math.round(dist),hrAvg:avgHr?Math.round(avgHr):null,hrMax:maxHr||null,hr15,km,laps,
-    _recs:recs.map((r,i)=>[r.timestamp-t0,r.hr>30?r.hr:null,dt(i)])};
+    dur:Math.round(timer),dist:Math.round(dist),hrAvg:avgHr?Math.round(avgHr):null,hrMax:maxHr||null,hr15,km,laps,sport,cad,
+    _recs:recs.map((r,i)=>[r.timestamp-t0,r.hr>30?r.hr:null,dt(i),r.distance!=null?r.distance:null,spm(r)])};
 }
