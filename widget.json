@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-28T22:26:26.885Z",
+ "generated": "2026-12-28T22:41:00.194Z",
  "cycles": [
   {
    "id": "r27",
@@ -43,7 +43,7 @@
      "k": "KP",
      "n": "Allure 10 km",
      "c": "#a855f7",
-     "r": "4'11 – 4'15",
+     "r": "4'13 – 4'17",
      "fc": "> 176 bpm"
     },
     {
@@ -101,15 +101,15 @@
      "n": 5,
      "mon": "2027-01-25",
      "phase": "Reprise en douceur",
-     "short": "Footings courts, aucune intensité",
-     "goal": "Retour du 26 janvier : réhabituer tendons, mollets et articulations aux impacts. Volume réduit de moitié, aucune intensité, aucun rattrapage."
+     "short": "3 footings courts, aucune intensité",
+     "goal": "Retour du 26 janvier : réhabituer tendons, mollets et articulations aux impacts. Environ 55 % de ton volume d'avant le voyage, en trois petites sorties plutôt qu'une longue, aucune intensité, aucun rattrapage. EF décalée de 10 s/km : 6'15 – 6'45."
     },
     {
      "n": 6,
      "mon": "2027-02-01",
      "phase": "Reconstruction aérobie",
      "short": "EF, technique et cadence",
-     "goal": "Retrouver le rythme mardi / jeudi / dimanche avec de l'EF et de la technique. Toujours aucune séance dure : c'est le volume facile qui reconstruit la base."
+     "goal": "Retrouver le rythme mardi / jeudi / dimanche avec de l'EF et de la technique, à environ 80 % de ton volume d'avant. Toujours aucune séance dure : c'est le volume facile qui reconstruit la base. EF décalée de 5 s/km : 6'10 – 6'40."
     },
     {
      "n": 7,
@@ -129,15 +129,15 @@
      "n": 9,
      "mon": "2027-02-22",
      "phase": "Construction",
-     "short": "Seuil long + sortie progressive",
-     "goal": "Retour à 100 % de tes allures : seuil plus long et sortie longue progressive. C'est la semaine la plus chargée du cycle."
+     "short": "VMA longue + sortie progressive",
+     "goal": "Retour à 100 % de tes allures : VMA longue mardi, sortie longue progressive dimanche. C'est la semaine la plus chargée du cycle, et la dernière avant l'allègement."
     },
     {
      "n": 10,
      "mon": "2027-03-01",
      "phase": "Allègement et test",
      "short": "Allure 10 km, activation, test 5 km",
-     "goal": "Volume réduit de 25 % pour arriver frais au test du 7 mars, qui mesure ton niveau après la reprise et recale les allures du cycle suivant."
+     "goal": "Volume en baisse et séances plus courtes pour arriver frais au test du 7 mars, qui mesure ton niveau après la reprise et recale les allures du cycle suivant."
     }
    ],
    "sessions": [
@@ -257,19 +257,20 @@
       "5' de marche active"
      ],
      "main": [
-      "25' en EF, dans le haut lent de la plage : 6'25 – 6'40/km",
-      "FC repère ≤ 145 bpm : elle sera un peu plus haute que d'habitude, c'est normal"
+      "25' en EF, dans le haut lent de la plage : 6'25 – 6'45/km",
+      "FC repère ≤ 150 bpm : elle sera plus haute que d'habitude, c'est normal"
      ],
      "cd": [
       "5' de marche"
      ],
      "tips": [
       "Aucune ligne droite, aucune accélération.",
-      "Une raideur légère le lendemain est normale ; une douleur localisée (tendon d'Achille, tibia) ne l'est pas : 2 jours de repos."
+      "Une raideur légère le lendemain est normale ; une douleur localisée (tendon d'Achille, tibia) ne l'est pas : 2 jours de repos.",
+      "HIIT : pendant ces deux semaines, 2 séances au maximum et sans sauts (burpees, squats sautés, fentes sautées) : tendons et mollets encaissent déjà la reprise de la course."
      ],
      "tired": "20' en alternant 4' de course et 1' de marche.",
      "min": 35,
-     "km": 4.7,
+     "km": 4.6,
      "hard": false,
      "opt": false,
      "race": false,
@@ -282,28 +283,29 @@
      "type": "ef",
      "typeName": "Endurance fondamentale",
      "typeColor": "#22c55e",
-     "title": "Reprise 2 (facultative)",
+     "title": "Reprise 2 : footing + éducatifs légers",
      "short": "30' faciles + éducatifs légers",
-     "goal": "Ajouter un peu de fréquence si les jambes ont bien réagi à mercredi.",
-     "why": "Facultative : à faire seulement si mercredi s'est passé sans douleur. Trois petites sorties valent mieux qu'une longue pour réhabituer le corps.",
+     "goal": "Ajouter de la fréquence : trois petites sorties réhabituent mieux le corps qu'une seule longue.",
+     "why": "Deux jours après la première sortie, une deuxième aussi courte habitue les tendons à des impacts réguliers. Les éducatifs légers réveillent la coordination sans à-coups.",
      "wu": [
       "5' de trot"
      ],
      "main": [
-      "25' en EF : 6'15 – 6'35/km",
-      "Éducatifs légers (4') : montées de genoux et talons-fesses, 2 × 20 m"
+      "25' en EF : 6'15 – 6'45/km",
+      "Éducatifs légers, 2 × 20 m de chaque, retour en marchant : montées de genoux, talons-fesses, skipping. Pas de foulées bondissantes ni de sauts avant la 3e semaine (4')"
      ],
      "cd": [
       "3' de marche"
      ],
      "tips": [
-      "Si tu as la moindre douleur de mercredi, saute-la sans regret."
+      "Consigne : 6'15 – 6'45/km. Après 19 jours sans courir, ta FC sera 5 à 8 bpm plus haute qu'avant à allure égale : c'est normal, elle redescend en 2 à 3 semaines. Repère : 150 bpm. Au-dessus pendant plus de 3 – 4 min sur le plat, cale-toi sur 6'45, sans marcher.",
+      "Douleur localisée depuis mercredi : saute cette sortie et refais 25' dimanche."
      ],
-     "tired": "Ne pas la faire.",
+     "tired": "20' en EF, sans les éducatifs.",
      "min": 37,
-     "km": 5.3,
+     "km": 5.2,
      "hard": false,
-     "opt": true,
+     "opt": false,
      "race": false,
      "test": false
     },
@@ -314,28 +316,28 @@
      "type": "ef",
      "typeName": "Endurance fondamentale",
      "typeColor": "#22c55e",
-     "title": "Reprise 3 : EF + éducatifs",
-     "short": "40' en EF + éducatifs + 4 lignes droites",
+     "title": "Reprise 3 : EF + éducatifs légers",
+     "short": "40' en EF + éducatifs légers + 4 lignes droites",
      "goal": "Retrouver la foulée et la coordination, toujours sans intensité.",
      "why": "Les éducatifs et les lignes droites relâchées réveillent la coordination et la raideur musculaire utile, sans fatigue cardiaque. C'est le pont vers les séances de la semaine prochaine.",
      "wu": [
       "5' de trot"
      ],
      "main": [
-      "35' en EF : 6'05 – 6'35/km",
-      "Éducatifs, 2 × 20 m de chaque, retour en marchant : montées de genoux, talons-fesses, skipping (petits appuis rapides), foulées bondissantes, pas chassés (6')",
+      "35' en EF : 6'15 – 6'45/km",
+      "Éducatifs légers, 2 × 20 m de chaque, retour en marchant : montées de genoux, talons-fesses, skipping. Pas de foulées bondissantes ni de sauts avant la 3e semaine (6')",
       "4 lignes droites de 80 m relâchées, retour en marchant"
      ],
      "cd": [
       "5' de trot lent (6'40 – 7'10/km)"
      ],
      "tips": [
-      "Consigne principale : l'allure (6'05 – 6'35/km). La FC sert de contrôle : jusqu'à 148 bpm, tout va bien. Au-dessus de 150 pendant plus de 3 – 4 min sur le plat, cale-toi sur 6'35, sans descendre plus bas ni marcher. Un pic en côte ou au feu rouge ne compte pas.",
+      "Consigne : 6'15 – 6'45/km. Après 19 jours sans courir, ta FC sera 5 à 8 bpm plus haute qu'avant à allure égale : c'est normal, elle redescend en 2 à 3 semaines. Repère : 150 bpm. Au-dessus pendant plus de 3 – 4 min sur le plat, cale-toi sur 6'45, sans marcher.",
       "Lignes droites : la vitesse vient du relâchement, pas de la force. Arrête-toi à 90 % de ta vitesse."
      ],
      "tired": "30' en EF, sans les lignes droites.",
      "min": 55,
-     "km": 8.1,
+     "km": 8,
      "hard": false,
      "opt": false,
      "race": false,
@@ -349,27 +351,28 @@
      "typeName": "Endurance fondamentale",
      "typeColor": "#22c55e",
      "title": "EF + éducatifs + lignes droites",
-     "short": "35' en EF, éducatifs, 6 lignes droites",
+     "short": "35' en EF, éducatifs légers, 6 lignes droites",
      "goal": "Volume aérobie et qualité de foulée.",
-     "why": "Placés en fin de footing, quand les muscles sont chauds, les éducatifs apprennent à poser le pied sous le bassin et à rebondir. Les lignes droites transforment ce geste en foulée de course.",
+     "why": "Placés en fin de footing, quand les muscles sont chauds, les éducatifs apprennent à poser le pied sous le bassin et à rebondir. Les lignes droites transforment ce geste en foulée de course. Les foulées bondissantes reviennent la semaine prochaine.",
      "wu": [
       "10' de trot qui devient EF"
      ],
      "main": [
-      "25' en EF : 6'05 – 6'35/km",
-      "Éducatifs, 2 × 20 m de chaque, retour en marchant : montées de genoux, talons-fesses, skipping (petits appuis rapides), foulées bondissantes, pas chassés (8')",
+      "25' en EF : 6'10 – 6'40/km",
+      "Éducatifs légers, 2 × 20 m de chaque, retour en marchant : montées de genoux, talons-fesses, skipping. Pas de foulées bondissantes ni de sauts avant la 3e semaine (8')",
       "6 lignes droites de 80 m relâchées, retour en marchant"
      ],
      "cd": [
       "5' de trot lent (6'40 – 7'10/km)"
      ],
      "tips": [
-      "Consigne principale : l'allure (6'05 – 6'35/km). La FC sert de contrôle : jusqu'à 148 bpm, tout va bien. Au-dessus de 150 pendant plus de 3 – 4 min sur le plat, cale-toi sur 6'35, sans descendre plus bas ni marcher. Un pic en côte ou au feu rouge ne compte pas.",
-      "Éducatifs : la qualité avant la vitesse. Buste droit, regard loin, appuis brefs et silencieux."
+      "Consigne : 6'10 – 6'40/km. Après 19 jours sans courir, ta FC sera 5 à 8 bpm plus haute qu'avant à allure égale : c'est normal, elle redescend en 2 à 3 semaines. Repère : 150 bpm. Au-dessus pendant plus de 3 – 4 min sur le plat, cale-toi sur 6'40, sans marcher.",
+      "Éducatifs : la qualité avant la vitesse. Buste droit, regard loin, appuis brefs et silencieux.",
+      "HIIT : pendant ces deux semaines, 2 séances au maximum et sans sauts (burpees, squats sautés, fentes sautées) : tendons et mollets encaissent déjà la reprise de la course."
      ],
      "tired": "30' en EF, éducatifs sans les lignes droites.",
      "min": 54,
-     "km": 7.8,
+     "km": 7.7,
      "hard": false,
      "opt": false,
      "race": false,
@@ -390,7 +393,7 @@
       "10' de trot qui devient EF"
      ],
      "main": [
-      "15' en EF : 6'05 – 6'35/km",
+      "15' en EF : 6'10 – 6'40/km",
       "6 × (1' à cadence +5 % par rapport à ta cadence naturelle, soit ≈ 176 – 178 pas/min, puis 1' à cadence naturelle), à allure EF : raccourcis la foulée, ne l'accélère pas",
       "5' en EF, cadence naturelle"
      ],
@@ -403,7 +406,7 @@
      ],
      "tired": "35' en EF, 4 blocs de cadence.",
      "min": 46,
-     "km": 7.1,
+     "km": 7,
      "hard": false,
      "opt": false,
      "race": false,
@@ -417,25 +420,25 @@
      "typeName": "Sortie longue",
      "typeColor": "#3b82f6",
      "title": "Sortie longue 60' en EF",
-     "short": "50' à 6'05 – 6'35/km, encadrés de trot",
+     "short": "50' à 6'10 – 6'40/km, encadrés de trot",
      "goal": "Rallonger progressivement, base de tout le reste.",
-     "why": "Après la coupure, la sortie longue revient à 1 h : assez pour stimuler l'endurance, pas assez pour fatiguer les tendons qui se réhabituent.",
+     "why": "Avant le voyage, tes sorties longues duraient 70 à 80'. Deux semaines après le retour, 1 h suffit à stimuler l'endurance sans fatiguer les tendons qui se réhabituent.",
      "wu": [
       "5' de trot"
      ],
      "main": [
-      "50' en EF : 6'05 – 6'35/km, FC repère ≤ 148 bpm"
+      "50' en EF : 6'10 – 6'40/km, FC repère ≤ 150 bpm"
      ],
      "cd": [
       "5' de trot lent (6'40 – 7'10/km)"
      ],
      "tips": [
-      "Consigne principale : l'allure (6'05 – 6'35/km). La FC sert de contrôle : jusqu'à 148 bpm, tout va bien. Au-dessus de 150 pendant plus de 3 – 4 min sur le plat, cale-toi sur 6'35, sans descendre plus bas ni marcher. Un pic en côte ou au feu rouge ne compte pas.",
+      "Consigne : 6'10 – 6'40/km. Après 19 jours sans courir, ta FC sera 5 à 8 bpm plus haute qu'avant à allure égale : c'est normal, elle redescend en 2 à 3 semaines. Repère : 150 bpm. Au-dessus pendant plus de 3 – 4 min sur le plat, cale-toi sur 6'40, sans marcher.",
       "Chaleur, vent, côtes ou mauvaise nuit : la FC monte de 5 à 10 bpm à allure égale. Garde le bas de la plage (6'35) et accepte la FC un peu plus haute, jusqu'à 152 bpm."
      ],
      "tired": "40' en EF.",
      "min": 60,
-     "km": 9.3,
+     "km": 9.2,
      "hard": false,
      "opt": false,
      "race": false,
@@ -648,30 +651,31 @@
      "id": "r9a",
      "date": "2027-02-23",
      "wk": 9,
-     "type": "seuil",
-     "typeName": "Seuil",
-     "typeColor": "#f59e0b",
-     "title": "Seuil 2 × 10'",
-     "short": "2 × 10' au seuil, récupération 3'",
-     "goal": "Allonger le temps passé au seuil.",
-     "why": "Deux blocs de 10' : le temps total au seuil (20') revient au niveau de décembre. Allures de nouveau à 100 % de ta référence.",
+     "type": "frac",
+     "typeName": "Fractionné",
+     "typeColor": "#ef4444",
+     "title": "VMA longue 6 × 800 m",
+     "short": "6 × 800 m à 97 – 100 % de VMA, récupération 2' de trot",
+     "goal": "Redévelopper la VMA, la qualité qui pèse le plus sur le 5 km et le 10 km.",
+     "why": "Le seuil est revenu en S7 et la sortie longue de dimanche passe 25' juste sous le seuil : cette semaine, la qualité du mardi sert la VMA. Le 800 m est la distance la plus efficace pour la développer sans traumatisme. En décembre, tu as couru tes 800 m de pyramide en 3'44 – 3'52/km : la plage du plan est volontairement un peu plus prudente, quatre semaines après la reprise.",
      "wu": [
       "15' en EF (6'05 – 6'35/km), en démarrant en trot",
       "Éducatifs, 2 × 20 m de chaque, retour en marchant : montées de genoux, talons-fesses, skipping (petits appuis rapides), foulées bondissantes, pas chassés (6')",
       "3 lignes droites de 80 m, retour en marchant"
      ],
      "main": [
-      "2 × 10' à 4'26 – 4'32/km, récupération 3' de trot"
+      "6 × 800 m à 3'54 – 4'01/km, soit 3'07 – 3'13 par 800 m, récupération 2' de trot"
      ],
      "cd": [
       "10' de trot lent (6'40 – 7'10/km)"
      ],
      "tips": [
-      "Les 3 premières minutes de chaque bloc semblent faciles : ne pars pas plus vite que la plage."
+      "Les 6 répétitions à la même allure : si la dernière est la plus rapide, la plage était bien choisie.",
+      "Si tu dépasses la plage de plus de 5 s/km sur les deux premières, ralentis : le but est de finir les 6."
      ],
-     "tired": "2 × 7'.",
-     "min": 57,
-     "km": 9.7,
+     "tired": "4 × 800 m.",
+     "min": 63,
+     "km": 11,
      "hard": true,
      "opt": false,
      "race": false,
@@ -716,7 +720,7 @@
      "type": "long",
      "typeName": "Sortie longue",
      "typeColor": "#3b82f6",
-     "title": "Sortie longue progressive 80'",
+     "title": "Sortie longue progressive 75'",
      "short": "EF, puis endurance active, puis allure semi",
      "goal": "Spécifique semi-marathon et 10 km : finir vite sur des jambes fatiguées.",
      "why": "La progression EF → endurance active → allure semi apprend à accélérer en fin de course, quand l'économie de course compte le plus. C'est la séance clé du cycle pour un futur semi.",
@@ -724,9 +728,9 @@
       "5' de trot"
      ],
      "main": [
-      "45' en EF : 6'05 – 6'35/km",
+      "40' en EF : 6'05 – 6'35/km",
       "15' en endurance active : 5'15 – 5'35/km",
-      "10' à allure semi : 4'40 – 4'50/km"
+      "10' à allure semi : 4'35 – 4'45/km (vise 1h37 – 1h38 sur semi)"
      ],
      "cd": [
       "5' de trot lent (6'40 – 7'10/km)"
@@ -736,8 +740,8 @@
       "Allure semi : FC ≈ 165 – 172 bpm."
      ],
      "tired": "60' en EF puis 10' en endurance active.",
-     "min": 80,
-     "km": 13.4,
+     "min": 75,
+     "km": 12.7,
      "hard": false,
      "opt": false,
      "race": false,
@@ -760,7 +764,7 @@
       "3 lignes droites de 80 m, retour en marchant"
      ],
      "main": [
-      "5 × 1000 m à 4'11 – 4'15/km, récupération 1'30 de trot"
+      "5 × 1000 m à 4'13 – 4'17/km, récupération 1'30 de trot"
      ],
      "cd": [
       "10' de trot lent (6'40 – 7'10/km)"

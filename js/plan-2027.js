@@ -6,7 +6,9 @@
      (6'05 – 6'35/km), avec une FC repère de 148 (≈ 78 % de ta FC max de 190–191, sous le 1er seuil).
    - cadence : ≈ 169 pas/min en EF, 173 – 177 en seuil et à allure 10 km, 175 – 180 en fractionné.
      Objectif : 172 – 174 en EF d'ici mars, sans forcer 180 en footing.
-   - VMA mesurée le 3 déc. : 1539 m en 6' → 15,4 km/h. Le test 5 km du 31 déc. la recale s'il est saisi.
+   - VMA mesurée le 3 déc. : 1539 m en 6' → 15,4 km/h, probablement un peu sous-estimée (1er km en 3'51, puis 4'00/km ;
+     800 m de pyramide à 3'44 – 3'52/km le 22 déc.). Le test 5 km du 31 déc. la recale s'il est saisi.
+   - Les deux semaines de retour décalent l'EF (6'15 – 6'45 puis 6'10 – 6'40) : à allure égale, la FC est plus haute après une coupure.
    Le voyage du 9 au 26 janvier (18 jours, 19 sans courir) coûte 3 à 5 % de VMA : les allures de qualité
    de la reprise partent de 97 % de la VMA de référence, puis reviennent à 100 % fin février. */
 
@@ -21,7 +23,7 @@ Object.assign(Z,{
   TQ:{n:"Technique",c:"#8b5cf6",lvl:.7,p:600,free:true,r:"sans allure",fc:"—",gz:"—",rpe:"2",feel:"Appuis rapides, posture haute, relâché",use:"Éducatifs, technique de pied"}
 });
 /* % de VMA de chaque allure de qualité */
-const P27={SP:[86,88],KP:[91.5,93],FP:[95,97],VP:[100,105]};
+const P27={SP:[86,88],KP:[91,92.5],FP:[95,97],VP:[100,105]};   // allure 10 km = ton niveau réel (42'34 ≈ 91,6 % de VMA), pas plus vite
 function zones27(v){Object.entries(P27).forEach(([k,[lo,hi]])=>{Z[k].r=fm(vp(v,hi))+" – "+fm(vp(v,lo));Z[k].p=Math.round((vp(v,lo)+vp(v,hi))/2);});}
 
 /* briques */
@@ -44,6 +46,12 @@ const WU7=(v,m)=>({txt:[(m||15)+"' en EF (6'05 – 6'35/km), en démarrant en tr
 const CD7=m=>({txt:[m+"' de trot lent (6'40 – 7'10/km)"],segs:[TR7(m*60)]});
 
 const RX=.97; // facteur de reprise après le voyage
+/* EF des deux semaines de retour : après 19 jours sans courir, la même allure coûte 5 à 8 bpm de plus.
+   On décale donc la plage de 10 s/km la 1re semaine, 5 s/km la 2e, avec un repère de FC à 150. */
+const ER5=t=>S("EP",{t,p:390,pr:PR("6'45","6'15"),hrc:150}),ER6=t=>S("EP",{t,p:385,pr:PR("6'40","6'10"),hrc:150});
+const EDU_L_TXT="Éducatifs légers, 2 × 20 m de chaque, retour en marchant : montées de genoux, talons-fesses, skipping. Pas de foulées bondissantes ni de sauts avant la 3e semaine";
+const EF_TIP_R=(a,b)=>`Consigne : ${a} – ${b}/km. Après 19 jours sans courir, ta FC sera 5 à 8 bpm plus haute qu'avant à allure égale : c'est normal, elle redescend en 2 à 3 semaines. Repère : 150 bpm. Au-dessus pendant plus de 3 – 4 min sur le plat, cale-toi sur ${b}, sans marcher.`;
+const HIIT_R="HIIT : pendant ces deux semaines, 2 séances au maximum et sans sauts (burpees, squats sautés, fentes sautées) : tendons et mollets encaissent déjà la reprise de la course.";
 const PLAN_27=[
 {n:1,mon:"2026-12-28",phase:"Après le test 5 km",short:"Sortie longue d'absorption",
  goal:"Absorber le test du 31 décembre avec du volume facile, et découvrir la nouvelle consigne d'EF à l'allure.",
@@ -81,60 +89,60 @@ const PLAN_27=[
 {n:4,mon:"2027-01-18",phase:"Voyage",short:"Pas de course",pause:true,
  goal:"Toujours en voyage : aucune course prévue. La reprise du mercredi 27 janvier est construite pour une coupure complète.",
  sessions:[]},
-{n:5,mon:"2027-01-25",phase:"Reprise en douceur",short:"Footings courts, aucune intensité",
- goal:"Retour du 26 janvier : réhabituer tendons, mollets et articulations aux impacts. Volume réduit de moitié, aucune intensité, aucun rattrapage.",
+{n:5,mon:"2027-01-25",phase:"Reprise en douceur",short:"3 footings courts, aucune intensité",
+ goal:"Retour du 26 janvier : réhabituer tendons, mollets et articulations aux impacts. Environ 55 % de ton volume d'avant le voyage, en trois petites sorties plutôt qu'une longue, aucune intensité, aucun rattrapage. EF décalée de 10 s/km : 6'15 – 6'45.",
  sessions:[
  {id:"r5a",date:"2027-01-27",type:"recup",title:"Reprise 1 : footing court",short:"25' faciles, au calme",
   goal:"Premier contact après 19 jours sans courir.",
   why:"Le cœur et le souffle reviennent vite ; les tendons et les mollets, plus lentement. Une première sortie courte et lente évite la tendinite de reprise, la blessure typique après une coupure. Mercredi, et pas mardi : au lendemain du retour, on laisse une journée pour récupérer du trajet.",
   wu:{txt:["5' de marche active"],segs:[W7(300)]},
-  main:{txt:["25' en EF, dans le haut lent de la plage : 6'25 – 6'40/km","FC repère ≤ 145 bpm : elle sera un peu plus haute que d'habitude, c'est normal"],segs:[S("EP",{t:1500,p:392,pr:PR("6'40","6'25")})]},
+  main:{txt:["25' en EF, dans le haut lent de la plage : 6'25 – 6'45/km","FC repère ≤ 150 bpm : elle sera plus haute que d'habitude, c'est normal"],segs:[S("EP",{t:1500,p:395,pr:PR("6'45","6'25"),hrc:150})]},
   cd:{txt:["5' de marche"],segs:[W7(300)]},
-  tips:["Aucune ligne droite, aucune accélération.","Une raideur légère le lendemain est normale ; une douleur localisée (tendon d'Achille, tibia) ne l'est pas : 2 jours de repos."],
+  tips:["Aucune ligne droite, aucune accélération.","Une raideur légère le lendemain est normale ; une douleur localisée (tendon d'Achille, tibia) ne l'est pas : 2 jours de repos.",HIIT_R],
   tired:"20' en alternant 4' de course et 1' de marche."},
- {id:"r5o",date:"2027-01-29",type:"ef",opt:true,title:"Reprise 2 (facultative)",short:"30' faciles + éducatifs légers",
-  goal:"Ajouter un peu de fréquence si les jambes ont bien réagi à mercredi.",
-  why:"Facultative : à faire seulement si mercredi s'est passé sans douleur. Trois petites sorties valent mieux qu'une longue pour réhabituer le corps.",
+ {id:"r5o",date:"2027-01-29",type:"ef",title:"Reprise 2 : footing + éducatifs légers",short:"30' faciles + éducatifs légers",
+  goal:"Ajouter de la fréquence : trois petites sorties réhabituent mieux le corps qu'une seule longue.",
+  why:"Deux jours après la première sortie, une deuxième aussi courte habitue les tendons à des impacts réguliers. Les éducatifs légers réveillent la coordination sans à-coups.",
   wu:{txt:["5' de trot"],segs:[R7(300)]},
-  main:{txt:["25' en EF : 6'15 – 6'35/km","Éducatifs légers (4') : montées de genoux et talons-fesses, 2 × 20 m"],segs:[S("EP",{t:1500,p:385,pr:PR("6'35","6'15")}),EDU(4)]},
+  main:{txt:["25' en EF : 6'15 – 6'45/km",EDU_L_TXT+" (4')"],segs:[ER5(1500),EDU(4)]},
   cd:{txt:["3' de marche"],segs:[W7(180)]},
-  tips:["Si tu as la moindre douleur de mercredi, saute-la sans regret."],
-  tired:"Ne pas la faire."},
- {id:"r5b",date:"2027-01-31",type:"ef",title:"Reprise 3 : EF + éducatifs",short:"40' en EF + éducatifs + 4 lignes droites",
+  tips:[EF_TIP_R("6'15","6'45"),"Douleur localisée depuis mercredi : saute cette sortie et refais 25' dimanche."],
+  tired:"20' en EF, sans les éducatifs."},
+ {id:"r5b",date:"2027-01-31",type:"ef",title:"Reprise 3 : EF + éducatifs légers",short:"40' en EF + éducatifs légers + 4 lignes droites",
   goal:"Retrouver la foulée et la coordination, toujours sans intensité.",
   why:"Les éducatifs et les lignes droites relâchées réveillent la coordination et la raideur musculaire utile, sans fatigue cardiaque. C'est le pont vers les séances de la semaine prochaine.",
   wu:{txt:["5' de trot"],segs:[R7(300)]},
-  main:{txt:["35' en EF : 6'05 – 6'35/km",EDU_TXT+" (6')",LD_TXT(4,80)],segs:[E7(2100),EDU(6),...LD7(4,80)]},
+  main:{txt:["35' en EF : 6'15 – 6'45/km",EDU_L_TXT+" (6')",LD_TXT(4,80)],segs:[ER5(2100),EDU(6),...LD7(4,80)]},
   cd:CD7(5),
-  tips:[EF_TIP7,"Lignes droites : la vitesse vient du relâchement, pas de la force. Arrête-toi à 90 % de ta vitesse."],
+  tips:[EF_TIP_R("6'15","6'45"),"Lignes droites : la vitesse vient du relâchement, pas de la force. Arrête-toi à 90 % de ta vitesse."],
   tired:"30' en EF, sans les lignes droites."}
  ]},
 {n:6,mon:"2027-02-01",phase:"Reconstruction aérobie",short:"EF, technique et cadence",
- goal:"Retrouver le rythme mardi / jeudi / dimanche avec de l'EF et de la technique. Toujours aucune séance dure : c'est le volume facile qui reconstruit la base.",
+ goal:"Retrouver le rythme mardi / jeudi / dimanche avec de l'EF et de la technique, à environ 80 % de ton volume d'avant. Toujours aucune séance dure : c'est le volume facile qui reconstruit la base. EF décalée de 5 s/km : 6'10 – 6'40.",
  sessions:[
- {id:"r6a",date:"2027-02-02",type:"ef",title:"EF + éducatifs + lignes droites",short:"35' en EF, éducatifs, 6 lignes droites",
+ {id:"r6a",date:"2027-02-02",type:"ef",title:"EF + éducatifs + lignes droites",short:"35' en EF, éducatifs légers, 6 lignes droites",
   goal:"Volume aérobie et qualité de foulée.",
-  why:"Placés en fin de footing, quand les muscles sont chauds, les éducatifs apprennent à poser le pied sous le bassin et à rebondir. Les lignes droites transforment ce geste en foulée de course.",
+  why:"Placés en fin de footing, quand les muscles sont chauds, les éducatifs apprennent à poser le pied sous le bassin et à rebondir. Les lignes droites transforment ce geste en foulée de course. Les foulées bondissantes reviennent la semaine prochaine.",
   wu:{txt:["10' de trot qui devient EF"],segs:[R7(600)]},
-  main:{txt:["25' en EF : 6'05 – 6'35/km",EDU_TXT+" (8')",LD_TXT(6,80)],segs:[E7(1500),EDU(8),...LD7(6,80)]},
+  main:{txt:["25' en EF : 6'10 – 6'40/km",EDU_L_TXT+" (8')",LD_TXT(6,80)],segs:[ER6(1500),EDU(8),...LD7(6,80)]},
   cd:CD7(5),
-  tips:[EF_TIP7,"Éducatifs : la qualité avant la vitesse. Buste droit, regard loin, appuis brefs et silencieux."],
+  tips:[EF_TIP_R("6'10","6'40"),"Éducatifs : la qualité avant la vitesse. Buste droit, regard loin, appuis brefs et silencieux.",HIIT_R],
   tired:"30' en EF, éducatifs sans les lignes droites."},
  {id:"r6b",date:"2027-02-04",type:"ef",title:"EF + cadence",short:"40' en EF dont 6 blocs de cadence",
   goal:"Apprendre une cadence un peu plus élevée à allure facile.",
   why:"Ta cadence en EF est d'environ 169 pas/min. La monter progressivement vers 172 – 174 raccourcit la foulée, rapproche l'appui du centre de gravité et réduit le freinage à chaque pas. Les blocs à +5 % font sentir ce geste ; le reste du temps, cours naturellement : la cadence suivra d'elle-même.",
   wu:{txt:["10' de trot qui devient EF"],segs:[R7(600)]},
-  main:{txt:["15' en EF : 6'05 – 6'35/km",CAD_TXT(6),"5' en EF, cadence naturelle"],segs:[E7(900),...CAD(6),E7(300)]},
+  main:{txt:["15' en EF : 6'10 – 6'40/km",CAD_TXT(6),"5' en EF, cadence naturelle"],segs:[ER6(900),...rep(6,S("EP",{t:60,nm:"Cadence +5%",pr:PR("6'40","6'10"),hrc:150}),S("EP",{t:60,nm:"Cadence nat.",pr:PR("6'40","6'10"),hrc:150})),ER6(300)]},
   cd:CD7(5),
   tips:[CAD_TIP,"L'allure ne change pas pendant les blocs : c'est la foulée qui raccourcit. Si tu accélères, c'est que la foulée n'a pas raccourci."],
   tired:"35' en EF, 4 blocs de cadence."},
- {id:"r6c",date:"2027-02-07",type:"long",title:"Sortie longue 60' en EF",short:"50' à 6'05 – 6'35/km, encadrés de trot",
+ {id:"r6c",date:"2027-02-07",type:"long",title:"Sortie longue 60' en EF",short:"50' à 6'10 – 6'40/km, encadrés de trot",
   goal:"Rallonger progressivement, base de tout le reste.",
-  why:"Après la coupure, la sortie longue revient à 1 h : assez pour stimuler l'endurance, pas assez pour fatiguer les tendons qui se réhabituent.",
+  why:"Avant le voyage, tes sorties longues duraient 70 à 80'. Deux semaines après le retour, 1 h suffit à stimuler l'endurance sans fatiguer les tendons qui se réhabituent.",
   wu:{txt:["5' de trot"],segs:[R7(300)]},
-  main:{txt:["50' en EF : 6'05 – 6'35/km, FC repère ≤ 148 bpm"],segs:[E7(3000)]},
+  main:{txt:["50' en EF : 6'10 – 6'40/km, FC repère ≤ 150 bpm"],segs:[ER6(3000)]},
   cd:CD7(5),
-  tips:[EF_TIP7,COND_TIP],
+  tips:[EF_TIP_R("6'10","6'40"),COND_TIP],
   tired:"40' en EF."}
  ]},
 {n:7,mon:"2027-02-08",phase:"Retour du seuil",short:"Première qualité depuis le voyage",
@@ -191,16 +199,16 @@ const PLAN_27=[
   tips:[EF_TIP7,"Dérive cardiaque : après 50', la FC monte de quelques bpm à allure égale. Jusqu'à 152 bpm, c'est normal."],
   tired:"60' en EF, sans les lignes droites."}
  ]},
-{n:9,mon:"2027-02-22",phase:"Construction",short:"Seuil long + sortie progressive",
- goal:"Retour à 100 % de tes allures : seuil plus long et sortie longue progressive. C'est la semaine la plus chargée du cycle.",
+{n:9,mon:"2027-02-22",phase:"Construction",short:"VMA longue + sortie progressive",
+ goal:"Retour à 100 % de tes allures : VMA longue mardi, sortie longue progressive dimanche. C'est la semaine la plus chargée du cycle, et la dernière avant l'allègement.",
  sessions:[
- {id:"r9a",date:"2027-02-23",type:"seuil",title:"Seuil 2 × 10'",short:"2 × 10' au seuil, récupération 3'",
-  goal:"Allonger le temps passé au seuil.",
-  why:"Deux blocs de 10' : le temps total au seuil (20') revient au niveau de décembre. Allures de nouveau à 100 % de ta référence.",
-  vma:v=>({txt:["2 × 10' à "+QT("SP",v)+"/km, récupération 3' de trot"],segs:rep(2,Q7("SP",v,{t:600}),TR7(180))}),
+ {id:"r9a",date:"2027-02-23",type:"frac",title:"VMA longue 6 × 800 m",short:"6 × 800 m à 97 – 100 % de VMA, récupération 2' de trot",
+  goal:"Redévelopper la VMA, la qualité qui pèse le plus sur le 5 km et le 10 km.",
+  why:"Le seuil est revenu en S7 et la sortie longue de dimanche passe 25' juste sous le seuil : cette semaine, la qualité du mardi sert la VMA. Le 800 m est la distance la plus efficace pour la développer sans traumatisme. En décembre, tu as couru tes 800 m de pyramide en 3'44 – 3'52/km : la plage du plan est volontairement un peu plus prudente, quatre semaines après la reprise.",
+  vma:v=>({txt:["6 × 800 m à "+fm(vp(v,100))+" – "+fm(vp(v,97))+"/km, soit "+ft(vp(v,100)*.8)+" – "+ft(vp(v,97)*.8)+" par 800 m, récupération 2' de trot"],segs:rep(6,VS("FP",v,97,100,{d:800,nm:"VMA longue"}),TR7(120))}),
   wu:WU7(),cd:CD7(10),
-  tips:["Les 3 premières minutes de chaque bloc semblent faciles : ne pars pas plus vite que la plage."],
-  tired:"2 × 7'."},
+  tips:["Les 6 répétitions à la même allure : si la dernière est la plus rapide, la plage était bien choisie.","Si tu dépasses la plage de plus de 5 s/km sur les deux premières, ralentis : le but est de finir les 6."],
+  tired:"4 × 800 m."},
  {id:"r9b",date:"2027-02-25",type:"ef",title:"EF + lignes droites progressives",short:"40' en EF + 6 × 100 m progressifs",
   goal:"Récupération active entre deux séances soutenues, et vitesse de foulée.",
   why:"Facile au milieu de la semaine la plus chargée. Les lignes droites progressives entretiennent la vitesse sans fatigue.",
@@ -209,17 +217,17 @@ const PLAN_27=[
   cd:CD7(5),
   tips:[EF_TIP7],
   tired:"35' en EF, sans les lignes droites."},
- {id:"r9c",date:"2027-02-28",type:"long",title:"Sortie longue progressive 80'",short:"EF, puis endurance active, puis allure semi",
+ {id:"r9c",date:"2027-02-28",type:"long",title:"Sortie longue progressive 75'",short:"EF, puis endurance active, puis allure semi",
   goal:"Spécifique semi-marathon et 10 km : finir vite sur des jambes fatiguées.",
   why:"La progression EF → endurance active → allure semi apprend à accélérer en fin de course, quand l'économie de course compte le plus. C'est la séance clé du cycle pour un futur semi.",
   wu:{txt:["5' de trot"],segs:[R7(300)]},
-  main:{txt:["45' en EF : 6'05 – 6'35/km","15' en endurance active : 5'15 – 5'35/km","10' à allure semi : 4'40 – 4'50/km"],segs:[E7(2700),S("AP",{t:900,pr:PR("5'35","5'15")}),S("AP",{t:600,p:285,pr:PR("4'50","4'40"),nm:"Allure semi"})]},
+  main:{txt:["40' en EF : 6'05 – 6'35/km","15' en endurance active : 5'15 – 5'35/km","10' à allure semi : 4'35 – 4'45/km (vise 1h37 – 1h38 sur semi)"],segs:[E7(2400),S("AP",{t:900,pr:PR("5'35","5'15")}),S("AP",{t:600,p:280,pr:PR("4'45","4'35"),nm:"Allure semi"})]},
   cd:CD7(5),
   tips:["Chaque accélération doit rester contrôlée : la fin doit être la partie la plus rapide, pas la plus pénible.","Allure semi : FC ≈ 165 – 172 bpm."],
   tired:"60' en EF puis 10' en endurance active."}
  ]},
 {n:10,mon:"2027-03-01",phase:"Allègement et test",short:"Allure 10 km, activation, test 5 km",
- goal:"Volume réduit de 25 % pour arriver frais au test du 7 mars, qui mesure ton niveau après la reprise et recale les allures du cycle suivant.",
+ goal:"Volume en baisse et séances plus courtes pour arriver frais au test du 7 mars, qui mesure ton niveau après la reprise et recale les allures du cycle suivant.",
  sessions:[
  {id:"r10a",date:"2027-03-02",type:"spec",title:"5 × 1000 m allure 10 km",short:"5 × 1000 m, récupération 1'30 de trot",
   goal:"Rappeler l'allure 10 km avant le test.",

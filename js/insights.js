@@ -181,7 +181,7 @@ function sessCard(){
   const xs=doneAll().filter(x=>x.s&&x.run&&x.date>addDays(TODAY,-70));
   const grp=[["EF et récupération",x=>["ef","recup"].includes(x.type)],["Sorties longues",x=>x.type==="long"],["Seuil",x=>x.type==="seuil"],["Fractionné et VMA",x=>["frac","fart"].includes(x.type)],["Allure spécifique et tests",x=>["spec","test","race"].includes(x.type)]];
   const rows=grp.map(([n,f])=>{const g=xs.filter(f);if(!g.length)return null;
-    const easy=g.filter(x=>easyPlan(x.s)),ok=easy.map(x=>{const e=effX(x),h=e?e.h:x.hr;if(x.s.cy==="r27"&&e)return e.p>=362&&e.p<=398&&e.h<=152;return h?h<=150:null;}).filter(v=>v!=null);
+    const easy=g.filter(x=>easyPlan(x.s)),ok=easy.map(x=>{const e=effX(x),h=e?e.h:x.hr;if(x.s.cy==="r27"&&e){const b=efBand(x.s);return e.p>=b[0]-3&&e.p<=b[1]+3&&e.h<=efCap(x.s)+4;}return h?h<=150:null;}).filter(v=>v!=null);
     const laps=g.flatMap(x=>x.a?x.a.laps.filter(l=>l.tg&&l.tg.p&&l.ok!=null):[]);
     const tgt=ok.length?Math.round(ok.filter(Boolean).length/ok.length*100):laps.length?Math.round(laps.filter(l=>l.ok).length/laps.length*100):null;
     const rpe=avgOf(g.map(x=>x.rpe)),exp=avgOf(g.map(x=>RPE_DEF[x.type]||4));
@@ -211,7 +211,7 @@ function recordsCard(compact){
   const tH=testH(),tM=testM();
   const recs=`${row("avant","10 km Adidas","46'26","4'39/km")}${row("avant","Semi-marathon","1h40'37","4'46/km")}${row("15 nov.","10 km HOKA","42'34","record · 4'15/km (Strava)","#4ade80")}${row("3 déc.","Test VMA",vm?kmh(vm)+" km/h":"—",vm?state.logs.vma.d+" m en 6'":"")}${row("31 déc.","Test 5 km",tH?clock(tH):"à saisir",tH?testVerdict(tH)[0]:"dans la séance du 31 déc.",tH?testVerdict(tH)[1]:"")}${row("7 mars","Test 5 km",tM?clock(tM):"à venir",tM?testVerdict27(tM)[0]:"objectif ≤ 20'50",tM?testVerdict27(tM)[1]:"")}`;
   const pred=`<div class="predG"><div><span>5 km</span><b>${clock(pr.t5)}</b><small>${pace(pr.t5/5)}/km</small></div><div><span>10 km</span><b>${clock(pr.t10)}</b><small>${pace(pr.t10/10)}/km</small></div><div><span>Semi</span><b>${clock(pr.t21)}</b><small>${pace(pr.t21/21.0975)}/km</small></div></div>`;
-  const gap=pr.t21<6037-120?`<div class="mut insFoot">Ton semi réel (1h40'37) est bien plus lent que ce que prédit ton 10 km : ta marge de progression la plus forte est l'endurance (sorties longues, endurance active).</div>`:"";
+  const gap=pr.t21<6037-120?`<div class="mut insFoot">Ton semi (1h40'37) date d'avant ta progression sur 10 km : il ne reflète plus ton niveau. La prédiction suppose des sorties longues de 1h20 – 1h30 dans les semaines qui précèdent ; sans elles, compte plutôt 1h36 – 1h38.</div>`:"";
   if(compact)return`<div class="card progression"><div class="wlHead" style="padding-top:0">Records et prédictions</div>${recs}<div class="pPred" style="margin-top:10px">Prédictions ${pr.src} : ${pred}</div></div>`;
   return insCard("ins-rec","Records et prédictions","",`${recs}<div class="pPred" style="margin-top:12px"><div class="mut" style="font-size:12.5px;margin-bottom:6px">Prédictions ${pr.src} (formule de Riegel)</div>${pred}<div class="mut" style="font-size:12.5px;margin-top:8px">D'après ta VMA de ${kmh(vmaRef27())} km/h : 5 km ${clock(pr.v5)} · 10 km ${clock(pr.v10)} · semi ${clock(pr.v21)}</div></div>${gap}`);
 }
@@ -276,9 +276,9 @@ function advice(){
   const hard=all.filter(x=>x.s&&x.rpe&&x.date>=addDays(TODAY,-6)&&x.rpe>=(RPE_DEF[x.type]||4)+2&&x.rpe>=7).pop();
   if(hard&&!hiHr)out.push({l:2,ic:"🥵",t:`${hard.s.title} : plus dur que prévu`,d:`Ressenti ${hard.rpe} / 10 pour une séance prévue vers ${RPE_DEF[hard.type]||4}.`+(nextQ?qTxt:" Garde les deux prochaines sorties vraiment faciles."),id:nextQ&&nextQ.id});
   // EF trop rapides (cycle 2027)
-  const e27=runs.filter(x=>isEasy(x)&&x.s&&x.s.cy==="r27").slice(-3).map(effX).filter(Boolean);
-  if(e27.length>=2&&e27.every(e=>e.p<362))out.push({l:2,ic:"🐢",t:"Tes EF sont plus rapides que 6'05",d:`Allure de croisière ${pace(avgOf(e27.map(e=>e.p)))}/km sur tes dernières sorties faciles. Même si la FC reste basse, ralentis : l'EF doit laisser de la fraîcheur pour la qualité.`});
-  if(e27.length>=2&&e27.every(e=>e.p>400&&e.h<=146))out.push({l:1,ic:"🏃",t:"Tes EF sont plus lentes que la plage",d:`Croisière à ${pace(avgOf(e27.map(e=>e.p)))}/km avec une FC basse : tu peux courir dans la plage 6'05 – 6'35 sans dépasser le repère.`});
+  const l27=runs.filter(x=>isEasy(x)&&x.s&&x.s.cy==="r27").slice(-3),e27=l27.map(effX).filter(Boolean),b27=l27.length?efBand(l27[l27.length-1].s):[365,395];
+  if(e27.length>=2&&e27.every(e=>e.p<b27[0]-3))out.push({l:2,ic:"🐢",t:`Tes EF sont plus rapides que ${pace(b27[0])}`,d:`Allure de croisière ${pace(avgOf(e27.map(e=>e.p)))}/km sur tes dernières sorties faciles. Même si la FC reste basse, ralentis : l'EF doit laisser de la fraîcheur pour la qualité.`});
+  if(e27.length>=2&&e27.every(e=>e.p>b27[1]+5&&e.h<=146))out.push({l:1,ic:"🏃",t:"Tes EF sont plus lentes que la plage",d:`Croisière à ${pace(avgOf(e27.map(e=>e.p)))}/km avec une FC basse : tu peux courir dans la plage ${pace(b27[0])} – ${pace(b27[1])} sans dépasser le repère.`});
   // séances manquées
   const miss=MAIN.filter(s=>!state.done[s.id]&&!(state.logs[s.id]||{}).skip&&sdate(s)<TODAY&&sdate(s)>=addDays(TODAY,-7));
   if(miss.length)out.push({l:2,ic:"📝",t:`${miss.length} séance${miss.length>1?"s":""} à valider ou à marquer « pas faite »`,d:`${miss.map(s=>s.title).join(", ")}. Pas de rattrapage : marque-la « pas faite » et reprends le plan normalement.`,id:miss[0].id});
