@@ -262,9 +262,9 @@ function advice(){
   const nextS=MAIN.filter(s=>!state.done[s.id]&&!(state.logs[s.id]||{}).skip&&sdate(s)>=TODAY).sort((a,b)=>sdate(a).localeCompare(sdate(b)))[0];
   const qTxt=nextQ?` Prochaine séance dure (${fdate(sdate(nextQ),{weekday:"long",day:"numeric"})}, ${nextQ.title}) : ${nextQ.tired?nextQ.tired.replace(/\.$/,"").toLowerCase():"retire un tiers des répétitions"}.`:"";
   const brks=CYCLES.flatMap(c=>c.breaks||[]),br=brks.find(b=>TODAY>=b.from&&TODAY<=b.to),back=brks.find(b=>TODAY>b.to&&TODAY<=addDays(b.to,14)),before=brks.find(b=>TODAY<b.from&&TODAY>=addDays(b.from,-7));
-  if(br)out.push({l:1,nd:1,ic:"✈️",t:"Voyage : rien d'obligatoire",d:`Un footing de 30 – 40' par semaine si l'occasion se présente, sinon rien. Aucun rattrapage au retour : la reprise du ${fdate(addDays(br.to,1),{weekday:"long",day:"numeric"})} est prévue pour une coupure complète.`});
+  if(br)out.push({l:1,nd:1,ic:"✈️",t:"Voyage : pas de course",d:`Profite du voyage. Aucun rattrapage au retour : la reprise du ${fdate(addDays(br.to,1),{weekday:"long",day:"numeric"})} est prévue pour une coupure complète.`});
   if(before)out.push({l:1,ic:"🧳",t:"Avant le voyage",d:"Les deux séances de qualité de cette semaine peuvent être dures : les 18 jours suivants serviront de récupération. Note bien ton ressenti pour comparer au retour."});
-  if(back){const ran=runs.filter(x=>x.date>=back.from&&x.date<=back.to).length;out.push({l:1,ic:"🌱",t:"Reprise après le voyage",d:`${ran?`${ran} footing${ran>1?"s":""} pendant le voyage : bonne base.`:"Coupure complète : c'est prévu."} Le souffle revient vite, les tendons plus lentement : ne rallonge pas les premières sorties même si tu te sens bien. Une douleur localisée = 2 jours sans courir.`});}
+  if(back){out.push({l:1,ic:"🌱",t:"Reprise après le voyage",d:`Coupure complète : c'est prévu. Le souffle revient vite, les tendons plus lentement : ne rallonge pas les premières sorties même si tu te sens bien. Une douleur localisée = 2 jours sans courir.`});}
   // charge
   const items=loadItems().filter(x=>x.date<=TODAY),sum=(a,b)=>items.filter(x=>x.date>a&&x.date<=b).reduce((s,x)=>s+x.load,0);
   const l7=sum(addDays(TODAY,-7),TODAY),prev=[1,2,3].map(k=>sum(addDays(TODAY,-7*(k+1)),addDays(TODAY,-7*k))).filter(v=>v>0),avg=avgOf(prev);

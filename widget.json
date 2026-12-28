@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-28T22:17:17.884Z",
+ "generated": "2026-12-28T22:25:57.057Z",
  "cycles": [
   {
    "id": "r27",
@@ -87,15 +87,15 @@
      "n": 3,
      "mon": "2027-01-11",
      "phase": "Voyage",
-     "short": "Aucune séance obligatoire",
-     "goal": "Profite du voyage. Si l'occasion se présente, un footing facile entretient les sensations, mais rien n'est à rattraper."
+     "short": "Pas de course",
+     "goal": "Profite du voyage : aucune course prévue, rien à rattraper. La coupure fait partie du plan."
     },
     {
      "n": 4,
      "mon": "2027-01-18",
      "phase": "Voyage",
-     "short": "Aucune séance obligatoire",
-     "goal": "Toujours en voyage : rien d'obligatoire. La reprise du 27 janvier est construite pour une coupure complète."
+     "short": "Pas de course",
+     "goal": "Toujours en voyage : aucune course prévue. La reprise du mercredi 27 janvier est construite pour une coupure complète."
     },
     {
      "n": 5,
@@ -232,76 +232,13 @@
      ],
      "tips": [
       "Relâché, pas un sprint : épaules basses, bras qui poussent vers l'arrière.",
-      "Bon voyage : aucune séance n'est obligatoire jusqu'au 26 janvier."
+      "Bon voyage : pas de course jusqu'au 26 janvier, et rien à rattraper."
      ],
      "tired": "6 × 400 m.",
      "min": 61,
      "km": 10.4,
      "hard": true,
      "opt": false,
-     "race": false,
-     "test": false
-    },
-    {
-     "id": "r3o",
-     "date": "2027-01-14",
-     "wk": 3,
-     "type": "ef",
-     "typeName": "Endurance fondamentale",
-     "typeColor": "#22c55e",
-     "title": "Footing de voyage (facultatif)",
-     "short": "30 – 40' faciles, si l'occasion se présente",
-     "goal": "Entretenir l'habitude de courir, sans aucune contrainte.",
-     "why": "Un ou deux footings faciles par semaine pendant une coupure divisent par deux la perte de VMA. Mais marcher, nager ou faire du vélo compte aussi : l'essentiel est de bouger.",
-     "wu": [
-      "5' de trot"
-     ],
-     "main": [
-      "25 – 35' en EF, à la sensation (conversation possible)"
-     ],
-     "cd": [
-      "Quelques étirements doux si tu en as envie"
-     ],
-     "tips": [
-      "Pas de séance dure en voyage, même si tu te sens en forme.",
-      "Sans montre, c'est très bien aussi : coche quand même la séance au retour."
-     ],
-     "tired": "Marche active de 30'.",
-     "min": 37,
-     "km": 5.6,
-     "hard": false,
-     "opt": true,
-     "race": false,
-     "test": false
-    },
-    {
-     "id": "r4o",
-     "date": "2027-01-21",
-     "wk": 4,
-     "type": "ef",
-     "typeName": "Endurance fondamentale",
-     "typeColor": "#22c55e",
-     "title": "Footing de voyage (facultatif)",
-     "short": "30 – 40' faciles, si l'occasion se présente",
-     "goal": "Entretenir l'habitude de courir, sans aucune contrainte.",
-     "why": "Même logique que la semaine précédente : un footing facile entretient, rien ne se rattrape.",
-     "wu": [
-      "5' de trot"
-     ],
-     "main": [
-      "25 – 35' en EF, à la sensation (conversation possible)"
-     ],
-     "cd": [
-      "Quelques étirements doux si tu en as envie"
-     ],
-     "tips": [
-      "Si tu as couru 2 fois par semaine pendant le voyage, la reprise te semblera facile : suis-la quand même, elle est courte."
-     ],
-     "tired": "Marche active de 30'.",
-     "min": 37,
-     "km": 5.6,
-     "hard": false,
-     "opt": true,
      "race": false,
      "test": false
     },
