@@ -196,7 +196,7 @@ function sessCard(){
 const riegel=(t,d1,d2)=>t*Math.pow(d2/d1,1.06);
 function bestRef(){
   const refs=[{date:"2026-11-15",d:10,t:2554,lab:"10 km du 15 nov. (42'34)"}];
-  if(testH())refs.push({date:sdate(ALL.find(s=>s.id==="h7b")),d:5,t:testH(),lab:"test 5 km du 31 déc. ("+clock(testH())+")"});
+  if(testH())refs.push({date:sdate(ALL.find(s=>s.id==="h7b")),d:5,t:testH(),lab:"test 5 km du 3 janv. ("+clock(testH())+")"});
   if(testM())refs.push({date:sdate(ALL.find(s=>s.id==="r10c")),d:5,t:testM(),lab:"test 5 km de mars ("+clock(testM())+")"});
   return refs.sort((a,b)=>a.date.localeCompare(b.date)).pop();
 }
@@ -209,7 +209,7 @@ function predict(){
 function recordsCard(compact){
   const pr=predict(),vm=vmaMeasured(),row=(d,l,v,s,c)=>`<div class="pRow"><div class="pDate">${d}</div><div style="flex:1;min-width:0"><div class="pLab">${l}</div>${s?`<div class="mut" style="font-size:12.5px">${s}</div>`:""}</div><div class="pVal"${c?` style="color:${c}"`:""}>${v}</div></div>`;
   const tH=testH(),tM=testM();
-  const recs=`${row("avant","10 km Adidas","46'26","4'39/km")}${row("avant","Semi-marathon","1h40'37","4'46/km")}${row("15 nov.","10 km HOKA","42'34","record · 4'15/km (Strava)","#4ade80")}${row("3 déc.","Test VMA",vm?kmh(vm)+" km/h":"—",vm?state.logs.vma.d+" m en 6'":"")}${row("31 déc.","Test 5 km",tH?clock(tH):"à saisir",tH?testVerdict(tH)[0]:"dans la séance du 31 déc.",tH?testVerdict(tH)[1]:"")}${row("7 mars","Test 5 km",tM?clock(tM):"à venir",tM?testVerdict27(tM)[0]:"objectif ≤ 20'50",tM?testVerdict27(tM)[1]:"")}`;
+  const recs=`${row("avant","10 km Adidas","46'26","4'39/km")}${row("avant","Semi-marathon","1h40'37","4'46/km")}${row("15 nov.","10 km HOKA","42'34","record · 4'15/km (Strava)","#4ade80")}${row("3 déc.","Test VMA",vm?kmh(vm)+" km/h":"—",vm?state.logs.vma.d+" m en 6'":"")}${row("3 janv.","Test 5 km",tH?clock(tH):"à saisir",tH?testVerdict(tH)[0]:"dans la séance du 3 janv.",tH?testVerdict(tH)[1]:"")}${row("7 mars","Test 5 km",tM?clock(tM):"à venir",tM?testVerdict27(tM)[0]:"objectif ≤ 20'50",tM?testVerdict27(tM)[1]:"")}`;
   const pred=`<div class="predG"><div><span>5 km</span><b>${clock(pr.t5)}</b><small>${pace(pr.t5/5)}/km</small></div><div><span>10 km</span><b>${clock(pr.t10)}</b><small>${pace(pr.t10/10)}/km</small></div><div><span>Semi</span><b>${clock(pr.t21)}</b><small>${pace(pr.t21/21.0975)}/km</small></div></div>`;
   const gap=pr.t21<6037-120?`<div class="mut insFoot">Ton semi (1h40'37) date d'avant ta progression sur 10 km : il ne reflète plus ton niveau. La prédiction suppose des sorties longues de 1h20 – 1h30 dans les semaines qui précèdent ; sans elles, compte plutôt 1h36 – 1h38.</div>`:"";
   if(compact)return`<div class="card progression"><div class="wlHead" style="padding-top:0">Records et prédictions</div>${recs}<div class="pPred" style="margin-top:10px">Prédictions ${pr.src} : ${pred}</div></div>`;

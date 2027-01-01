@@ -1,4 +1,4 @@
-/* ---------- CYCLE 3 : COUPURE & REPRISE (3 janv. → 7 mars 2027) ---------- */
+/* ---------- CYCLE 3 : COUPURE & REPRISE (1er janv. → 7 mars 2027) ---------- */
 /* Construit sur tes sorties réelles d'oct.–déc. 2026 (montre Forerunner 55, 72 activités) :
    - en EF, entre 6'00 et 6'45/km, ta FC se stabilise à 141 – 149 bpm quelle que soit l'allure
      (corrélation faible) : ralentir à 7'00 ne la fait baisser que de 3 bpm. L'ancien plafond de 138
@@ -7,7 +7,7 @@
    - cadence : ≈ 169 pas/min en EF, 173 – 177 en seuil et à allure 10 km, 175 – 180 en fractionné.
      Objectif : 172 – 174 en EF d'ici mars, sans forcer 180 en footing.
    - VMA mesurée le 3 déc. : 1539 m en 6' → 15,4 km/h, probablement un peu sous-estimée (1er km en 3'51, puis 4'00/km ;
-     800 m de pyramide à 3'44 – 3'52/km le 22 déc.). Le test 5 km du 31 déc. la recale s'il est saisi.
+     800 m de pyramide à 3'44 – 3'52/km le 22 déc.). Le test 5 km, reporté au 3 janv., la recale s'il est saisi.
    - Les deux semaines de retour décalent l'EF (6'15 – 6'45 puis 6'10 – 6'40) : à allure égale, la FC est plus haute après une coupure.
    Le voyage du 9 au 26 janvier (18 jours, 19 sans courir) coûte 3 à 5 % de VMA : les allures de qualité
    de la reprise partent de 97 % de la VMA de référence, puis reviennent à 100 % fin février. */
@@ -53,35 +53,45 @@ const EDU_L_TXT="Éducatifs légers, 2 × 20 m de chaque, retour en marchant : m
 const EF_TIP_R=(a,b)=>`Consigne : ${a} – ${b}/km. Après 19 jours sans courir, ta FC sera 5 à 8 bpm plus haute qu'avant à allure égale : c'est normal, elle redescend en 2 à 3 semaines. Repère : 150 bpm. Au-dessus pendant plus de 3 – 4 min sur le plat, cale-toi sur ${b}, sans marcher.`;
 const HIIT_R="HIIT : pendant ces deux semaines, 2 séances au maximum et sans sauts (burpees, squats sautés, fentes sautées) : tendons et mollets encaissent déjà la reprise de la course.";
 const PLAN_27=[
-{n:1,mon:"2026-12-28",phase:"Après le test 5 km",short:"Sortie longue d'absorption",
- goal:"Absorber le test du 31 décembre avec du volume facile, et découvrir la nouvelle consigne d'EF à l'allure.",
+{n:1,mon:"2026-12-28",phase:"Test 5 km de début d'année",short:"Sortie longue EF, puis test 5 km",
+ goal:"Sortie longue avancée au vendredi 1er janvier, test 5 km reporté au dimanche 3. Samedi : repos complet, sans HIIT. Le test mesure ton niveau avant le voyage et recale toutes les allures du cycle.",
  sessions:[
- {id:"r1a",date:"2027-01-03",type:"long",title:"Sortie longue EF + lignes droites",short:"60' à 6'05 – 6'35/km + 4 lignes droites",
-  goal:"Volume aérobie trois jours après le test, sans intensité.",
-  why:"Trois jours après un 5 km à fond, les jambes ont encore besoin de facile. C'est aussi ta première sortie avec la nouvelle consigne : l'allure d'abord, la FC pour contrôler. Tes sorties de novembre et décembre montrent qu'à 6'05 – 6'35 ta FC se stabilise autour de 141 – 148 bpm : c'est bien de l'endurance fondamentale.",
+ {id:"r1a",date:"2027-01-01",type:"long",title:"Sortie longue EF + lignes droites",short:"60' à 6'05 – 6'35/km + 4 lignes droites",
+  goal:"Volume aérobie sans intensité, deux jours avant le test.",
+  why:"Avancée au vendredi, elle passe avant le test : elle doit donc rester vraiment facile pour ne pas l'entamer. C'est aussi ta première sortie avec la nouvelle consigne : l'allure d'abord, la FC pour contrôler. Tes sorties de novembre et décembre montrent qu'à 6'05 – 6'35 ta FC se stabilise autour de 141 – 148 bpm : c'est bien de l'endurance fondamentale.",
   wu:{txt:["5' de trot (6'40 – 7'10/km)"],segs:[R7(300)]},
   main:{txt:["55' en EF : 6'05 – 6'35/km, FC repère ≤ 148 bpm",LD_TXT(4,80)],segs:[E7(3300),...LD7(4,80)]},
   cd:CD7(5),
   tips:[EF_TIP7,COND_TIP],
-  tired:"45' en EF, sans les lignes droites."}
+  tired:"45' en EF, sans les lignes droites."},
+ {id:"h7b",date:"2027-01-03",type:"test",cp:1,test5:true,title:"Test 5 km de début d'année",short:"Mesurer ton niveau avant le voyage · point de contrôle 1",
+  goal:"Mesurer ton niveau au sortir des fêtes et recaler toutes les allures de 2027.",
+  why:"Ton test VMA du 3 décembre est sans doute un peu sous-estimé : départ trop rapide, 1er km en 3'51 puis 4'00/km. Un 5 km régulier donne une mesure plus fiable, qui recale le seuil de jeudi puis toutes les allures après le voyage. Il sert aussi de point de départ : comparé au test du 7 mars, il dira précisément où en est ta reprise. Terrain plat obligatoire : piste (12,5 tours) ou boucle plate mesurée.",
+  wu:{txt:["15' en EF : 6'05 – 6'35/km","5' de gammes","4 accélérations de 100 m, dont les 2 dernières à allure 5 km"],segs:[E7(900),EDU(5),...rep(4,S("VP",{d:100,p:235,nm:"Acceleration"}),W7(45),true)]},
+  main:{txt:["5 km à fond mais réguliers","Km 1 à 3 : 4'04 – 4'08/km, sans t'emballer","Km 4 et 5 : accélère si tu as de la réserve"],segs:[S("FP",{d:3000,p:246,pr:PR("4'08","4'04")}),S("FP",{d:2000,p:243,pr:null})]},
+  cd:CD7(15),
+  tips:["Samedi : repos complet, pas de HIIT.","Le premier kilomètre décide du chrono : en décembre, tes départs étaient trop rapides. Plus de 4'02 au 1er km, c'est bien ; moins de 3'58, tu le paieras au 4e.","Conditions de course : chaussures de compétition, petit-déjeuner habituel.","Entre ton chrono dans « Mon ressenti » (champ durée) : le tableau de bord affiche le verdict et recale les allures."],
+  cpTxt:"Lecture du chrono par rapport à ton 42'34 (≈ 20'25 sur 5 km) : 20'15 ou moins, progression ; 20'16 à 20'45, niveau maintenu ; au-delà, légère baisse due à la fatigue de fin décembre, sans conséquence : les allures se recalent sur ton niveau du jour.",
+  tired:"Jambes lourdes, nuit courte, ou FC au-dessus de 152 à 6'20/km pendant l'échauffement : ne fais pas le test. Cours 40' en EF avec 4 lignes droites, et ne le reporte pas plus tard : le test du 7 mars suffira."}
  ]},
-{n:2,mon:"2027-01-04",phase:"Avant le voyage",short:"Seuil + VMA, puis coupure",
- goal:"Deux séances de qualité pour partir en voyage sur une bonne base. La coupure qui suit sert de récupération.",
+{n:2,mon:"2027-01-04",phase:"Avant le voyage",short:"Récupération du test, puis seuil",
+ goal:"Le test de dimanche compte comme une séance dure : une seule autre cette semaine. Mardi absorbe le test, jeudi entretient le seuil, puis le voyage sert de récupération. HIIT : léger lundi et mercredi, sans sauts la veille du seuil.",
  sessions:[
- {id:"r2a",date:"2027-01-05",type:"seuil",title:"Seuil 3 × 8'",short:"3 × 8' au seuil, récupération 2' de trot",
-  goal:"Entretenir le seuil lactique, l'allure que tu tiens environ une heure.",
-  why:"Le seuil est la qualité qui se perd le plus lentement : une dernière séance solide avant 18 jours sans courir limite la baisse. Les éducatifs de l'échauffement préparent la foulée à l'allure rapide.",
+ {id:"r2a",date:"2027-01-05",type:"ef",title:"EF + éducatifs + lignes droites",short:"45' en EF + éducatifs + 6 lignes droites",
+  goal:"Absorber le test, sans intensité.",
+  why:"48 h après un 5 km à fond, les muscles ne sont pas encore réparés : une séance dure maintenant n'apporterait rien et augmenterait le risque de blessure. Un footing en EF accélère la récupération. Les éducatifs et les lignes droites, en fin de sortie, gardent la foulée vive sans fatigue.",
+  wu:{txt:["10' de trot qui devient EF"],segs:[R7(600)]},
+  main:{txt:["35' en EF : 6'05 – 6'35/km",EDU_TXT+" (6')",LD_TXT(6,80)],segs:[E7(2100),EDU(6),...LD7(6,80)]},
+  cd:CD7(5),
+  tips:[EF_TIP7,"Courbatures du test : c'est normal. Si elles gênent la foulée, supprime les lignes droites."],
+  tired:"35' en EF, sans éducatifs ni lignes droites."},
+ {id:"r2b",date:"2027-01-07",type:"seuil",title:"Seuil 3 × 8'",short:"3 × 8' au seuil, récupération 2' de trot",
+  goal:"Entretenir le seuil avant 18 jours sans courir.",
+  why:"Quatre jours après le test, une séance soutenue est de nouveau possible. Le seuil complète le test, qui a sollicité la VMA, et se récupère vite : tu pars samedi sans jambes lourdes. Les 10 × 400 m prévus au départ feraient doublon avec le test et laisseraient plus de courbatures avant le trajet.",
   vma:v=>({txt:["3 × 8' à "+QT("SP",v)+"/km, récupération 2' de trot"],segs:rep(3,Q7("SP",v,{t:480}),TR7(120))}),
   wu:WU7(),cd:CD7(10),
-  tips:["Régularité : les trois blocs à la même allure. Si le troisième est plus lent de plus de 5 s/km, le départ était trop rapide.","Cadence : laisse-la monter naturellement vers 174 – 176 à cette allure, sans la forcer."],
-  tired:"2 × 8' au lieu de 3."},
- {id:"r2b",date:"2027-01-07",type:"frac",title:"VMA courte 10 × 400 m",short:"10 × 400 m, récupération 1'15 de trot",
-  goal:"Stimuler la VMA avant la coupure.",
-  why:"Dernière séance avant le voyage : on peut finir sur une séance intense, puisque les 18 jours suivants serviront de récupération. Les 400 m courts et relâchés travaillent aussi la cadence (175 – 180 pas/min) et la qualité d'appui.",
-  vma:v=>({txt:["10 × 400 m à "+QT("VP",v)+"/km, soit "+ft(vp(v,102.5)*0.4)+" par 400 m, récupération 1'15 de trot"],segs:rep(10,Q7("VP",v,{d:400}),TR7(75))}),
-  wu:WU7(),cd:CD7(10),
-  tips:["Relâché, pas un sprint : épaules basses, bras qui poussent vers l'arrière.","Bon voyage : pas de course jusqu'au 26 janvier, et rien à rattraper."],
-  tired:"6 × 400 m."}
+  tips:["Régularité : les trois blocs à la même allure. Si le troisième est plus lent de plus de 5 s/km, le départ était trop rapide.","Cadence : laisse-la monter naturellement vers 174 – 176 à cette allure, sans la forcer.","Bon voyage : pas de course jusqu'au 26 janvier, et rien à rattraper."],
+  tired:"2 × 8' au lieu de 3."}
  ]},
 {n:3,mon:"2027-01-11",phase:"Voyage",short:"Pas de course",pause:true,
  goal:"Profite du voyage : aucune course prévue, rien à rattraper. La coupure fait partie du plan.",
@@ -243,7 +253,7 @@ const PLAN_27=[
   wu:{txt:["5' de trot"],segs:[R7(300)]},cd:CD7(5),
   tips:["Aucune séance « pour se rassurer » en plus."],
   tired:"30' en EF, sans les accélérations."},
- {id:"r10c",date:"2027-03-07",type:"test",cp:1,test5:true,title:"Test 5 km de mars",short:"Mesurer ton niveau après la reprise · point de contrôle",
+ {id:"r10c",date:"2027-03-07",type:"test",cp:2,test5:true,title:"Test 5 km de mars",short:"Mesurer ton niveau après la reprise · point de contrôle",
   goal:"Mesurer ton niveau cinq semaines après la reprise, et recaler toutes tes allures.",
   why:"Ton 42'34 équivaut à environ 20'25 sur 5 km. Après 19 jours de coupure et cinq semaines de reprise, retrouver ce niveau est déjà un succès ; le dépasser montre que la technique et l'EF à l'allure ont payé. Terrain plat obligatoire : piste (12,5 tours) ou boucle plate mesurée.",
   vma:v=>({txt:["5 km à fond mais réguliers","Km 1 à 3 : "+fm(vp(v,96))+" – "+fm(vp(v,95.5))+"/km, sans t'emballer","Km 4 et 5 : accélère si tu as de la réserve"],segs:[S("FP",{d:3000,p:Math.round(vp(v,95.7)),pr:[Math.round(vp(v,95)),Math.round(vp(v,96.5))]}),S("FP",{d:2000,p:Math.round(vp(v,96.5)),pr:null})]}),
@@ -254,13 +264,13 @@ const PLAN_27=[
   tired:"Malade ou très fatigué : reporte le test au mardi 9 ou au jeudi 11 mars, et fais 30' d'EF à la place."}
  ]}
 ];
-/* référence VMA du cycle : le test le plus récent (5 km du 31 déc. > demi-Cooper du 3 déc. > estimation) */
+/* référence VMA du cycle : le test le plus récent (5 km du 3 janv. > demi-Cooper du 3 déc. > estimation) */
 function vmaRef27(){
   const t5=typeof testH==="function"?testH():null;
   if(t5)return Math.round(18000/t5/0.955*10)/10;          // 5 km ≈ 95,5 % de VMA
   return vmaMeasured()||VMA_EST;
 }
-const C27={id:"r27",name:"Reprise 2027",full:"Coupure & reprise",from:"2027-01-03",to:"2027-03-07",showFrom:"2027-01-01",lastMove:"2027-03-07",plan:PLAN_27,
+const C27={id:"r27",name:"Reprise 2027",full:"Coupure & reprise",from:"2027-01-01",to:"2027-03-07",showFrom:"2027-01-01",lastMove:"2027-03-07",plan:PLAN_27,
   zones:["RP","EP","AP","SP","KP","FP","VP","TQ"],breaks:[{from:"2027-01-09",to:"2027-01-26",label:"Voyage"}],testId:"r10c",ref:"42'34",days:"mardi / jeudi / dimanche",vmaFn:vmaRef27};
 let VMA27=null;
 function applyVMA27(){

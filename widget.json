@@ -1,12 +1,12 @@
 {
  "version": 1,
- "generated": "2026-12-28T22:41:28.372Z",
+ "generated": "2027-01-01T16:05:52.122Z",
  "cycles": [
   {
    "id": "r27",
    "name": "Reprise 2027",
    "full": "Coupure & reprise",
-   "from": "2027-01-03",
+   "from": "2027-01-01",
    "to": "2027-03-07",
    "showFrom": "2027-01-01",
    "lastMove": "2027-03-07",
@@ -72,16 +72,16 @@
     {
      "n": 1,
      "mon": "2026-12-28",
-     "phase": "Après le test 5 km",
-     "short": "Sortie longue d'absorption",
-     "goal": "Absorber le test du 31 décembre avec du volume facile, et découvrir la nouvelle consigne d'EF à l'allure."
+     "phase": "Test 5 km de début d'année",
+     "short": "Sortie longue EF, puis test 5 km",
+     "goal": "Sortie longue avancée au vendredi 1er janvier, test 5 km reporté au dimanche 3. Samedi : repos complet, sans HIIT. Le test mesure ton niveau avant le voyage et recale toutes les allures du cycle."
     },
     {
      "n": 2,
      "mon": "2027-01-04",
      "phase": "Avant le voyage",
-     "short": "Seuil + VMA, puis coupure",
-     "goal": "Deux séances de qualité pour partir en voyage sur une bonne base. La coupure qui suit sert de récupération."
+     "short": "Récupération du test, puis seuil",
+     "goal": "Le test de dimanche compte comme une séance dure : une seule autre cette semaine. Mardi absorbe le test, jeudi entretient le seuil, puis le voyage sert de récupération. HIIT : léger lundi et mercredi, sans sauts la veille du seuil."
     },
     {
      "n": 3,
@@ -143,15 +143,15 @@
    "sessions": [
     {
      "id": "r1a",
-     "date": "2027-01-03",
+     "date": "2027-01-01",
      "wk": 1,
      "type": "long",
      "typeName": "Sortie longue",
      "typeColor": "#3b82f6",
      "title": "Sortie longue EF + lignes droites",
      "short": "60' à 6'05 – 6'35/km + 4 lignes droites",
-     "goal": "Volume aérobie trois jours après le test, sans intensité.",
-     "why": "Trois jours après un 5 km à fond, les jambes ont encore besoin de facile. C'est aussi ta première sortie avec la nouvelle consigne : l'allure d'abord, la FC pour contrôler. Tes sorties de novembre et décembre montrent qu'à 6'05 – 6'35 ta FC se stabilise autour de 141 – 148 bpm : c'est bien de l'endurance fondamentale.",
+     "goal": "Volume aérobie sans intensité, deux jours avant le test.",
+     "why": "Avancée au vendredi, elle passe avant le test : elle doit donc rester vraiment facile pour ne pas l'entamer. C'est aussi ta première sortie avec la nouvelle consigne : l'allure d'abord, la FC pour contrôler. Tes sorties de novembre et décembre montrent qu'à 6'05 – 6'35 ta FC se stabilise autour de 141 – 148 bpm : c'est bien de l'endurance fondamentale.",
      "wu": [
       "5' de trot (6'40 – 7'10/km)"
      ],
@@ -175,16 +175,89 @@
      "test": false
     },
     {
+     "id": "h7b",
+     "date": "2027-01-03",
+     "wk": 1,
+     "type": "test",
+     "typeName": "Test",
+     "typeColor": "#06b6d4",
+     "title": "Test 5 km de début d'année",
+     "short": "Mesurer ton niveau avant le voyage · point de contrôle 1",
+     "goal": "Mesurer ton niveau au sortir des fêtes et recaler toutes les allures de 2027.",
+     "why": "Ton test VMA du 3 décembre est sans doute un peu sous-estimé : départ trop rapide, 1er km en 3'51 puis 4'00/km. Un 5 km régulier donne une mesure plus fiable, qui recale le seuil de jeudi puis toutes les allures après le voyage. Il sert aussi de point de départ : comparé au test du 7 mars, il dira précisément où en est ta reprise. Terrain plat obligatoire : piste (12,5 tours) ou boucle plate mesurée.",
+     "wu": [
+      "15' en EF : 6'05 – 6'35/km",
+      "5' de gammes",
+      "4 accélérations de 100 m, dont les 2 dernières à allure 5 km"
+     ],
+     "main": [
+      "5 km à fond mais réguliers",
+      "Km 1 à 3 : 4'04 – 4'08/km, sans t'emballer",
+      "Km 4 et 5 : accélère si tu as de la réserve"
+     ],
+     "cd": [
+      "15' de trot lent (6'40 – 7'10/km)"
+     ],
+     "tips": [
+      "Samedi : repos complet, pas de HIIT.",
+      "Le premier kilomètre décide du chrono : en décembre, tes départs étaient trop rapides. Plus de 4'02 au 1er km, c'est bien ; moins de 3'58, tu le paieras au 4e.",
+      "Conditions de course : chaussures de compétition, petit-déjeuner habituel.",
+      "Entre ton chrono dans « Mon ressenti » (champ durée) : le tableau de bord affiche le verdict et recale les allures."
+     ],
+     "tired": "Jambes lourdes, nuit courte, ou FC au-dessus de 152 à 6'20/km pendant l'échauffement : ne fais pas le test. Cours 40' en EF avec 4 lignes droites, et ne le reporte pas plus tard : le test du 7 mars suffira.",
+     "check": "Lecture du chrono par rapport à ton 42'34 (≈ 20'25 sur 5 km) : 20'15 ou moins, progression ; 20'16 à 20'45, niveau maintenu ; au-delà, légère baisse due à la fatigue de fin décembre, sans conséquence : les allures se recalent sur ton niveau du jour.",
+     "min": 60,
+     "km": 10.7,
+     "hard": true,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
      "id": "r2a",
      "date": "2027-01-05",
+     "wk": 2,
+     "type": "ef",
+     "typeName": "Endurance fondamentale",
+     "typeColor": "#22c55e",
+     "title": "EF + éducatifs + lignes droites",
+     "short": "45' en EF + éducatifs + 6 lignes droites",
+     "goal": "Absorber le test, sans intensité.",
+     "why": "48 h après un 5 km à fond, les muscles ne sont pas encore réparés : une séance dure maintenant n'apporterait rien et augmenterait le risque de blessure. Un footing en EF accélère la récupération. Les éducatifs et les lignes droites, en fin de sortie, gardent la foulée vive sans fatigue.",
+     "wu": [
+      "10' de trot qui devient EF"
+     ],
+     "main": [
+      "35' en EF : 6'05 – 6'35/km",
+      "Éducatifs, 2 × 20 m de chaque, retour en marchant : montées de genoux, talons-fesses, skipping (petits appuis rapides), foulées bondissantes, pas chassés (6')",
+      "6 lignes droites de 80 m relâchées, retour en marchant"
+     ],
+     "cd": [
+      "5' de trot lent (6'40 – 7'10/km)"
+     ],
+     "tips": [
+      "Consigne principale : l'allure (6'05 – 6'35/km). La FC sert de contrôle : jusqu'à 148 bpm, tout va bien. Au-dessus de 150 pendant plus de 3 – 4 min sur le plat, cale-toi sur 6'35, sans descendre plus bas ni marcher. Un pic en côte ou au feu rouge ne compte pas.",
+      "Courbatures du test : c'est normal. Si elles gênent la foulée, supprime les lignes droites."
+     ],
+     "tired": "35' en EF, sans éducatifs ni lignes droites.",
+     "min": 62,
+     "km": 9.1,
+     "hard": false,
+     "opt": false,
+     "race": false,
+     "test": false
+    },
+    {
+     "id": "r2b",
+     "date": "2027-01-07",
      "wk": 2,
      "type": "seuil",
      "typeName": "Seuil",
      "typeColor": "#f59e0b",
      "title": "Seuil 3 × 8'",
      "short": "3 × 8' au seuil, récupération 2' de trot",
-     "goal": "Entretenir le seuil lactique, l'allure que tu tiens environ une heure.",
-     "why": "Le seuil est la qualité qui se perd le plus lentement : une dernière séance solide avant 18 jours sans courir limite la baisse. Les éducatifs de l'échauffement préparent la foulée à l'allure rapide.",
+     "goal": "Entretenir le seuil avant 18 jours sans courir.",
+     "why": "Quatre jours après le test, une séance soutenue est de nouveau possible. Le seuil complète le test, qui a sollicité la VMA, et se récupère vite : tu pars samedi sans jambes lourdes. Les 10 × 400 m prévus au départ feraient doublon avec le test et laisseraient plus de courbatures avant le trajet.",
      "wu": [
       "15' en EF (6'05 – 6'35/km), en démarrant en trot",
       "Éducatifs, 2 × 20 m de chaque, retour en marchant : montées de genoux, talons-fesses, skipping (petits appuis rapides), foulées bondissantes, pas chassés (6')",
@@ -198,45 +271,12 @@
      ],
      "tips": [
       "Régularité : les trois blocs à la même allure. Si le troisième est plus lent de plus de 5 s/km, le départ était trop rapide.",
-      "Cadence : laisse-la monter naturellement vers 174 – 176 à cette allure, sans la forcer."
+      "Cadence : laisse-la monter naturellement vers 174 – 176 à cette allure, sans la forcer.",
+      "Bon voyage : pas de course jusqu'au 26 janvier, et rien à rattraper."
      ],
      "tired": "2 × 8' au lieu de 3.",
      "min": 62,
      "km": 10.7,
-     "hard": true,
-     "opt": false,
-     "race": false,
-     "test": false
-    },
-    {
-     "id": "r2b",
-     "date": "2027-01-07",
-     "wk": 2,
-     "type": "frac",
-     "typeName": "Fractionné",
-     "typeColor": "#ef4444",
-     "title": "VMA courte 10 × 400 m",
-     "short": "10 × 400 m, récupération 1'15 de trot",
-     "goal": "Stimuler la VMA avant la coupure.",
-     "why": "Dernière séance avant le voyage : on peut finir sur une séance intense, puisque les 18 jours suivants serviront de récupération. Les 400 m courts et relâchés travaillent aussi la cadence (175 – 180 pas/min) et la qualité d'appui.",
-     "wu": [
-      "15' en EF (6'05 – 6'35/km), en démarrant en trot",
-      "Éducatifs, 2 × 20 m de chaque, retour en marchant : montées de genoux, talons-fesses, skipping (petits appuis rapides), foulées bondissantes, pas chassés (6')",
-      "3 lignes droites de 80 m, retour en marchant"
-     ],
-     "main": [
-      "10 × 400 m à 3'43 – 3'54/km, soit 1'31 par 400 m, récupération 1'15 de trot"
-     ],
-     "cd": [
-      "10' de trot lent (6'40 – 7'10/km)"
-     ],
-     "tips": [
-      "Relâché, pas un sprint : épaules basses, bras qui poussent vers l'arrière.",
-      "Bon voyage : pas de course jusqu'au 26 janvier, et rien à rattraper."
-     ],
-     "tired": "6 × 400 m.",
-     "min": 61,
-     "km": 10.4,
      "hard": true,
      "opt": false,
      "race": false,
@@ -959,8 +999,8 @@
      "n": 7,
      "mon": "2026-12-28",
      "phase": "Bilan de fin d'année",
-     "short": "Allégée + test 5 km",
-     "goal": "Arriver frais au test du 31 décembre, qui mesure ton niveau au 1er janvier."
+     "short": "Allégée, test reporté au 3 janv.",
+     "goal": "Semaine allégée. Le test 5 km, non couru le 31 décembre, est reporté au dimanche 3 janvier : il ouvre le cycle Reprise 2027."
     }
    ],
    "sessions": [
@@ -1611,44 +1651,6 @@
      "tired": "30' en EF, sans les accélérations.",
      "min": 47,
      "km": 7.7,
-     "hard": true,
-     "opt": false,
-     "race": false,
-     "test": false
-    },
-    {
-     "id": "h7b",
-     "date": "2026-12-31",
-     "wk": 7,
-     "type": "test",
-     "typeName": "Test",
-     "typeColor": "#06b6d4",
-     "title": "Test 5 km de fin d'année",
-     "short": "Mesurer ton niveau · point de contrôle 3",
-     "goal": "Mesurer ton niveau au 1er janvier et vérifier que les acquis de la prépa 10 km sont conservés.",
-     "why": "Ton 42'32 équivaut à environ 20'24 sur 5 km (coefficient 2,085). Le test dit si tu as maintenu ce niveau, si tu l'as dépassé ou si les fêtes ont laissé une trace. Terrain plat obligatoire : piste (12,5 tours) ou boucle plate mesurée.",
-     "wu": [
-      "20' en EF, FC ≤ 138 bpm",
-      "5' de gammes",
-      "4 accélérations de 100 m, dont les 2 dernières à allure 5 km"
-     ],
-     "main": [
-      "5 km à fond mais réguliers",
-      "Km 1 à 3 : 4'04 – 4'06/km, sans t'emballer",
-      "Km 4 et 5 : accélère si tu as de la réserve"
-     ],
-     "cd": [
-      "15' de trot lent, sans cible de FC"
-     ],
-     "tips": [
-      "Conditions de course : chaussures de compétition, petit-déjeuner habituel.",
-      "Entre ton chrono dans « Mon ressenti » (champ durée) : le tableau de bord affiche le verdict.",
-      "Si une course de 5 km a lieu près de chez toi ce jour-là, elle peut remplacer le test."
-     ],
-     "tired": "Malade ou très fatigué : reporte le test au 2 ou 3 janvier, et fais 30' d'EF à la place.",
-     "check": "Lecture du chrono, par rapport à ton 42'32 (≈ 20'24 sur 5 km). 20'15 ou moins : progression. 20'16 à 20'45 : niveau maintenu, objectif rempli. Au-delà de 20'45 : légère baisse, normale avec les fêtes et rattrapable en 2 à 3 semaines.",
-     "min": 65,
-     "km": 11.5,
      "hard": true,
      "opt": false,
      "race": false,

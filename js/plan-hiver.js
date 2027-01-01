@@ -206,8 +206,8 @@ const PLAN_H=[
   tips:["Les phases soutenues restent sous le seuil : si la FC dépasse 170, ralentis de 5 s/km.","Digestion des fêtes : si tu te sens lourd, remplace l'alternance par 60' d'EF."],
   tired:"2 alternances au lieu de 3."}
  ]},
-{n:7,mon:"2026-12-28",phase:"Bilan de fin d'année",short:"Allégée + test 5 km",
- goal:"Arriver frais au test du 31 décembre, qui mesure ton niveau au 1er janvier.",
+{n:7,mon:"2026-12-28",phase:"Bilan de fin d'année",short:"Allégée, test reporté au 3 janv.",
+ goal:"Semaine allégée. Le test 5 km, non couru le 31 décembre, est reporté au dimanche 3 janvier : il ouvre le cycle Reprise 2027.",
  sessions:[
  {id:"h7a",date:"2026-12-29",type:"ef",title:"Activation",short:"30' sous 138 bpm + 4 × 1' à allure 5 km",
   goal:"Garder le tonus avant le test, sans fatigue.",
@@ -216,16 +216,7 @@ const PLAN_H=[
   main:{txt:["30' en EF, FC ≤ 138 bpm","4 × 1' à 4'02 – 4'07/km, récupération 1' de trot"],segs:[EF(1800),...rep(4,S("A5",{t:60}),TROT({t:60}))]},
   cd:CD_TROT(5),
   tips:["Aucune séance « pour se rassurer » en plus."],
-  tired:"30' en EF, sans les accélérations."},
- {id:"h7b",date:"2026-12-31",type:"test",cp:3,title:"Test 5 km de fin d'année",short:"Mesurer ton niveau · point de contrôle 3",
-  goal:"Mesurer ton niveau au 1er janvier et vérifier que les acquis de la prépa 10 km sont conservés.",
-  why:"Ton 42'32 équivaut à environ 20'24 sur 5 km (coefficient 2,085). Le test dit si tu as maintenu ce niveau, si tu l'as dépassé ou si les fêtes ont laissé une trace. Terrain plat obligatoire : piste (12,5 tours) ou boucle plate mesurée.",
-  wu:{txt:["20' en EF, FC ≤ 138 bpm","5' de gammes","4 accélérations de 100 m, dont les 2 dernières à allure 5 km"],segs:[EF(1200),S("W",{t:300}),...rep(4,S("VM",{d:100,p:235}),S("W",{t:45}),true)]},
-  main:{txt:["5 km à fond mais réguliers","Km 1 à 3 : 4'04 – 4'06/km, sans t'emballer","Km 4 et 5 : accélère si tu as de la réserve"],segs:[S("A5",{d:3000,p:245,pr:PR("4'06","4'04")}),S("A5",{d:2000,p:243,pr:null})]},
-  cd:CD_TROT(15),
-  tips:["Conditions de course : chaussures de compétition, petit-déjeuner habituel.","Entre ton chrono dans « Mon ressenti » (champ durée) : le tableau de bord affiche le verdict.","Si une course de 5 km a lieu près de chez toi ce jour-là, elle peut remplacer le test."],
-  cpTxt:"Lecture du chrono, par rapport à ton 42'32 (≈ 20'24 sur 5 km). 20'15 ou moins : progression. 20'16 à 20'45 : niveau maintenu, objectif rempli. Au-delà de 20'45 : légère baisse, normale avec les fêtes et rattrapable en 2 à 3 semaines.",
-  tired:"Malade ou très fatigué : reporte le test au 2 ou 3 janvier, et fais 30' d'EF à la place."}
+  tired:"30' en EF, sans les accélérations."}
  ]}
 ];
 
